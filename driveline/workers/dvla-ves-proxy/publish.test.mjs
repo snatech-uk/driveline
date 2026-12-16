@@ -5,9 +5,9 @@ import worker from './worker.js';
 import { eveningPublish, publish, publishStatus, runReason, shortRun, tokenClaims, ukHour } from './publish.js';
 
 const HUB = 'https://hub.snatech.co.uk';
-const env = { GITHUB_DEPLOY_TOKEN: 'gh-token', FIREBASE_PROJECT_ID: 'driveline-car-sales', PUBLISH_DEALER: 'driveline', GITHUB_REPO: 'saeedmurrad/driveline', DEPLOY_WORKFLOW: 'deploy-website.yml', SITE_VERSION_URL: 'https://driveline-car-sales.web.app/stock-version.json' };
-const RUNS = 'https://api.github.com/repos/saeedmurrad/driveline/actions/workflows/deploy-website.yml/runs';
-const DISPATCH = 'https://api.github.com/repos/saeedmurrad/driveline/actions/workflows/deploy-website.yml/dispatches';
+const env = { GITHUB_DEPLOY_TOKEN: 'gh-token', FIREBASE_PROJECT_ID: 'driveline-car-sales', PUBLISH_DEALER: 'driveline', GITHUB_REPO: 'snatech-uk/driveline', DEPLOY_WORKFLOW: 'deploy-website.yml', SITE_VERSION_URL: 'https://driveline-car-sales.web.app/stock-version.json' };
+const RUNS = 'https://api.github.com/repos/snatech-uk/driveline/actions/workflows/deploy-website.yml/runs';
+const DISPATCH = 'https://api.github.com/repos/snatech-uk/driveline/actions/workflows/deploy-website.yml/dispatches';
 const STAFF = 'https://firestore.googleapis.com/v1/projects/driveline-car-sales/databases/(default)/documents/staff/';
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');

@@ -105,8 +105,10 @@ check('the fingerprint does not depend on photo files or the car file', sourceHa
 check('the real car file was not touched', readFileSync(join(ROOT, 'src/app/data/vehicles.data.ts'), 'utf8') === realFile);
 
 const { hubStock } = await import('../src/app/services/hub-stock.ts');
+// The open page reads the place the website's settings name (vehicle.service.ts passes it), as the build does.
+const PAGE_PLACE = hubPlace();
 globalThis.sessionStorage?.clear?.();
-check('browser: same cars → nothing to change', (await hubStock(current, host)) === null);
+check('browser: same cars → nothing to change', (await hubStock(current, host, PAGE_PLACE)) === null);
 
 // ------------------------------------------------------------- changes made in SNA Hub
 console.log('\nChanges made in SNA Hub');
@@ -151,7 +153,7 @@ check('stock-version.json names the left-out car and why (SNA Hub shows it as "c
 
 const flat = (x) => JSON.stringify(Object.entries(x).filter(([, y]) => y !== false && y != null).sort(([p], [q]) => p.localeCompare(q)));
 globalThis.sessionStorage?.clear?.();
-const browser = await hubStock(current, host);
+const browser = await hubStock(current, host, PAGE_PLACE);
 check('browser: picks up the same changes as the build', !!browser && browser.length === built.cars.length && browser.every((x, i) => x.id === built.cars[i].id && flat(x) === flat(built.cars[i])),
   browser ? `${browser.length} vs ${built.cars.length}` : 'no change seen');
 check('browser: unchanged cars keep the page\'s own objects', !!browser && browser.filter((x) => ![a.id, b.id, c.id, N.id].includes(x.id)).every((x) => current.includes(x)));
@@ -198,7 +200,7 @@ check('settings without a database mean the project\'s main one', hubPlace(`proj
 const live = hubPlace();
 check('the website\'s own settings are read', /^[a-z0-9-]+$/.test(live.project) && !!live.database, JSON.stringify(live));
 const own = newHubCar('dealerdb1', new Date().toISOString().slice(0, 10));
-await putCars([own], 'driveline');
+await putCars([own], 'driveline', 'driveline-car-sales');
 const fromOwn = await hubCars({ emulator: host, project: 'driveline-car-sales', database: 'driveline' });
 check('the cars are read from the dealer\'s own database, not the main one', fromOwn.length === 1 && fromOwn[0].id === 'dealerdb1', `${fromOwn.length} cars`);
 globalThis.sessionStorage?.clear?.();

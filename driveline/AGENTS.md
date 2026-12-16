@@ -6,7 +6,7 @@ deployed, and the rules the owner (Saeed) expects. Last updated 2026-12-03.
 ## 1. What this is
 
 - **Live site:** https://drivelinecarsales.co.uk. A used-car dealer website for DriveLine Car Sales in Peterborough, UK.
-- **Repository:** GitHub `saeedmurrad/driveline`, branch `main`.
+- **Repository:** GitHub `snatech-uk/driveline`, branch `main`.
   - The git root is `/Users/saeedmurrad/StudioProjects/cursor`.
   - The app lives in **`driveline/`**. Run every npm command from there.
 - **Deploys:** every push to `main` builds the site and deploys it to Firebase Hosting (site `driveline-car-sales`, project `driveline-car-sales`) through `.github/workflows/deploy-website.yml` (at the git root). There is no staging site, so whatever you push is live within about 2 minutes. Hosting settings (cache headers, ignored files) are in `firebase.json` under `hosting`. The same build is also deployed to GitHub Pages, because drivelinecarsales.co.uk still points there: its DNS is in the dealer's own Squarespace account. Once the domain is connected to Firebase Hosting, the Pages steps come out of the workflow and the repository is made private.
@@ -98,7 +98,7 @@ How themes are switched:
 - **7 pm safety net:** the worker's cron starts the workflow at 19:00 UK time (reason `evening`, `if_changed`), which rebuilds only when SNA Hub's stock differs from the deployed `stock-version.json`. Nothing runs on a timer in GitHub any more.
 - **How SNA Hub knows what is waiting:** every SNA Hub save stamps `updatedAt`. Each build writes each car's save time (`u`) and the cars left out (`left`, with the reason) into `stock-version.json`; SNA Hub compares its own cars with that file. The worker's `GET /publish/status` returns the file plus the latest runs (cached 5 s). No server, no extra Firestore reads.
 - **Open pages show the published list only** (`OPEN_PAGES_READ_HUB = false` in `stock-source.ts`): visitors' pages never read SNA Hub, so a change appears when it is published, and visitor traffic costs no Firestore reads. `src/app/services/hub-stock.ts` stays for the test switch (`localStorage.hubStockEmulator`) and for turning that back on.
-- **Go-live steps (each needs Saeed's yes):** 1) Saeed creates a fine-grained GitHub token (repository `saeedmurrad/driveline` only, Actions: read and write) and runs `wrangler secret put GITHUB_DEPLOY_TOKEN` in `workers/dvla-ves-proxy`; 2) deploy the worker; 3) deploy SNA Hub online (its `websitePublish` setting points at the worker); 4) push this repo (the workflow and the website change; the push deploys the site).
+- **Go-live steps (each needs Saeed's yes):** 1) Saeed creates a fine-grained GitHub token (repository `snatech-uk/driveline` only, Actions: read and write) and runs `wrangler secret put GITHUB_DEPLOY_TOKEN` in `workers/dvla-ves-proxy`; 2) deploy the worker; 3) deploy SNA Hub online (its `websitePublish` setting points at the worker); 4) push this repo (the workflow and the website change; the push deploys the site).
 - `npm run stock:hub:check` lists what would change without writing anything.
 - **Customer alerts** follow SNA Hub's changes: each deploy compares the live site's car summary with the new one and sends price drops and new arrivals (see Alerts above).
 
@@ -204,7 +204,7 @@ After pushing, watch the deploy with `gh run watch`, then check the live site (f
 - **Website:** commit in `driveline/`, then push to `main`. The GitHub account is `saeedmurrad`:
   ```bash
   T=$(gh auth token --user saeedmurrad)
-  git push "https://x-access-token:${T}@github.com/saeedmurrad/driveline.git" HEAD:main
+  git push "https://x-access-token:${T}@github.com/snatech-uk/driveline.git" HEAD:main
   ```
   CI injects the worker URL (secret `DVLA_LOOKUP_URL`) and checks `/health` before turning on the lookup button.
 - **Worker:** run `npx wrangler deploy` in `workers/dvla-ves-proxy/` (Cloudflare account snatechltd@gmail.com).

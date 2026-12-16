@@ -67,7 +67,7 @@ It needs one secret, set by Saeed (never in chat or a file):
 
 ```bash
 cd driveline/workers/dvla-ves-proxy
-wrangler secret put GITHUB_DEPLOY_TOKEN   # fine-grained token: repo saeedmurrad/driveline only, Actions read and write
+wrangler secret put GITHUB_DEPLOY_TOKEN   # fine-grained token: repo snatech-uk/driveline only, Actions read and write
 wrangler deploy
 ```
 

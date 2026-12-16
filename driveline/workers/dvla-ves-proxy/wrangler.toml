@@ -23,7 +23,7 @@ FIREBASE_PROJECT_ID = "snatech-hub"
 FIRESTORE_DATABASE = "driveline"
 # Publishing from SNA Hub (publish.js). Secret: GITHUB_DEPLOY_TOKEN (fine-grained, Actions read and write on this repository only).
 PUBLISH_DEALER = "driveline"
-GITHUB_REPO = "saeedmurrad/driveline"
+GITHUB_REPO = "snatech-uk/driveline"
 DEPLOY_WORKFLOW = "deploy-website.yml"
 SITE_VERSION_URL = "https://driveline-car-sales.web.app/stock-version.json"
 # The scheduled run (publish.js). Since the switch-over (7 December 2026) the website reads SNA Hub

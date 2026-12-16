@@ -41,7 +41,7 @@ const RUNS_SHOWN = 5;
 const CACHE_SECONDS = 5;
 const UA = 'driveline-website-publisher';
 
-const repo = (env) => env.GITHUB_REPO || 'saeedmurrad/driveline';
+const repo = (env) => env.GITHUB_REPO || 'snatech-uk/driveline';
 const workflow = (env) => env.DEPLOY_WORKFLOW || 'deploy-website.yml';
 const api = (env) => (env.GITHUB_API || 'https://api.github.com').replace(/\/+$/, '');
 const firestoreBase = (env) => (env.FIRESTORE_BASE || 'https://firestore.googleapis.com/v1').replace(/\/+$/, '');

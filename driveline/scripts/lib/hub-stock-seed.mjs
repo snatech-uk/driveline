@@ -3,7 +3,11 @@
  * into a LOCAL Firestore emulator (never the real database: it refuses to run without
  * FIRESTORE_EMULATOR_HOST pointing at this computer).
  */
-const PROJECT = 'driveline-car-sales';
+import { hubPlace } from '../stock-from-hub.mjs';
+
+// Where the website reads SNA Hub's cars (its build settings): the test copies go to the same place
+// on the emulator. (Since the switch-over of 7 Dec 2026 that is snatech-hub, database driveline.)
+const LIVE = hubPlace();
 const SITE = 'https://drivelinecarsales.co.uk/';
 
 export function emulatorHost() {
@@ -42,17 +46,18 @@ export function hubShape(car) {
   };
 }
 
-const docName = (id, database) => `projects/${PROJECT}/databases/${database}/documents/dealers/driveline/vehicles/${id}`;
+const docName = (id, database, project) => `projects/${project}/databases/${database}/documents/dealers/driveline/vehicles/${id}`;
 
 /**
  * Writes whole car records (replacing any earlier test copy with the same id) in the emulator.
- * `database`: the project's main one, or a dealer's own (SNA Hub keeps each dealer in one).
+ * `database`, `project`: where the website reads by default; another place for the checks that
+ * the website reads only the place its settings name.
  */
-export async function putCars(cars, database = '(default)') {
+export async function putCars(cars, database = LIVE.database, project = LIVE.project) {
   const host = emulatorHost();
   for (let i = 0; i < cars.length; i += 400) {
-    const writes = cars.slice(i, i + 400).map(({ id, ...rest }) => ({ update: { name: docName(id, database), fields: toValue(rest).mapValue.fields } }));
-    const r = await fetch(`http://${host}/v1/projects/${PROJECT}/databases/${database}/documents:commit`, {
+    const writes = cars.slice(i, i + 400).map(({ id, ...rest }) => ({ update: { name: docName(id, database, project), fields: toValue(rest).mapValue.fields } }));
+    const r = await fetch(`http://${host}/v1/projects/${project}/databases/${database}/documents:commit`, {
       method: 'POST',
       // "owner" is the emulator's own admin pass: test setup skips the rules, the checks then read as a visitor.
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner' },
