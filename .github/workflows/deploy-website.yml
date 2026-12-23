@@ -237,6 +237,8 @@ jobs:
           projectId: driveline-car-sales
           channelId: live
           entryPoint: driveline
+          # Version 16 (17 Dec 2026) needs Node 22 and this job builds with Node 20, so the deploy stops
+          firebaseToolsVersion: '15.40.0'
 
       # GitHub Pages serves drivelinecarsales.co.uk until the domain moves to Firebase Hosting.
       - name: GitHub Pages copy (disable Jekyll)
