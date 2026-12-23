@@ -53,6 +53,9 @@ data/platform/platform.json
 # Firebase emulator logs
 *-debug.log
 
+# Photos added in SNA Hub, copied by the build (scripts/hub-photos.mjs)
+/public/stock/hub/
+
 # Local report from `npm run verify:stock` (adverts to review); not for the repository
 STOCK-CHECK-REPORT.md
 
@@ -62,3 +65,4 @@ STOCK-CHECK-REPORT.md
 
 # Written by scripts/stock-from-hub.mjs at each build while STOCK_FROM_HUB is on
 /public/stock-version.json
+/public/sitemap-dates.json

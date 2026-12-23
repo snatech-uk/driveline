@@ -1,493 +1,941 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://drivelinecarsales.co.uk/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/cars/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/vans/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/finance/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/warranty/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/sell-your-car/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/reviews/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/contact/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/mot-check/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/faq/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/delivery/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/part-exchange/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/legal/privacy-policy/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/legal/cookie-policy/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/legal/disclaimer/</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/legal/sitemap/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/abarth/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/audi/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/bmw/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/citroen/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/ford/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/jaguar/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/land-rover/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/mercedes-benz/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/mini/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/nissan/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/peugeot/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/renault/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/seat/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/skoda/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/toyota/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/vauxhall/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://drivelinecarsales.co.uk/used-cars/volkswagen/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://drivelinecarsales.co.uk/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/cars/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/vans/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/finance/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/warranty/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/sell-your-car/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/reviews/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/contact/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/mot-check/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/faq/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/delivery/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/part-exchange/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/legal/privacy-policy/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/legal/cookie-policy/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/legal/disclaimer/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/legal/sitemap/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/abarth/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/audi/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/bmw/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/citroen/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/ford/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/jaguar/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/land-rover/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/mercedes-benz/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/mini/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/nissan/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/peugeot/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/renault/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/seat/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/skoda/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/toyota/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/vauxhall/</loc></url>
+  <url><loc>https://drivelinecarsales.co.uk/used-cars/volkswagen/</loc></url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10543/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-13T21:47:07.731Z</lastmod>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10541/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10541-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10540/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10540-11.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10539/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10538/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10538-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10536/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10536-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10537/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10537-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10534/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10534-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10531/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10531-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10532/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10532-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10526/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10526-11.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10527/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10527-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10525/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10525-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10523/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10523-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10522/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10522-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10521/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10521-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10520/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10520-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10519/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10519-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10517/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10517-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10516/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10516-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10515/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10515-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10514/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10514-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10513/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10513-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10511/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10502/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10502-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10501/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10501-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10498/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10498-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10500/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10500-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10499/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10499-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10492/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10492-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10485/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10485-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10475/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10475-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10470/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10470-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10468/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10461/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10455/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10455-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10457/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10457-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10454/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10454-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10451/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10451-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10449/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10449-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10444/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10444-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10441/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10441-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10433/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10433-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10428/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10428-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10427/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10427-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10421/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10421-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10419/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10419-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10416/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10416-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10414/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10414-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10415/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10415-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10410/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10410-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10404/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10404-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10280/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10280-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10232/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10232-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10221/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10221-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10198/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10198-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10198-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10198-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10198-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10198-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10198-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10198-09.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10165/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10165-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10125/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10125-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10002/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10002-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10021/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-07T15:34:31.983Z</lastmod>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10010/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10010-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10081/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10081-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10004/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10004-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10006/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10006-12.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://drivelinecarsales.co.uk/vehicle/10007/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-02T13:25:56.000Z</lastmod>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://drivelinecarsales.co.uk/stock/driveline/10007-12.jpg</image:loc></image:image>
   </url>
 </urlset>
