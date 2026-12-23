@@ -16,7 +16,6 @@ import { chromium } from 'playwright-core';
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4310';
 const FS = process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8080';
 const AUTH = process.env.FIREBASE_AUTH_EMULATOR_HOST || '127.0.0.1:9099';
-const PROJECT = 'driveline-car-sales';
 const results = [];
 let page;
 
@@ -31,14 +30,17 @@ async function step(name, fn) {
     check(name, false, String(e.message || e).split('\n')[0].slice(0, 200));
   }
 }
+// Enquiries go to SNA Hub's project and database (environment.github-pages.ts), here in the emulator
 const leadCount = async () => {
-  const r = await fetch(`http://${FS}/v1/projects/${PROJECT}/databases/(default)/documents/leads?pageSize=300`, {
+  const r = await fetch(`http://${FS}/v1/projects/snatech-hub/databases/driveline/documents/leads?pageSize=300`, {
     headers: { Authorization: 'Bearer owner' },
   });
   return ((await r.json()).documents ?? []).length;
 };
 async function go(path) {
   await page.goto(BASE + path + (path.includes('?') ? '&' : '?') + 'emulators=1', { waitUntil: 'networkidle' });
+  // The page is shown before its scripts start (first-paint.mjs): wait until Angular has taken it over
+  await page.waitForFunction(() => !document.querySelector('[ngh]'), undefined, { timeout: 10_000 }).catch(() => {});
   await page.waitForTimeout(400);
 }
 const text = () => page.locator('body').innerText();
@@ -170,11 +172,11 @@ await step('home hero + search', async () => {
 });
 await step('home: body type and budget shortcuts', async () => {
   await go('/');
-  await page.locator('a[href^="/cars?bodyType="]').first().click();
+  await page.locator('a[href^="/cars/?bodyType="]').first().click();
   await page.waitForURL(/bodyType=/);
   check('home: body type shortcut filters', /Showing \d+ of \d+/.test(await text()), page.url().split('?')[1]);
   await go('/');
-  await page.locator('a[href^="/cars?maxPrice="]').first().click();
+  await page.locator('a[href^="/cars/?maxPrice="]').first().click();
   await page.waitForURL(/maxPrice=/);
   const prices = await page.$$eval('app-vehicle-card', (cs) => cs.map((c) => +([...c.querySelectorAll('p')].find((p) => /^£[\d,]+$/.test(p.innerText.trim()))?.innerText.replace(/[£,]/g, '') ?? 0)));
   const max = +new URL(page.url()).searchParams.get('maxPrice');
@@ -203,7 +205,7 @@ await step('cars listing filters, reset, sort, paging', async () => {
   await page.waitForTimeout(400);
   const desc = await price();
   check('cars: sort price high to low', desc.every((p, i) => !i || p <= desc[i - 1]), desc.join(','));
-  await page.getByRole('button', { name: '2', exact: true }).click();
+  await page.locator('.stock-pager a[href*="/page/2/"]').first().click();
   await page.waitForTimeout(500);
   check('cars: page 2', /Showing \d+ of \d+/.test(await text()) && (await page.locator('app-vehicle-card').count()) > 0);
   const before = await page.locator('app-search-widget input:visible, app-search-widget select:visible').count();
@@ -407,7 +409,7 @@ await step('make page lists only that make', async () => {
   check('make page: only Audis, with a matching heading', titles.length > 0 && titles.every((t) => /Audi/.test(t)) && /Used Audi/.test(h1), `${h1} · ${titles.length} cars`);
   const title = await page.title();
   check('make page: own page title', /Used Audi for sale in Peterborough/.test(title), title);
-  await page.locator('a[href="/used-cars/ford"]').first().click();
+  await page.locator('a[href="/used-cars/ford/"]').first().click();
   await page.waitForURL(/used-cars\/ford/);
   await page.waitForTimeout(500);
   const fords = await page.$$eval('app-vehicle-card h3', (hs) => hs.map((h) => h.innerText));
@@ -425,7 +427,7 @@ await step('FAQ, delivery and part-exchange pages', async () => {
   await page.waitForTimeout(2500);
   check('delivery: distance check works without a car', /About \d+ miles/.test(await text()));
   await go('/part-exchange');
-  check('part exchange: steps and valuation link', (await page.locator('ol li').count()) === 4 && (await page.locator('a[href="/sell-your-car"]').count()) > 0);
+  check('part exchange: steps and valuation link', (await page.locator('ol li').count()) === 4 && (await page.locator('a[href="/sell-your-car/"]').count()) > 0);
   await go('/');
   check('home: browse by make links', (await page.locator('a[href^="/used-cars/"]').count()) >= 10);
 });
@@ -523,7 +525,7 @@ await step('theme switch', async () => {
   await go('/');
   const theme = () => page.evaluate(() => document.documentElement.getAttribute('data-theme'));
   check('theme: Prestige on first visit (the default)', (await theme()) === 'prestige');
-  check('theme: Prestige fonts load on first visit', await page.evaluate(() => !!document.getElementById('dl-prestige-fonts')));
+  check('theme: Prestige fonts come from this site', await page.evaluate(() => document.fonts.ready.then(() => document.fonts.check('700 1em Archivo') && document.fonts.check('1em Inter') && !document.querySelector('link[href*="fonts.googleapis"]'))));
   const choice = (await page.locator('[data-theme-picker]').count()) > 0;
   if (choice) {
     // Theme menu on (THEME_CHOICE): Classic, the original rose look (stored as "default"), is one click away and stays chosen
@@ -554,7 +556,7 @@ await step('theme switch', async () => {
     await page.setViewportSize({ width: 1366, height: 860 });
     await go('/');
   }
-  check('theme: Prestige fonts load', await page.evaluate(() => !!document.getElementById('dl-prestige-fonts')));
+  check('theme: Prestige fonts load', await page.evaluate(() => document.fonts.load('700 1em Archivo').then((f) => f.length > 0)));
   check('theme: gold logo shows', await page.locator('.dl-mark-prestige').first().isVisible());
   // Prestige has its own home page (hero car slider, the DriveLine car, stock grid with chips, finance panel)
   await page.locator('app-prestige-home .pf-hero .pf-show').waitFor({ timeout: 15000 }).catch(() => {});
@@ -567,10 +569,12 @@ await step('theme switch', async () => {
   check('prestige home: DriveLine car band shows', await page.locator('app-prestige-home .pf-road .pf-car svg').count() === 1);
   const cardsAll = await page.locator('.pf-card').count();
   await page.locator('.pf-chip', { hasText: 'SUV' }).click();
+  await page.locator('.pf-chip.on', { hasText: 'SUV' }).waitFor({ timeout: 3000 }).catch(() => {}); // the page redraws a moment after the click
   const suvTitles = await page.locator('.pf-card .pf-card-title').allInnerTexts();
   check('prestige home: stock chips filter the grid', cardsAll > 0 && suvTitles.length > 0 && (await page.locator('.pf-chip.on').innerText()).trim().toUpperCase() === 'SUV', `${cardsAll} cards → ${suvTitles.length} SUVs`);
   await page.locator('.pf-card').nth(1).scrollIntoViewIfNeeded();
   await page.locator('.pf-card').nth(1).hover();
+  await page.locator('.pf-quote h3', { hasText: (suvTitles[1] || '').trim() }).waitFor({ timeout: 3000 }).catch(() => {});
   const quoteTitle = (await page.locator('.pf-quote h3').innerText().catch(() => '')).trim();
   check('prestige home: finance panel follows the car you point at', !!quoteTitle && quoteTitle === (suvTitles[1] || '').trim(), quoteTitle);
   const m60 = await page.locator('.pf-quote-total strong').innerText();
@@ -626,6 +630,7 @@ await step('theme switch', async () => {
   const firstChip = page.locator('.fc-chip').nth(1);
   const chipLabel = (await firstChip.innerText()).replace(/\s+\d+$/, '').trim();
   await firstChip.click();
+  await page.locator('.fc-chip.on', { hasText: chipLabel }).waitFor({ timeout: 3000 }).catch(() => {});
   const fcBodies = await page.locator('.fc-card .fc-card-kicker').allInnerTexts();
   check('forecourt home: chips filter the showroom', fcAll > 0 && fcBodies.length > 0 && fcBodies.every((t) => t.toUpperCase().includes(chipLabel.toUpperCase())), `${chipLabel}: ${fcBodies.length} cars`);
   await page.locator('.fc-card').nth(1).scrollIntoViewIfNeeded();
@@ -694,7 +699,7 @@ await step('hub: sign in, see leads, update, visitors', async () => {
   });
   const { localId } = await r.json();
   if (localId) {
-    await fetch(`http://${FS}/v1/projects/${PROJECT}/databases/(default)/documents/staff/${localId}`, {
+    await fetch(`http://${FS}/v1/projects/snatech-hub/databases/driveline/documents/staff/${localId}`, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner' },
       body: JSON.stringify({ fields: { role: { stringValue: 'admin' } } }),
     });

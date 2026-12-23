@@ -44,10 +44,10 @@ test('HOM-03 Hero figures come from real data', { tag: tagsFor('HOM-03') }, asyn
 test('HOM-04 Hero buttons', { tag: tagsFor('HOM-04') }, async ({ page, site }) => {
   await site.go('/');
   await page.locator('.pf-actions').getByRole('link', { name: /Browse \d+ cars/ }).click();
-  await expect(page, 'Browse cars opens /cars').toHaveURL(/\/cars$/);
+  await expect(page, 'Browse cars opens /cars').toHaveURL(/\/cars\/?$/);
   await page.goBack();
   await page.locator('.pf-actions').getByRole('link', { name: 'Value my car' }).click();
-  await expect(page, 'Value my car opens /sell-your-car').toHaveURL(/\/sell-your-car$/);
+  await expect(page, 'Value my car opens /sell-your-car').toHaveURL(/\/sell-your-car\/?$/);
 });
 
 test('HOM-05 Quick search', { tag: tagsFor('HOM-05') }, async ({ page, site }) => {
@@ -56,7 +56,7 @@ test('HOM-05 Quick search', { tag: tagsFor('HOM-05') }, async ({ page, site }) =
   await form.locator('select[name=make]').selectOption('Audi');
   await form.locator('select[name=maxPrice]').selectOption('15000');
   await form.getByRole('button', { name: 'Search cars' }).click();
-  await expect(page, 'The list opens with the filters').toHaveURL(/\/cars\?.*make=Audi.*maxPrice=15000|\/cars\?.*maxPrice=15000.*make=Audi/);
+  await expect(page, 'The list opens with the filters').toHaveURL(/\/cars\/?\?.*make=Audi.*maxPrice=15000|\/cars\/?\?.*maxPrice=15000.*make=Audi/);
   const want = CARS.filter((v) => v.make === 'Audi' && v.price <= 15000);
   await expect(page.locator('app-vehicle-card').first()).toBeVisible();
   const cards = await page.locator('app-vehicle-card').allInnerTexts();
@@ -149,7 +149,7 @@ test('HOM-09 Free vehicle check band', { tag: tagsFor('HOM-09') }, async ({ page
   const band = page.locator('app-vehicle-check-band').first();
   await band.locator('input').fill(reg);
   await band.getByRole('button', { name: /Check vehicle/ }).click();
-  await expect(page, '/mot-check opens with the reg').toHaveURL(new RegExp(`/mot-check\\?reg=${reg.replace(/\s/g, '')}`, 'i'));
+  await expect(page, '/mot-check opens with the reg').toHaveURL(new RegExp(`/mot-check/?\\?reg=${reg.replace(/\s/g, '')}`, 'i'));
   await expect(page.locator('body'), 'DVLA details show').toContainText(/make|colour|MOT/i, { timeout: 20_000 });
   note(`Checked ${reg}`);
 });
@@ -159,9 +159,9 @@ test('HOM-10 Why-us cards and three steps', { tag: tagsFor('HOM-10') }, async ({
   const rows = page.getByRole('region', { name: 'Why buy from DriveLine' }).locator('a.pf-row');
   const hrefs = await rows.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   note(`Why-us links: ${hrefs.join(', ')}`);
-  expect(hrefs).toEqual(['/faq', '/warranty', '/finance', '/delivery']);
+  expect(hrefs).toEqual(['/faq/', '/warranty/', '/finance/', '/delivery/']);
   await rows.nth(1).click();
-  await expect(page).toHaveURL(/\/warranty$/);
+  await expect(page).toHaveURL(/\/warranty\/?$/);
   await page.goBack();
   await page.locator('.pf-steps').scrollIntoViewIfNeeded();
   await expect(page.locator('.pf-steps .pf-num')).toHaveCount(3);
@@ -187,7 +187,7 @@ test('HOM-11 Shop by type tiles', { tag: tagsFor('HOM-11') }, async ({ page, sit
   }
   note(`Tiles: ${seen.join(' · ')}`);
   await page.locator('a.pf-type', { hasText: 'SUV' }).click();
-  await expect(page, 'The SUV tile opens the filtered list').toHaveURL(/\/cars\?bodyType=SUV/);
+  await expect(page, 'The SUV tile opens the filtered list').toHaveURL(/\/cars\/?\?bodyType=SUV/);
   const suvs = CARS.filter((v) => v.bodyType === 'SUV').length;
   await expect(page.locator('body')).toContainText(new RegExp(`\\b${suvs}\\b`));
 });
@@ -199,7 +199,7 @@ test('HOM-12 Reviews strip and FAQ', { tag: tagsFor('HOM-12') }, async ({ page, 
   await expect(reviews.first().locator('.pf-stars'), 'With stars').toBeAttached();
   await expect(reviews.first(), 'With their source').toContainText(/review/i);
   await page.getByRole('link', { name: 'Read all reviews' }).click();
-  await expect(page).toHaveURL(/\/reviews$/);
+  await expect(page).toHaveURL(/\/reviews\/?$/);
   await page.goBack();
   const items = page.locator('.pf-faq-item button');
   const count = await items.count();
@@ -215,7 +215,7 @@ test('HOM-12 Reviews strip and FAQ', { tag: tagsFor('HOM-12') }, async ({ page, 
     }
   }
   await page.getByRole('link', { name: /All questions/ }).click();
-  await expect(page).toHaveURL(/\/faq$/);
+  await expect(page).toHaveURL(/\/faq\/?$/);
 });
 
 test('HOM-13 Premium motion effects', { tag: tagsFor('HOM-13') }, async ({ page, site }) => {

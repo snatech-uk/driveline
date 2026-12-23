@@ -20,7 +20,7 @@ test('GEN-02 Header links open the right pages', { tag: tagsFor('GEN-02') }, asy
   for (const [label, path] of NAV) {
     await test.step(`Click ${label}`, async () => {
       await header.getByRole('link', { name: label, exact: true }).first().click();
-      await expect(page, `${label} opens ${path}`).toHaveURL(new RegExp(`${path}$`));
+      await expect(page, `${label} opens ${path}`).toHaveURL(new RegExp(`${path}/?$`));
       await expect(page.locator('h1').first(), `${label}: the page has a heading`).toBeVisible();
       expect(await page.evaluate(() => window.scrollY), `${label}: opens at the top`).toBeLessThan(50);
     });
@@ -51,7 +51,7 @@ test('GEN-03 Phone menu opens, scrolls and closes', { tag: tagsFor('GEN-03') }, 
         await link.scrollIntoViewIfNeeded();
         await expect(link, `${label} can be reached in the menu`).toBeInViewport();
         await link.click();
-        await expect(page, `${label} opens ${path}`).toHaveURL(new RegExp(`${path}$`));
+        await expect(page, `${label} opens ${path}`).toHaveURL(new RegExp(`${path}/?$`));
         await expect(page.locator('.mobile-drawer'), 'The menu closes after a tap').toBeHidden();
       }
       await toggle.click();
@@ -78,7 +78,7 @@ test('GEN-05 Footer links work', { tag: tagsFor('GEN-05') }, async ({ page, site
   const hrefs = [...new Set(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? '')))];
   note(`Footer links: ${hrefs.join(', ')}`);
   for (const want of ['/cars', '/vans', '/finance', '/warranty', '/sell-your-car', '/mot-check', '/reviews', '/part-exchange', '/delivery', '/faq']) {
-    expect(hrefs, `The footer links to ${want}`).toContain(want);
+    expect(hrefs, `The footer links to ${want}`).toContain(`${want}/`);
   }
   for (const href of hrefs) {
     await test.step(`Open ${href}`, async () => {
@@ -148,6 +148,7 @@ test('GEN-09 Dark mode switch', { tag: tagsFor('GEN-09') }, async ({ page, site 
     await expect(html, `Still dark on ${path}`).toHaveClass(/(^|\s)dark(\s|$)/);
   }
   await page.reload();
+  await page.waitForFunction(() => !document.querySelector('[ngh]')); // the buttons say the right thing once Angular runs
   await expect(html, 'Still dark after reloading').toHaveClass(/(^|\s)dark(\s|$)/);
   const toLight = page.getByRole('button', { name: 'Switch to light mode' }).filter({ visible: true });
   if (await toLight.count()) await toLight.first().click();
@@ -182,14 +183,14 @@ test('GEN-13 Back and forward buttons', { tag: tagsFor('GEN-13') }, async ({ pag
   await firstCar.click();
   await expect(page).toHaveURL(/\/vehicle\//);
   await page.goBack();
-  await expect(page, 'Back returns to the list with the filter').toHaveURL(/\/cars\?.*make=Audi/);
+  await expect(page, 'Back returns to the list with the filter').toHaveURL(/\/cars\/?\?.*make=Audi/);
   await expect(page.locator('app-vehicle-card').first()).toBeVisible();
   // the list may still be applying the filter for a moment after it appears
   await expect
     .poll(async () => (await page.locator('app-vehicle-card').allInnerTexts()).every((t) => /audi/i.test(t)), { message: 'Only Audis after going back', timeout: 5_000 })
     .toBe(true);
   await page.goBack();
-  await expect(page, 'Back again returns home').toHaveURL(/\/$/);
+  await expect(page, 'Back again returns home').toHaveURL(/\/(\?emulators=1)?$/);
   await page.goForward();
   await expect(page, 'Forward goes to the list again').toHaveURL(/\/cars/);
   expect((await site.text()).length).toBeGreaterThan(300);

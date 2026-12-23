@@ -94,6 +94,7 @@ export const test = base.extend<Fixtures>({
     async ({ page }, use, testInfo) => {
       const logs: Logs = { errors: [], crashes: [] };
       page.on('console', (m) => {
+        if (TARGET === 'local' && /:runQuery/.test(m.location().url)) return; // the stock read cut off in prepareContext
         if (m.type() === 'error') logs.errors.push(m.text().slice(0, 400));
       });
       page.on('pageerror', (e) => logs.crashes.push(String(e.message).slice(0, 400)));
@@ -151,6 +152,9 @@ export async function prepareContext(context: BrowserContext, blocked: string[])
   if (TARGET === 'live') for (const pattern of LIVE_WRITES) await context.route(pattern, block);
   else {
     await context.route(REAL_SERVICES, block);
+    // Every page also refreshes its cars from SNA Hub's public list (a read, no key). The tests compare with the
+    // built-in list, so that read is cut off here and the page keeps the cars it was built with.
+    await context.route(/^https:\/\/firestore\.googleapis\.com\/.*\/dealers\/driveline:runQuery$/, (r) => r.abort());
     // The site build talks to the emulators on their standard ports (8080 / 9099). When this run's
     // emulators are elsewhere (`--config firebase.alt-ports.json`, because another project's emulators
     // hold the standard ports), send those requests to this run's ports, as scripts/e2e-site-check.mjs

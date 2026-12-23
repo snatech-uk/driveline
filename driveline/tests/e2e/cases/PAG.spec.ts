@@ -60,7 +60,7 @@ test('PAG-04 Part exchange page', { tag: tagsFor('PAG-04') }, async ({ page, sit
   await site.go('/part-exchange');
   const t = (await main(page).innerText()).replace(/\s+/g, ' ');
   expect(t, 'Explains how part exchange works').toMatch(/part exchange/i);
-  await expect(main(page).getByRole('link', { name: 'Value my car' })).toHaveAttribute('href', '/sell-your-car');
+  await expect(main(page).getByRole('link', { name: 'Value my car' })).toHaveAttribute('href', '/sell-your-car/');
   await expect(main(page).locator('a[href*="wa.me"]').first()).toHaveAttribute('href', WA);
   await main(page).getByRole('link', { name: 'Value my car' }).click();
   await expect(page.locator('app-part-exchange-form')).toBeVisible();

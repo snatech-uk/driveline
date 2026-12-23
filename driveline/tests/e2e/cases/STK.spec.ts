@@ -13,13 +13,13 @@ async function allIds(page: Page): Promise<string[]> {
     await expect(page.locator('app-vehicle-card').first()).toBeVisible();
     const here = await page
       .locator('app-vehicle-card')
-      .evaluateAll((cards) => cards.map((c) => c.querySelector('a[href^="/vehicle/"]')?.getAttribute('href')?.split('/').pop() ?? ''));
+      .evaluateAll((cards) => cards.map((c) => c.querySelector('a[href^="/vehicle/"]')?.getAttribute('href')?.split('/')[2] ?? ''));
     ids.push(...here);
-    const next = page.getByRole('button', { name: 'Next page' });
-    if (!(await next.count()) || (await next.isDisabled())) break;
+    const next = page.getByRole('link', { name: 'Next page' });
+    if (!(await next.count())) break;
     const first = here[0];
     await next.click();
-    await expect(page.locator('app-vehicle-card').first().locator('a[href^="/vehicle/"]').first()).not.toHaveAttribute('href', `/vehicle/${first}`);
+    await expect(page.locator('app-vehicle-card').first().locator('a[href^="/vehicle/"]').first()).not.toHaveAttribute('href', `/vehicle/${first}/`);
   }
   return ids;
 }
@@ -99,7 +99,7 @@ test('STK-05 Price range filter', { tag: tagsFor('STK-05') }, async ({ page, sit
   await w.getByLabel('Max Price').fill('6000');
   await w.getByRole('button', { name: /Search Vehicles/ }).click();
   await page.waitForTimeout(800);
-  const shown = await page.locator('app-vehicle-card').evaluateAll((cards) => cards.map((c) => c.querySelector('a[href^="/vehicle/"]')?.getAttribute('href')?.split('/').pop() ?? ''));
+  const shown = await page.locator('app-vehicle-card').evaluateAll((cards) => cards.map((c) => c.querySelector('a[href^="/vehicle/"]')?.getAttribute('href')?.split('/')[2] ?? ''));
   const outside = shown.filter((id) => {
     const p = byId.get(id)?.price ?? 0;
     return p < 6000 || p > 12000;
@@ -161,7 +161,7 @@ test('STK-08 Sort order', { tag: tagsFor('STK-08') }, async ({ page, site }) => 
       expect([...groups[0], ...groups[1]], 'Cars waiting for photos come last').toEqual(ids);
       for (const g of groups)
         for (let i = 1; i < g.length; i++) expect(ok(byId.get(g[i - 1])!, byId.get(g[i])!), `${value}: ${g[i - 1]} before ${g[i]}`).toBe(true);
-      await page.getByRole('button', { name: '1', exact: true }).click().catch(() => {});
+      await page.getByRole('link', { name: 'Page 1', exact: true }).click().catch(() => {});
     });
   }
 });
@@ -171,12 +171,12 @@ test('STK-09 Pages', { tag: tagsFor('STK-09') }, async ({ page, site }) => {
   const ids = await allIds(page);
   expect(new Set(ids).size, 'None repeated').toBe(ids.length);
   expect(ids.length, 'None missing').toBe(CARS.length);
-  await page.getByRole('button', { name: 'Previous page' }).click();
+  await page.getByRole('link', { name: 'Previous page' }).click();
   await page.waitForTimeout(500);
   const top = await page.locator('app-vehicle-card').first().evaluate((el) => el.getBoundingClientRect().top);
   note(`After Previous, the first card is ${Math.round(top)} px from the top of the window`);
   expect(top, 'The list scrolls back to its top').toBeLessThan(900);
-  await page.getByRole('button', { name: '1', exact: true }).click();
+  await page.getByRole('link', { name: 'Page 1', exact: true }).click();
   await expect(page.locator('app-vehicle-card')).toHaveCount(9);
 });
 
@@ -206,10 +206,10 @@ test('STK-12 Badges on cards', { tag: tagsFor('STK-12') }, async ({ page, site }
   /** Pages through /cars until the car's card shows. */
   const findCard = async (id: string) => {
     await site.go('/cars');
-    const card = page.locator('app-vehicle-card', { has: page.locator(`a[href="/vehicle/${id}"]`) });
+    const card = page.locator('app-vehicle-card', { has: page.locator(`a[href="/vehicle/${id}/"]`) });
     for (let i = 0; i < 10 && !(await card.count()); i++) {
       const first = await page.locator('app-vehicle-card a[href^="/vehicle/"]').first().getAttribute('href');
-      await page.getByRole('button', { name: 'Next page' }).click();
+      await page.getByRole('link', { name: 'Next page' }).click();
       await expect(page.locator('app-vehicle-card a[href^="/vehicle/"]').first()).not.toHaveAttribute('href', first!);
     }
     return card;

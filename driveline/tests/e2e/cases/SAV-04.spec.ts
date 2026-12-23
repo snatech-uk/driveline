@@ -12,8 +12,8 @@ test('SAV-04 Compare page', { tag: tagsFor('SAV-04') }, async ({ page, site }) =
   });
 
   await test.step('Open /compare from the tray', async () => {
-    await page.locator('app-compare-tray a[href="/compare"]').click();
-    await expect(page, 'The compare page opens').toHaveURL(/\/compare$/);
+    await page.locator('app-compare-tray a[href="/compare/"]').click();
+    await expect(page, 'The compare page opens').toHaveURL(/\/compare\/?$/);
     await expect(removeButtons, 'Three cars side by side').toHaveCount(3);
     const rows = (await page.locator('table tbody th[scope=row]').allInnerTexts()).map((r) => r.trim());
     test.info().annotations.push({ type: 'measured', description: `Rows: ${rows.join(' · ')}` });

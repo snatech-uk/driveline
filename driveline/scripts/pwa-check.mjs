@@ -192,7 +192,7 @@ check('offline: the notice is shown', await page.getByText('You’re offline').i
 const photo = await until(() => page.evaluate(() => [...document.images].some((i) => /\/stock\//.test(i.currentSrc) && i.complete && i.naturalWidth > 0)), 8000);
 check('offline: photos already seen for this car still show', !!photo);
 // In-app page change while offline (lazy page code must come from the saved copy)
-await page.locator('header a[href="/finance"]').first().click().catch(() => {});
+await page.locator('header a[href="/finance/"]').first().click().catch(() => {});
 const financeOffline = await until(() => page.evaluate(() => location.pathname.startsWith('/finance') && !!document.querySelector('app-root main h1')), 10000);
 check('offline: moving to another page inside the app works', !!financeOffline);
 
@@ -277,7 +277,7 @@ const waitForVersionReady = async () => {
 };
 const clickFinance = async () => {
   await page.evaluate(() => { window.__sameDocument = true; });
-  await page.locator('header a[href="/finance"]').first().click();
+  await page.locator('header a[href="/finance/"]').first().click();
   await until(() => page.evaluate(() => location.pathname.startsWith('/finance') && !!document.querySelector('app-root main h1')), 15000);
   return page.evaluate(() => window.__sameDocument === true);
 };
@@ -312,6 +312,7 @@ overlay = { dir: dirB, removed: new Set([mainFile]) };
 check('new version (new files): downloaded in the background', !!(await waitForVersionReady()));
 await sleep(1500);
 const sameDocument = await clickFinance();
+await page.waitForSelector('script[src^="main-"]', { state: 'attached', timeout: 8000 }).catch(() => {}); // the page starts its scripts after it is shown (first-paint.mjs)
 const scripts = await page.evaluate(() => [...document.scripts].map((s) => s.getAttribute('src') ?? '').filter((s) => s.startsWith('main-')));
 check('new version (new files): the next page change loads the new version', sameDocument === false && scripts.includes(newMain.slice(1)), `full load: ${!sameDocument}, running ${scripts.join(', ')}`);
 check('new version (new files): the page works after the move', (await page.locator('app-root main h1').count()) > 0 && page.url().includes('/finance'));

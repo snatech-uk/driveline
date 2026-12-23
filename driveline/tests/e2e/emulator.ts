@@ -6,7 +6,6 @@ import { expect, type Page } from '@playwright/test';
 
 export const FS = process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8080';
 export const AUTH = process.env.FIREBASE_AUTH_EMULATOR_HOST || '127.0.0.1:9099';
-const PROJECT = 'driveline-car-sales';
 export const STAFF = { email: 'driveline@example.test', password: 'test-only-pw' }; // made-up login from scripts/hub-seed-emulator.mjs
 const LOCAL = /^(127\.0\.0\.1|localhost):\d+$/;
 
@@ -23,7 +22,7 @@ export async function leads(): Promise<Doc[]> {
   const all: Doc[] = [];
   let token = '';
   do {
-    const url = `http://${FS}/v1/projects/${PROJECT}/databases/(default)/documents/leads?pageSize=1000${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`;
+    const url = `http://${FS}/v1/projects/snatech-hub/databases/driveline/documents/leads?pageSize=1000${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`;
     const body = (await (await fetch(url, { headers: { Authorization: 'Bearer owner' } })).json()) as { documents?: Doc[]; nextPageToken?: string };
     all.push(...(body.documents ?? []));
     token = body.nextPageToken ?? '';
@@ -55,7 +54,7 @@ export async function ensureStaffLogin(): Promise<void> {
     }).then((r) => r.json() as Promise<{ localId?: string }>);
   const uid = (await call('signUp')).localId ?? (await call('signInWithPassword')).localId;
   if (!uid) throw new Error('Could not add the made-up staff login on the Auth emulator');
-  const r = await fetch(`http://${FS}/v1/projects/${PROJECT}/databases/(default)/documents/staff/${uid}`, {
+  const r = await fetch(`http://${FS}/v1/projects/snatech-hub/databases/driveline/documents/staff/${uid}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner' },
     body: JSON.stringify({ fields: { role: { stringValue: 'admin' } } }),

@@ -8,7 +8,7 @@ const card = (page: Page) => page.locator('.price-card');
 
 /** The saved count from the header (computers) or, on phones where the header has no heart, the /saved page. */
 async function savedCount(page: Page): Promise<number> {
-  const link = page.locator('header a[href="/saved"]').first();
+  const link = page.locator('header a[href="/saved/"]').first();
   const label = (await link.getAttribute('aria-label')) ?? '';
   return Number(/\((\d+)\)/.exec(label)?.[1] ?? NaN);
 }
@@ -21,9 +21,9 @@ test('SAV-01 Save a car', { tag: tagsFor('SAV-01') }, async ({ page, site }) => 
   await expect.poll(() => savedCount(page), { message: 'Header count goes up by 1' }).toBe(before + 1);
   note(`Header count ${before} → ${before + 1}${isPhone(page) ? ' (header heart is hidden on phones; count read from its label)' : ''}`);
   await site.go('/saved');
-  await expect(page.locator('main a[href="/vehicle/10475"]').first(), '/saved lists the car').toBeVisible();
+  await expect(page.locator('main a[href="/vehicle/10475/"]').first(), '/saved lists the car').toBeVisible();
   await page.reload();
-  await expect(page.locator('main a[href="/vehicle/10475"]').first(), 'Still there after reloading').toBeVisible();
+  await expect(page.locator('main a[href="/vehicle/10475/"]').first(), 'Still there after reloading').toBeVisible();
 });
 
 test('SAV-02 Remove a saved car', { tag: tagsFor('SAV-02') }, async ({ page, site }) => {
@@ -38,7 +38,7 @@ test('SAV-02 Remove a saved car', { tag: tagsFor('SAV-02') }, async ({ page, sit
   await expect.poll(() => savedCount(page), { message: 'Count goes down' }).toBe(1);
   // Way 2: remove on /saved
   await site.go('/saved');
-  const item = page.locator('main app-vehicle-card', { has: page.locator('a[href="/vehicle/10475"]') }).first();
+  const item = page.locator('main app-vehicle-card', { has: page.locator('a[href="/vehicle/10475/"]') }).first();
   await expect(item).toBeVisible();
   await item.getByRole('button', { name: /^Remove from saved:/ }).click();
   // (/saved also lists recently viewed cars, so count the saved cards by their remove button)

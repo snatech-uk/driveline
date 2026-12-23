@@ -203,10 +203,10 @@ test('CAR-08 Same monthly price everywhere', { tag: tagsFor('CAR-08') }, async (
   const fin = /£([\d,]+)\/mo\s*60 payments/i.exec((await page.locator('app-finance-calculator').innerText()).replace(/\s+/g, ' '));
   // Stock card on /cars
   await site.go(`/cars?make=${encodeURIComponent(v.make)}`);
-  const cardEl = page.locator('app-vehicle-card', { has: page.locator(`a[href="/vehicle/${id}"]`) });
+  const cardEl = page.locator('app-vehicle-card', { has: page.locator(`a[href="/vehicle/${id}/"]`) });
   for (let i = 0; i < 10 && !(await cardEl.count()); i++) {
-    const next = page.getByRole('button', { name: 'Next page' });
-    if (!(await next.isEnabled().catch(() => false))) break;
+    const next = page.getByRole('link', { name: 'Next page' });
+    if (!(await next.count())) break;
     const first = await page.locator('app-vehicle-card a[href^="/vehicle/"]').first().getAttribute('href');
     await next.click();
     await expect(page.locator('app-vehicle-card a[href^="/vehicle/"]').first()).not.toHaveAttribute('href', first!);
@@ -414,9 +414,10 @@ test('CAR-17 Share and Print', { tag: tagsFor('CAR-17') }, async ({ page, site, 
   expect(st).toContain('£10,950');
   expect(st).toMatch(/2019/);
   await expect(sheet.locator('img.veh-print-hero-img'), 'Photo on the sheet').toBeVisible();
-  const qr = sheet.locator('img[src*="qr"]');
+  const qr = sheet.locator('img[alt^="QR"]');
   await expect(qr, 'QR code on the sheet').toHaveCount(1);
-  expect(decodeURIComponent((await qr.getAttribute('src')) ?? ''), 'QR opens this car').toContain('/vehicle/10475');
+  expect(await qr.getAttribute('src'), 'Drawn on this site, not by an outside service').toMatch(/^data:image\/svg/);
+  expect(st, 'The address under the code is this car').toContain('/vehicle/10475');
   await expect(page.locator('.price-card'), 'Screen parts hidden in print').toBeHidden();
 });
 
@@ -430,8 +431,8 @@ test('CAR-18 Similar and recently viewed cars', { tag: tagsFor('CAR-18') }, asyn
   await expect(recent).toBeVisible();
   const recentHrefs = await recent.locator('a[href^="/vehicle/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
   note(`Visited ${ids.join(', ')}; recently viewed ${recentHrefs.join(', ')}`);
-  for (const id of ids.slice(0, 2)) expect(recentHrefs, `Recently viewed lists ${id}`).toContain(`/vehicle/${id}`);
-  await recent.locator(`a[href="/vehicle/${ids[0]}"]`).first().click();
+  for (const id of ids.slice(0, 2)) expect(recentHrefs, `Recently viewed lists ${id}`).toContain(`/vehicle/${id}/`);
+  await recent.locator(`a[href="/vehicle/${ids[0]}/"]`).first().click();
   await expect(page).toHaveURL(new RegExp(`/vehicle/${ids[0]}`));
 });
 

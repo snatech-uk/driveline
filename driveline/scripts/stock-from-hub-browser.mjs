@@ -104,7 +104,7 @@ try {
       await page.goto(`${SITE}/cars`, { waitUntil: 'load' });
       const listed = await page.getByText(`${N.make} ${N.model}`).first().waitFor({ timeout: 10_000 }).then(() => true, () => false);
       check('the new car is in the cars list', listed);
-      check('the sold car is not in the cars list', !(await page.locator(`a[href$="/vehicle/${d.id}"]`).count()));
+      check('the sold car is not in the cars list', !(await page.locator(`a[href$="/vehicle/${d.id}/"]`).count()));
       check('no page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
     } finally {

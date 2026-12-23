@@ -148,9 +148,9 @@ async function step(name, fn) {
 await step('Stock: add a car with lookup and photos, edit, sell, plan limit', async () => {
   const { context, page, errors } = await open(375);
   await signIn(page, 'demo@example.test');
-  await page.waitForSelector('a[href="/hub/stock"]');
+  await page.waitForSelector('a[href="/hub/stock/"]');
   check('dealer login shows its own name', /Demo Motors Hub/i.test(await text(page, '[data-hub-dealer-name]')), await text(page, '[data-hub-dealer-name]'));
-  await page.click('a[href="/hub/stock"]');
+  await page.click('a[href="/hub/stock/"]');
   await page.waitForSelector('[data-vehicle]');
   check('stock list shows the plan count', /13 of 15 on sale/.test(await text(page, '[data-stock-count]')), await text(page, '[data-stock-count]'));
   check('warning appears near the limit', /2 places left/.test(await text(page, '[data-limit-warning]')));
@@ -289,8 +289,8 @@ await step('Stock: add a car with lookup and photos, edit, sell, plan limit', as
 await step('Website: edit every setting, then see it on the public site', async () => {
   const { context, page, errors } = await open(375);
   await signIn(page, 'demo@example.test');
-  await page.waitForSelector('a[href="/hub/site"]');
-  await page.click('a[href="/hub/site"]');
+  await page.waitForSelector('a[href="/hub/site/"]');
+  await page.click('a[href="/hub/site/"]');
   await page.waitForSelector('[data-site-form]');
   const fill = (name, value) => page.fill(`[data-site-form] [name=${name}]`, value);
   await fill('name', 'Demo Motors Leeds');
@@ -350,7 +350,7 @@ await step('Website: edit every setting, then see it on the public site', async 
   check('public: brand colour applied', (await p.evaluate(() => document.documentElement.style.getPropertyValue('--dl-brand-rgb'))).trim().length > 0);
   const footer = await text(p, 'app-footer');
   check('public: footer has the address and email', /7 Sample Street/.test(footer) && /Sampleton/.test(footer) && /hello@example\.test/.test(footer), footer.slice(0, 80));
-  check('public: Reviews link appears once a review exists', hrefs.includes('/reviews'));
+  check('public: Reviews link appears once a review exists', hrefs.includes('/reviews/'));
   check('public: home fits a 375px phone', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   check('public: the menu button stays on screen at 375px', await p.evaluate(() => {
     const r = document.querySelector('app-header button[aria-label="Toggle menu"]')?.getBoundingClientRect();
@@ -401,13 +401,13 @@ await step('Website: edit every setting, then see it on the public site', async 
 await step('Multi-dealer: each login sees only its own dealer; SNA Tech sees all', async () => {
   const other = await open(375);
   await signIn(other.page, 'other@example.test');
-  await other.page.waitForSelector('a[href="/hub/stock"]');
+  await other.page.waitForSelector('a[href="/hub/stock/"]');
   check('second dealer sees its own name', /Other Autos Hub/i.test(await text(other.page, '[data-hub-dealer-name]')));
   await other.page.getByRole('tab', { name: /^All/ }).click();
   const leads = await text(other.page, '[aria-label=Enquiries]');
   check('second dealer sees only its own enquiries', /Other Customer/.test(leads) && !/Demo Customer|Hubtest|DriveLine Test/.test(leads), leads.replace(/\s+/g, ' ').slice(0, 80));
-  check('dealer login has no Dealers screen or dealer switch', (await other.page.locator('a[href="/hub/dealers"], [data-hub-dealer-select]').count()) === 0);
-  await other.page.click('a[href="/hub/stock"]');
+  check('dealer login has no Dealers screen or dealer switch', (await other.page.locator('a[href="/hub/dealers/"], [data-hub-dealer-select]').count()) === 0);
+  await other.page.click('a[href="/hub/stock/"]');
   await other.page.waitForSelector('[data-vehicle]');
   check('second dealer sees only its own stock', (await other.page.locator('[data-vehicle]').count()) === 1 && /1 of 40 on sale · Forecourt plan/.test(await text(other.page, '[data-stock-count]')), await text(other.page, '[data-stock-count]'));
   await other.page.goto(`${BASE}/hub/dealers`, { waitUntil: 'load' });
@@ -428,21 +428,21 @@ await step('Multi-dealer: each login sees only its own dealer; SNA Tech sees all
   const sp = su.page;
   await signIn(sp, 'super@example.test');
   await sp.waitForSelector('[data-hub-dealer-select]');
-  check('SNA Tech login has the dealer switch and Dealers screen', (await sp.locator('a[href="/hub/dealers"]').count()) === 1);
+  check('SNA Tech login has the dealer switch and Dealers screen', (await sp.locator('a[href="/hub/dealers/"]').count()) === 1);
   await sp.selectOption('[data-hub-dealer-select]', 'other-autos');
   check('SNA Tech can open a dealer', await until(async () => /Other Autos Hub/i.test(await text(sp, '[data-hub-dealer-name]'))));
   check('SNA Tech sees that dealer\'s enquiries', await until(async () => {
     await sp.getByRole('tab', { name: /^All/ }).click();
     return /Other Customer/.test(await text(sp, '[aria-label=Enquiries]'));
   }));
-  await sp.click('a[href="/hub/site"]');
+  await sp.click('a[href="/hub/site/"]');
   await sp.waitForSelector('[data-site-form]');
   await sp.fill('[data-site-form] [name=tagline]', 'Edited by SNA Tech');
   await sp.click('[data-site-save]');
   await sp.waitForSelector('[data-site-saved]');
   check('SNA Tech can edit a dealer\'s website for them', true);
 
-  await sp.click('a[href="/hub/dealers"]');
+  await sp.click('a[href="/hub/dealers/"]');
   await sp.waitForSelector('[data-dealer]');
   check('Dealers screen lists every dealer', (await sp.locator('[data-dealer]').count()) === 2);
   await sp.fill('[data-new-dealer] [name=name]', 'Third Test Cars');
@@ -472,10 +472,10 @@ await step('Multi-dealer: each login sees only its own dealer; SNA Tech sees all
 await step('Help page and phone layout', async () => {
   const { context, page, errors } = await open(320);
   await signIn(page, 'demo@example.test');
-  await page.waitForSelector('a[href="/hub/help"]');
+  await page.waitForSelector('a[href="/hub/help/"]');
   check('enquiries screen fits 320px', await fits(page));
   await shot(page, 'enquiries-320');
-  await page.click('a[href="/hub/help"]');
+  await page.click('a[href="/hub/help/"]');
   await page.waitForSelector('details');
   const help = await text(page, 'app-hub-help');
   for (const topic of ['Add a car', 'Change a price', 'Mark a car as sold', 'Change your website details']) {

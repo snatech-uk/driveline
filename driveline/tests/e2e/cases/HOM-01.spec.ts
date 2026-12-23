@@ -29,9 +29,11 @@ test('HOM-01 Hero photos and headline', { tag: tagsFor('HOM-01') }, async ({ pag
       const bg = document.querySelector('.pf-hero-bg .pf-bg.on')!;
       return { fade: getComputedStyle(bg).animationName, zoom: getComputedStyle(bg.querySelector('img')!).animationName };
     });
-    expect(motion.fade, 'The photo fades in').toContain('pf-bg-in');
+    expect(motion.fade, 'The first photo is there at once (fading it in held up the page on phones)').toBe('none');
     expect(motion.zoom, 'The photo zooms in slowly').toContain('pf-bg-zoom');
     await expect.poll(activePhoto, { message: 'The photo changes on its own within 20 seconds', timeout: 20_000, intervals: [1_000] }).not.toBe(first);
+    const next = await page.evaluate(() => getComputedStyle(document.querySelector('.pf-hero-bg .pf-bg.on')!).animationName);
+    expect(next, 'The next photo fades in').toContain('pf-bg-in');
   });
 
   await test.step('3. Use the arrows on the caption card', async () => {
