@@ -107,13 +107,19 @@
 
     <!-- Breadcrumb -->
     <div class="vd-crumbs bg-gray-50 dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 py-3 print:hidden">
-      <div role="navigation" aria-label="Breadcrumb" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400">
+      <nav aria-label="Breadcrumb" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-sm text-gray-600 dark:text-slate-400">
         <a routerLink="/" class="hover:text-rose-700 dark:hover:text-rose-400 transition-colors">Home</a>
         <svg class="w-4 h-4 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        <a [routerLink]="listingsParentPath()" class="hover:text-rose-700 dark:hover:text-rose-400 transition-colors">{{ vehicle()!.category === 'van' ? 'Vans' : 'Cars' }}</a>
+        <a [routerLink]="listingsParentPath()" class="shrink-0 hover:text-rose-700 dark:hover:text-rose-400 transition-colors">{{ vehicle()!.category === 'van' ? 'Used vans' : 'Used cars' }}</a>
         <svg class="w-4 h-4 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        <span class="text-gray-900 dark:text-white font-medium truncate">{{ vehicle()!.make }} {{ vehicle()!.model }}</span>
-      </div>
+        @if (makeLink(); as make) {
+          <a [routerLink]="make" class="shrink-0 hover:text-rose-700 dark:hover:text-rose-400 transition-colors">{{ vehicle()!.make }}</a>
+        } @else {
+          <span class="shrink-0">{{ vehicle()!.make }}</span>
+        }
+        <svg class="w-4 h-4 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <a [routerLink]="['/vehicle', vehicle()!.id]" aria-current="page" class="min-w-0 truncate font-medium text-gray-900 dark:text-white">{{ vehicle()!.year }} {{ vehicle()!.make }} {{ vehicle()!.model }}</a>
+      </nav>
     </div>
 
     <div class="print:hidden">

@@ -1,10 +1,10 @@
-import { Component, DOCUMENT, PLATFORM_ID, computed, inject } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, computed, effect, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
 import { Meta, Title } from '@angular/platform-browser';
 import { VehicleService } from '../../services/vehicle.service';
+import { SeoService } from '../../services/seo.service';
 import { VehicleCardComponent } from '../../components/vehicles/vehicle-card/vehicle-card';
 import { PageHeaderComponent } from '../../components/layout/page-header/page-header';
 import { FindMeACarComponent } from '../../components/shared/find-me-a-car/find-me-a-car';
@@ -54,8 +54,7 @@ export class MakePageComponent {
   private readonly vehicles = inject(VehicleService);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
-  private readonly document = inject(DOCUMENT);
-  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly seo = inject(SeoService);
   readonly financeNote = FINANCE_DISCLAIMER_SHORT;
 
   private readonly slug = toSignal(inject(ActivatedRoute).paramMap.pipe(map((p) => p.get('make') ?? '')), { initialValue: '' });
@@ -75,34 +74,22 @@ export class MakePageComponent {
     const n = cars.length;
     return `${n} used ${this.make()} ${n === 1 ? 'vehicle' : 'vehicles'} in stock at DriveLine, from £${from.toLocaleString('en-GB')}. Every one inspected, with warranty and finance available.`;
   });
-  readonly otherMakes = computed(() => {
-    const counts = new Map<string, number>();
-    for (const v of this.vehicles.allStock()) counts.set(v.make, (counts.get(v.make) ?? 0) + 1);
-    return [...counts.entries()]
-      .map(([name, count]) => ({ name, count, slug: makeSlug(name) }))
-      .filter((m) => m.slug !== this.slug())
-      .sort((a, b) => a.name.localeCompare(b.name));
-  });
+  readonly otherMakes = computed(() => this.vehicles.makesInStock().filter((m) => m.slug !== this.slug()));
 
   constructor() {
-    // Own title, description and canonical (route data marks this page as managed).
-    const t = this.heading() + ' | DriveLine';
-    const d = this.lead() || `Used ${this.make()} cars and vans at DriveLine Car Sales, Peterborough.`;
-    this.title.setTitle(t);
-    this.meta.updateTag({ name: 'description', content: d });
-    this.meta.updateTag({ property: 'og:title', content: t });
-    this.meta.updateTag({ property: 'og:description', content: d });
-    this.meta.updateTag({ name: 'twitter:title', content: t });
-    this.meta.updateTag({ name: 'twitter:description', content: d });
-    const url = `https://drivelinecarsales.co.uk/used-cars/${this.slug()}/`;
-    this.meta.updateTag({ property: 'og:url', content: url });
-    let link = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!link) {
-      link = this.document.createElement('link');
-      link.rel = 'canonical';
-      this.document.head.appendChild(link);
-    }
-    link.href = url;
-    if (this.browser && !this.cars().length) this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    // Own title, description and canonical (route data marks this page as managed). An effect, because
+    // moving from one make to another keeps this component and only changes the make.
+    effect(() => {
+      const t = this.heading() + ' | DriveLine';
+      const d = this.lead() || `Used ${this.make()} cars and vans at DriveLine Car Sales, Peterborough.`;
+      this.title.setTitle(t);
+      this.meta.updateTag({ name: 'description', content: d });
+      this.meta.updateTag({ property: 'og:title', content: t });
+      this.meta.updateTag({ property: 'og:description', content: d });
+      this.meta.updateTag({ name: 'twitter:title', content: t });
+      this.meta.updateTag({ name: 'twitter:description', content: d });
+      this.seo.setCanonical(`/used-cars/${this.slug()}`);
+      this.seo.setRobots(this.cars().length ? null : 'noindex');
+    });
   }
 }

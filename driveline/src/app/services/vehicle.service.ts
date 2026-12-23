@@ -9,6 +9,7 @@ import { VEHICLES } from '../data/vehicles.data';
 import { OPEN_PAGES_READ_HUB, STOCK_FROM_HUB } from '../data/stock-source';
 import { firestore } from './firebase-client';
 import { monthlyPaymentForVehicle } from '../utils/finance-display';
+import { makeSlug } from '../utils/make-slug';
 
 @Injectable({
   providedIn: 'root',
@@ -152,6 +153,15 @@ export class VehicleService {
   /** Every vehicle still for sale, unfiltered (for "similar" cars and home counts). */
   readonly allStock = computed(() => this.onSale());
 
+  /** Every make for sale with its page's slug and how many are in stock, A to Z (cars and vans). */
+  readonly makesInStock = computed(() => {
+    const counts = new Map<string, number>();
+    for (const v of this.onSale()) counts.set(v.make, (counts.get(v.make) ?? 0) + 1);
+    return [...counts.entries()]
+      .map(([name, count]) => ({ name, count, slug: makeSlug(name) }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  });
+
   featuredVehicles = computed(() =>
     this.onSale()
       .filter((v) => v.isFeatured)
@@ -268,6 +278,10 @@ export class VehicleService {
   clearFilters() {
     const category = this.filters().category;
     this.filters.set(category ? { category } : {});
+  }
+
+  currentSort(): string {
+    return this.sortBy();
   }
 
   setSortBy(sort: string) {

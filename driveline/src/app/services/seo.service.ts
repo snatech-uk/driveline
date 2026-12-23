@@ -4,14 +4,19 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { DealerContextService } from './dealer-context.service';
+import { SITE_ORIGIN, isFirebaseCopy, withTrailingSlash } from '../constants/site-origin';
 
 interface SeoRouteData {
   title?: string;
   description?: string;
   titleKey?: string;
   descriptionKey?: string;
-  /** The page sets its own title and meta tags (e.g. vehicle detail). */
+  /** The page sets its own title, meta tags, canonical and robots (e.g. vehicle detail). */
   managed?: boolean;
+  /** Robots rule for the page, e.g. "noindex,follow" (none: search engines may list it). */
+  robots?: string;
+  /** Robots rule only while the address carries this query parameter (e.g. /mot-check/?reg=…). */
+  robotsWhenParam?: { param: string; robots: string };
 }
 
 @Injectable({ providedIn: 'root' })
@@ -25,7 +30,8 @@ export class SeoService {
   constructor(@Inject(DOCUMENT) private readonly document: Document) {}
 
   init(): void {
-    this.applyForRoute(this.router.routerState.snapshot.root);
+    // Before the first navigation ends there is no page yet: the prerendered tags stay as they are
+    if (this.router.navigated) this.applyForRoute(this.router.routerState.snapshot.root);
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe(() => this.applyForRoute(this.router.routerState.snapshot.root));
@@ -111,16 +117,43 @@ export class SeoService {
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
 
-    // Match the address GitHub Pages actually serves (folders end in "/"), so there is no redirect.
-    // Prerendered pages use the dealer's public domain so share links are absolute.
-    const browser = isPlatformBrowser(this.platformId);
+    this.setCanonical(this.router.url);
+    const params = this.router.parseUrl(this.router.url).queryParams;
+    const when = seo?.robotsWhenParam;
+    this.setRobots(seo?.robots ?? (when && params[when.param] ? when.robots : null));
+  }
+
+  /** The public address pages are listed under (no trailing slash). Other dealers' sites use their own domain. */
+  origin(): string {
+    if (!this.dealerContext.isTenant) return SITE_ORIGIN;
     const domain = this.dealerContext.dealer()?.customDomains?.[0];
-    const origin = browser ? window.location.origin : domain ? `https://${domain}` : '';
-    if (!origin) return;
-    const path = browser ? window.location.pathname : this.router.url.split(/[?#]/)[0] || '/';
-    const canonical = `${origin}${path === '/' || path.endsWith('/') ? path : path + '/'}`;
-    this.updateCanonical(canonical);
-    this.meta.updateTag({ property: 'og:url', content: canonical });
+    if (domain) return `https://${domain}`;
+    return isPlatformBrowser(this.platformId) ? window.location.origin : '';
+  }
+
+  /** The full public address of a page path: "/cars?make=Audi" gives "https://…/cars/". */
+  publicUrl(path: string): string {
+    const origin = this.origin();
+    return origin ? `${origin}${withTrailingSlash(path)}` : '';
+  }
+
+  /** Sets the page's one canonical link and og:url. */
+  setCanonical(path: string): void {
+    const url = this.publicUrl(path);
+    if (!url) return;
+    this.updateCanonical(url);
+    this.meta.updateTag({ property: 'og:url', content: url });
+  }
+
+  /**
+   * Sets or clears the robots rule. Firebase's own copies of the site (*.web.app, *.firebaseapp.com)
+   * always say noindex; that can only happen on those host names, never on the public domain.
+   */
+  setRobots(rule: string | null): void {
+    const copy = isPlatformBrowser(this.platformId) && isFirebaseCopy(window.location.hostname);
+    const content = copy ? 'noindex' : rule;
+    if (content) this.meta.updateTag({ name: 'robots', content });
+    else this.meta.removeTag('name="robots"');
   }
 
   private getSeoData(route: ActivatedRouteSnapshot): SeoRouteData | null {

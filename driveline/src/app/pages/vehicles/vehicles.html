@@ -166,38 +166,52 @@
 
     <!-- Pagination -->
     @if (totalPages > 1) {
-      <div class="flex items-center justify-center gap-2 mt-10">
-        <button [attr.aria-label]="'Previous page'"
-          (click)="setPage(currentPage() - 1)"
-          [disabled]="currentPage() === 1"
-          class="w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-600 flex items-center justify-center text-gray-500 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 dark:hover:bg-slate-700 dark:hover:text-rose-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-        </button>
+      <nav class="flex flex-wrap items-center justify-center gap-2 mt-10 stock-pager" aria-label="Pages">
+        @if (currentPage() > 1) {
+          <a [routerLink]="pageLink(currentPage() - 1)" queryParamsHandling="preserve" [attr.rel]="filtered ? 'nofollow' : null" aria-label="Previous page"
+            class="w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-600 flex items-center justify-center text-gray-500 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 dark:hover:bg-slate-700 dark:hover:text-rose-400 transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </a>
+        } @else {
+          <span aria-hidden="true" class="w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-600 flex items-center justify-center text-gray-500 opacity-40 cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </span>
+        }
+        <!-- Real links, in the HTML the server sends: they are how search engines reach every car -->
         @for (page of pages; track page) {
-          <button
-            (click)="setPage(page)"
+          <a
+            [routerLink]="pageLink(page)" queryParamsHandling="preserve" [attr.rel]="filtered ? 'nofollow' : null"
+            [attr.aria-label]="'Page ' + page" [attr.aria-current]="currentPage() === page ? 'page' : null"
             [ngClass]="
               currentPage() === page
-                ? 'w-10 h-10 rounded-xl border text-sm font-medium transition-all bg-rose-500 text-white border-rose-500 dark:bg-rose-500'
-                : 'w-10 h-10 rounded-xl border text-sm font-medium transition-all border-gray-200 text-gray-600 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-600 dark:text-gray-300 dark:hover:bg-slate-700 dark:hover:text-rose-400'
+                ? 'w-10 h-10 rounded-xl border text-sm font-medium transition-all flex items-center justify-center bg-rose-500 text-white border-rose-500 dark:bg-rose-500'
+                : 'w-10 h-10 rounded-xl border text-sm font-medium transition-all flex items-center justify-center border-gray-200 text-gray-600 hover:bg-rose-50 hover:text-rose-700 dark:border-slate-600 dark:text-gray-300 dark:hover:bg-slate-700 dark:hover:text-rose-400'
             "
           >
             {{ page }}
-          </button>
+          </a>
         }
-        <button [attr.aria-label]="'Next page'"
-          (click)="setPage(currentPage() + 1)"
-          [disabled]="currentPage() === totalPages"
-          class="w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-600 flex items-center justify-center text-gray-500 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 dark:hover:bg-slate-700 dark:hover:text-rose-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
-        </button>
-      </div>
+        @if (currentPage() < totalPages) {
+          <a [routerLink]="pageLink(currentPage() + 1)" queryParamsHandling="preserve" [attr.rel]="filtered ? 'nofollow' : null" aria-label="Next page"
+            class="w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-600 flex items-center justify-center text-gray-500 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 dark:hover:bg-slate-700 dark:hover:text-rose-400 transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        } @else {
+          <span aria-hidden="true" class="w-10 h-10 rounded-xl border border-gray-200 dark:border-slate-600 flex items-center justify-center text-gray-500 opacity-40 cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </span>
+        }
+      </nav>
     }
   } @else {
     <!-- Empty State -->
@@ -212,6 +226,8 @@
       <a [routerLink]="category === 'van' ? '/vans' : '/cars'" (click)="vehicleService.clearFilters()" class="btn-primary">Clear filters</a>
     </div>
   }
+
+  <app-shop-by-make class="mt-16 block" />
 
   <div id="find-me-a-car" class="mt-16 scroll-mt-24">
     <app-find-me-a-car />

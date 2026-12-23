@@ -19,8 +19,8 @@ import { DealerContextService, telHref } from '../../services/dealer-context.ser
 import { FindMeACarComponent } from '../../components/shared/find-me-a-car/find-me-a-car';
 import { GarageService } from '../../services/garage.service';
 import { meetsUlezStandard } from '../../utils/vehicle-insights';
-import { makeSlug } from '../../utils/make-slug';
 import { FINANCE_DISCLAIMER_SHORT } from '../../utils/finance-display';
+import { SeoService } from '../../services/seo.service';
 import { ThemeService } from '../../services/theme.service';
 import { DEALER_SCHEMA_ID, dealerSchema } from '../../utils/dealer-schema';
 import { PrestigeHomeComponent } from './prestige/prestige-home';
@@ -50,6 +50,7 @@ export class HomeComponent {
   private platformId = inject(PLATFORM_ID);
 
   private dealerContext = inject(DealerContextService);
+  private readonly seo = inject(SeoService);
   /** Dealer's own home page text, on websites run from the Hub. */
   protected readonly site = this.dealerContext;
   protected readonly themeService = inject(ThemeService);
@@ -89,13 +90,9 @@ export class HomeComponent {
   });
 
   /** Makes in stock (most first) for the "By make" links. */
-  readonly makes = computed(() => {
-    const counts = new Map<string, number>();
-    for (const v of this.vehicleService.allStock()) counts.set(v.make, (counts.get(v.make) ?? 0) + 1);
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([name, count]) => ({ name, count, slug: makeSlug(name) }));
-  });
+  readonly makes = computed(() =>
+    [...this.vehicleService.makesInStock()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+  );
 
   readonly ulezCount = computed(
     () => this.vehicleService.allStock().filter((v) => meetsUlezStandard(v)).length,
@@ -139,8 +136,7 @@ export class HomeComponent {
     effect(() => {
       const b = this.business();
       if (!b) return;
-      const domain = this.dealerContext.dealer()?.customDomains?.[0];
-      const base = domain ? `https://${domain}` : isPlatformBrowser(this.platformId) ? window.location.origin : '';
+      const base = this.seo.origin();
       let script = this.document.getElementById(DEALER_SCHEMA_ID) as HTMLScriptElement | null;
       if (!script) {
         script = this.document.createElement('script');

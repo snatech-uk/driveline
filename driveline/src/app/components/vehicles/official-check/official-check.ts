@@ -1,6 +1,6 @@
 import { Component, PLATFORM_ID, computed, effect, inject, input, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { catchError, forkJoin, of } from 'rxjs';
 import type { OfficialCheck, Vehicle } from '../../../models/vehicle.model';
 import { DvlaVehicleService } from '../../../services/dvla-vehicle.service';
@@ -16,7 +16,6 @@ import { formatOfficialDate, officialFromLive, officialRows } from '../../../uti
  */
 @Component({
   selector: 'app-official-check',
-  imports: [RouterLink],
   template: `
     @if (record(); as o) {
       <section class="tool-card !p-5 sm:!p-6" aria-labelledby="official-check-title">
@@ -53,9 +52,10 @@ import { formatOfficialDate, officialFromLive, officialRows } from '../../../uti
           }
         </ul>
 
+        <!-- The link itself names no plate (search engines would list one page per car); a click opens this car's record -->
         <a
-          routerLink="/mot-check"
-          [queryParams]="{ reg: reg() }"
+          href="mot-check/"
+          (click)="openRecord($event)"
           class="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-rose-700 hover:underline dark:text-rose-300"
         >
           See the full MOT history and DVLA record
@@ -75,6 +75,7 @@ import { formatOfficialDate, officialFromLive, officialRows } from '../../../uti
 })
 export class OfficialCheckComponent {
   private readonly lookup = inject(DvlaVehicleService);
+  private readonly router = inject(Router);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly vehicle = input.required<Vehicle>();
@@ -97,6 +98,13 @@ export class OfficialCheckComponent {
     return o ? officialRows(this.vehicle(), o) : [];
   });
   readonly checkedOn = computed(() => formatOfficialDate(this.record()?.checkedAt));
+
+  openRecord(ev: MouseEvent): void {
+    // Opening in a new tab uses the plain link
+    if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    void this.router.navigate(['/mot-check'], { queryParams: { reg: this.reg() } });
+  }
 
   constructor() {
     effect(() => {

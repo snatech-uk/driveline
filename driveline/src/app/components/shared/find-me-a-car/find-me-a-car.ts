@@ -76,7 +76,7 @@ import { scrollFormAlertIntoView } from '../../../utils/scroll-form-alert';
             <button type="submit" class="btn-primary col-span-2 justify-center py-3 disabled:opacity-60" [disabled]="submitting()">
               {{ submitting() ? 'Sending…' : 'Find it for me' }}
             </button>
-            <p class="col-span-2 text-center text-[11px] text-stone-500 dark:text-slate-400">We use your details only to reply about this request. See our <a href="/legal/privacy-policy" class="underline">privacy policy</a>.</p>
+            <p class="col-span-2 text-center text-[11px] text-stone-500 dark:text-slate-400">We use your details only to reply about this request. See our <a href="/legal/privacy-policy/" class="underline">privacy policy</a>.</p>
           </form>
         }
       </div>

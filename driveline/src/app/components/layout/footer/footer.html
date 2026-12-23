@@ -94,6 +94,17 @@
       </div>
     </div>
 
+    @if (makes().length) {
+      <nav class="mt-8 border-t border-stone-800 pt-6" aria-labelledby="footer-makes">
+        <h3 id="footer-makes" class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Shop by make</h3>
+        <ul class="flex flex-wrap gap-x-4 gap-y-1.5">
+          @for (m of makes(); track m.slug) {
+            <li><a [routerLink]="['/used-cars', m.slug]" class="inline-flex min-h-6 items-center text-stone-400 hover:text-rose-200 text-xs transition-colors">Used {{ m.name }}</a></li>
+          }
+        </ul>
+      </nav>
+    }
+
     <div class="mt-8 pt-6 border-t border-stone-800 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500">
         <span>&copy; {{ currentYear }} {{ business.name }}. All rights reserved.</span>

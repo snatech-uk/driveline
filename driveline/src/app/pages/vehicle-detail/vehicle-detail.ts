@@ -29,6 +29,8 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule, isPlatformBrowser, ViewportScroller } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { VehicleService } from '../../services/vehicle.service';
+import { SeoService } from '../../services/seo.service';
+import { makeSlug } from '../../utils/make-slug';
 import { Vehicle } from '../../models/vehicle.model';
 import { PartExchangeFormComponent } from '../../components/shared/part-exchange-form/part-exchange-form';
 import { VehicleCardComponent } from '../../components/vehicles/vehicle-card/vehicle-card';
@@ -83,6 +85,7 @@ export class VehicleDetailComponent implements OnDestroy {
   protected readonly dealerSite = inject(DealerContextService);
   private route = inject(ActivatedRoute);
   private vehicleService = inject(VehicleService);
+  private seo = inject(SeoService);
   private platformId = inject(PLATFORM_ID);
   private enquirySubmit = inject(EnquirySubmitService);
   private dealerContext = inject(DealerContextService);
@@ -374,36 +377,23 @@ export class VehicleDetailComponent implements OnDestroy {
     this.meta.updateTag({ property: 'og:image:width', content: '1200' });
     this.meta.updateTag({ property: 'og:image:height', content: '630' });
     this.meta.updateTag({ property: 'og:image:alt', content: `${v.year} ${v.make} ${v.model} at ${dealerName}` });
-    this.meta.updateTag({ property: 'og:url', content: canonical });
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
     this.meta.updateTag({ name: 'twitter:image', content: shareImage });
-    this.upsertCanonical(canonical);
+    this.seo.setCanonical(`/vehicle/${encodeURIComponent(v.id)}`);
+    this.seo.setRobots(null);
     this.upsertVehicleSchema(v, canonical);
   }
 
+  /** A photo or share image as a full address on the public site (photos kept elsewhere stay as they are). */
   private toAbsoluteUrl(url: string): string {
-    if (!url) return '';
+    const origin = this.seo.origin();
+    if (!url || !origin) return url;
     try {
-      if (!isPlatformBrowser(this.platformId)) {
-        const base = this.getDeployedAppBaseUrl();
-        return base ? new URL(url, `${base}/`).toString() : url;
-      }
-      return new URL(url, window.location.origin).toString();
+      return new URL(url, `${origin}/`).toString();
     } catch {
       return url;
     }
-  }
-
-  private upsertCanonical(url: string): void {
-    const head = this.document.head;
-    let canonical = head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = this.document.createElement('link');
-      canonical.rel = 'canonical';
-      head.appendChild(canonical);
-    }
-    canonical.href = url;
   }
 
   /** Google's car listing data (schema.org Car + Offer). Also written while prerendering, so it is in the page HTML. */
@@ -450,7 +440,7 @@ export class VehicleDetailComponent implements OnDestroy {
         seller: {
           '@type': 'AutoDealer',
           name: this.dealerContext.dealerName(),
-          url: this.getDeployedAppBaseUrl() || canonical,
+          url: this.seo.publicUrl('/') || canonical,
         },
       },
     };
@@ -572,6 +562,14 @@ export class VehicleDetailComponent implements OnDestroy {
     return this.vehicle()?.category === 'van' ? '/vans' : '/cars';
   }
 
+  /** Link to the make's page, or null when no car of that make is for sale (it then has no page). */
+  readonly makeLink = computed(() => {
+    const v = this.vehicle();
+    if (!v) return null;
+    const slug = makeSlug(v.make);
+    return this.vehicleService.makesInStock().some((m) => m.slug === slug) ? ['/used-cars', slug] : null;
+  });
+
   formatMm(value: number | undefined): string {
     if (value == null || Number.isNaN(value)) return '—';
     return `${value.toLocaleString('en-GB')} mm`;
@@ -621,32 +619,10 @@ export class VehicleDetailComponent implements OnDestroy {
     window.print();
   }
 
-  /**
-   * Deployed app root (origin + Angular `base href`), no trailing slash.
-   * Works on GitHub Pages (`/driveline/`), localhost, and production domains.
-   */
-  private getDeployedAppBaseUrl(): string {
-    if (!isPlatformBrowser(this.platformId)) {
-      // Prerendering: use the dealer's public domain so canonical and share links are absolute.
-      const domain = this.dealerContext.dealer()?.customDomains?.[0];
-      return domain ? `https://${domain}` : '';
-    }
-    const raw = document.querySelector('base')?.getAttribute('href')?.trim() || '/';
-    const resolved = new URL(raw, `${window.location.origin}/`);
-    let out = resolved.href.replace(/\/$/, '');
-    if (!out) out = window.location.origin;
-    return out;
-  }
-
-  /** Full URL to this vehicle listing where the app is actually hosted (print / QR). */
+  /** This car's public address (canonical link, page markup, print sheet, QR code and sharing). */
   getCanonicalVehicleListingUrl(): string {
     const v = this.vehicle();
-    if (!v) return '';
-    const base = this.getDeployedAppBaseUrl();
-    if (!base) return '';
-    // Trailing slash: GitHub Pages serves /vehicle/X/ directly (no 301), which WhatsApp and
-    // Facebook prefer when they build a link preview.
-    return `${base}/vehicle/${encodeURIComponent(v.id)}/`;
+    return v ? this.seo.publicUrl(`/vehicle/${encodeURIComponent(v.id)}`) : '';
   }
 
   /** QR image encoding the current deployment listing URL for this vehicle only. */
@@ -657,15 +633,7 @@ export class VehicleDetailComponent implements OnDestroy {
   }
 
   getPrintWebsiteDisplay(): string {
-    const base = this.getDeployedAppBaseUrl();
-    if (!base) return '';
-    try {
-      const u = new URL(`${base}/`);
-      const path = u.pathname.replace(/\/$/, '');
-      return path ? `${u.host}${path}` : u.host;
-    } catch {
-      return '';
-    }
+    return this.seo.origin().replace(/^https?:\/\//, '');
   }
 
   /** Print photos use the 800px WebP (sharp enough for A4, a fraction of the original's size). */

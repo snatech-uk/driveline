@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DealerContextService, telHref } from '../../../services/dealer-context.service';
+import { VehicleService } from '../../../services/vehicle.service';
 import { InstallAppComponent } from '../../shared/install-app/install-app';
 
 @Component({
@@ -12,6 +13,8 @@ import { InstallAppComponent } from '../../shared/install-app/install-app';
 export class FooterComponent {
   protected readonly dealerSite = inject(DealerContextService);
   private readonly dealerContext = inject(DealerContextService);
+  /** A link to every make's page, from every page of the site. */
+  readonly makes = inject(VehicleService).makesInStock;
 
   business = computed(() => this.dealerContext.businessInfo());
   /** Phone link that dials from any phone (tel:+44…, no spaces). */

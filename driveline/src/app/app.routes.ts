@@ -70,6 +70,13 @@ export const routes: Routes = [
     },
   },
   {
+    // Page 2 onwards (page 1 is /cars/): real, prerendered pages, so every car is reachable by links
+    path: 'cars/page/:page',
+    loadComponent: () =>
+      import('./pages/vehicles/vehicles').then((m) => m.VehiclesComponent),
+    data: { category: 'car', seo: { managed: true } },
+  },
+  {
     path: 'vans',
     loadComponent: () =>
       import('./pages/vehicles/vehicles').then((m) => m.VehiclesComponent),
@@ -77,6 +84,13 @@ export const routes: Routes = [
       category: 'van',
       seo: { titleKey: 'vans', descriptionKey: 'vans' },
     },
+  },
+  {
+    // Page 2 onwards (page 1 is /vans/): real, prerendered pages, so every van is reachable by links
+    path: 'vans/page/:page',
+    loadComponent: () =>
+      import('./pages/vehicles/vehicles').then((m) => m.VehiclesComponent),
+    data: { category: 'van', seo: { managed: true } },
   },
   {
     path: 'vehicle/:id',
@@ -137,6 +151,7 @@ export const routes: Routes = [
       seo: {
         title: 'Saved vehicles | DriveLine',
         description: 'The vehicles you have saved at DriveLine Car Sales, Peterborough.',
+        robots: 'noindex,follow',
       },
     },
   },
@@ -147,6 +162,7 @@ export const routes: Routes = [
       seo: {
         title: 'Compare vehicles | DriveLine',
         description: 'Compare used cars and vans from DriveLine side by side: price, mileage, economy, tax and more.',
+        robots: 'noindex,follow',
       },
     },
   },
@@ -167,6 +183,8 @@ export const routes: Routes = [
       seo: {
         title: 'Free MOT history check and DVLA vehicle details | DriveLine',
         description: 'Check any UK vehicle free: full MOT history with advisories and mileage record from the DVSA, plus tax, MOT status and official DVLA details. Instant, no sign-up.',
+        // One result page per number plate is no use in Google; the plain page stays listed
+        robotsWhenParam: { param: 'reg', robots: 'noindex,follow' },
       },
     },
   },

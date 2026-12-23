@@ -25,6 +25,7 @@ import {
   financeTermOptionsForPrice,
   monthlyPaymentForVehicle,
 } from '../../../utils/finance-display';
+import { ShopByMakeComponent } from '../../../components/shared/shop-by-make/shop-by-make';
 import { FindMeACarComponent } from '../../../components/shared/find-me-a-car/find-me-a-car';
 import { RevealOnScrollDirective } from '../../../directives/reveal-on-scroll.directive';
 import { PrestigeTiltDirective, PrestigeMagneticDirective, PrestigeSpotlightDirective } from './prestige-motion';
@@ -109,7 +110,7 @@ const CAR_VIEW_W = 640;
  */
 @Component({
   selector: 'app-prestige-home',
-  imports: [RouterLink, FormsModule, ThumbPipe, FindMeACarComponent, RevealOnScrollDirective, PrestigeTiltDirective, PrestigeMagneticDirective, PrestigeSpotlightDirective, VehicleCheckBandComponent],
+  imports: [RouterLink, FormsModule, ThumbPipe, FindMeACarComponent, RevealOnScrollDirective, PrestigeTiltDirective, PrestigeMagneticDirective, PrestigeSpotlightDirective, VehicleCheckBandComponent, ShopByMakeComponent],
   templateUrl: './prestige-home.html',
   styleUrl: './prestige-home.css',
 })

@@ -1,6 +1,7 @@
 import { ApplicationConfig, ErrorHandler, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { AppErrorHandler } from './utils/stale-chunk';
 import { provideRouter, withInMemoryScrolling, withViewTransitions } from '@angular/router';
+import { LocationStrategy, TrailingSlashPathLocationStrategy } from '@angular/common';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 
 import { routes } from './app.routes';
@@ -13,6 +14,9 @@ export const appConfig: ApplicationConfig = {
     // A page left open across a deploy reloads once instead of breaking (utils/stale-chunk.ts)
     { provide: ErrorHandler, useClass: AppErrorHandler },
     provideHttpClient(withFetch()),
+    // Every address ends in "/", on load, on in-app moves and in every routerLink's href. The host serves
+    // /cars/ and redirects /cars, so an address without the slash cost a redirect on each visit and crawl.
+    { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
     provideRouter(
       routes,
       withViewTransitions(),

@@ -1,0 +1,77 @@
+/**
+ * SEO checks on a built copy of the site, read the way a search engine does: page HTML and links only, no JavaScript.
+ * Crawls every internal link from the home page and checks addresses, canonicals, robots rules and the sitemap.
+ *
+ *   node scripts/serve-dist.mjs            (in another terminal; DIST=… for another build folder)
+ *   node scripts/seo-check.mjs [http://127.0.0.1:4310]
+ */
+const BASE = (process.argv[2] || 'http://127.0.0.1:4310').replace(/\/$/, '');
+const PUBLIC = 'https://drivelinecarsales.co.uk';
+const problems = [];
+const bad = (m) => problems.push(m);
+const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]?.replaceAll('&amp;', '&');
+const tags = (html, re) => html.match(re) ?? [];
+
+const pages = new Map(); // path → { depth, status, html }
+const from = new Map();
+let queue = ['/'];
+pages.set('/', { depth: 0 });
+let redirects = 0;
+const local = (href) => (href.startsWith(PUBLIC) ? href.slice(PUBLIC.length) || '/' : href);
+
+while (queue.length) {
+  const next = [];
+  await Promise.all(queue.map(async (path) => {
+    const page = pages.get(path);
+    const res = await fetch(BASE + path, { redirect: 'manual' });
+    page.status = res.status;
+    if (res.status >= 300 && res.status < 400) { redirects++; bad(`${from.get(path)} links to ${path}, which redirects`); return; }
+    if (res.status !== 200) { bad(`${from.get(path)} links to ${path}: ${res.status}`); return; }
+    page.html = await res.text();
+    if (!/<html/i.test(page.html)) return;
+    for (const tag of tags(page.html, /<a\s[^>]*>/g)) {
+      const raw = attr(tag, 'href');
+      if (!raw || /^(#|tel:|mailto:|sms:|javascript:|blob:|data:)/.test(raw)) continue;
+      const href = local(raw);
+      if (/^(https?:)?\/\//.test(href)) continue;
+      const url = new URL(href, 'http://x/'); // <base href="/">
+      if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) continue;
+      if (!url.pathname.endsWith('/')) bad(`${path} links to ${href} (no "/" at the end)`);
+      if (url.searchParams.has('reg') && !/nofollow/.test(attr(tag, 'rel') ?? '')) bad(`${path} has a followable ?reg= link`);
+      if (url.search) continue;
+      if (!pages.has(url.pathname)) { pages.set(url.pathname, { depth: page.depth + 1 }); from.set(url.pathname, path); next.push(url.pathname); }
+    }
+  }));
+  queue = next;
+}
+
+const NOINDEX = new Set(['/saved/', '/compare/']);
+for (const [path, { status, html }] of pages) {
+  if (status !== 200) continue;
+  const canon = tags(html, /<link\s[^>]*rel="canonical"[^>]*>/g).map((t) => attr(t, 'href'));
+  const og = tags(html, /<meta\s[^>]*property="og:url"[^>]*>/g).map((t) => attr(t, 'content'));
+  if (canon.length !== 1 || canon[0] !== PUBLIC + path) bad(`${path} canonical: ${canon.join(', ') || 'none'}`);
+  if (og.length !== 1 || og[0] !== PUBLIC + path) bad(`${path} og:url: ${og.join(', ') || 'none'}`);
+  const robots = tags(html, /<meta\s[^>]*name="robots"[^>]*>/g).map((t) => attr(t, 'content')).join();
+  if (NOINDEX.has(path) ? robots !== 'noindex,follow' : /noindex/.test(robots)) bad(`${path} robots: ${robots || 'none'}`);
+}
+
+const xml = await (await fetch(`${BASE}/sitemap.xml`)).text();
+const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => !/\.(jpe?g|webp|png)$/i.test(u));
+for (const u of listed) {
+  const p = local(u);
+  if (!pages.has(p)) { bad(`sitemap page not reachable by links: ${p}`); continue; }
+  if (NOINDEX.has(p) || /\/page\/\d+\/|\?/.test(p)) bad(`should not be in the sitemap: ${p}`);
+}
+const cars = [...pages].filter(([p]) => /^\/vehicle\//.test(p));
+const inMap = listed.filter((u) => u.includes('/vehicle/')).length;
+if (cars.length !== inMap) bad(`${cars.length} cars found by links, ${inMap} in the sitemap`);
+const deepest = Math.max(...cars.map(([, v]) => v.depth));
+if (deepest > 3) bad(`a car is ${deepest} clicks from home`);
+const beyond = await fetch(`${BASE}/cars/page/99/`, { redirect: 'manual' });
+if (beyond.status !== 404) bad(`/cars/page/99/ gives ${beyond.status}, not 404`);
+
+console.log(`${pages.size} pages, ${cars.length} cars (deepest ${deepest} clicks), ${[...pages.keys()].filter((p) => p.startsWith('/used-cars/')).length} make pages, ${[...pages.keys()].filter((p) => /\/page\/\d/.test(p)).length} list pages, ${redirects} redirects, ${listed.length} in the sitemap`);
+for (const p of problems.slice(0, 40)) console.log('✗', p);
+console.log(problems.length ? `${problems.length} problem(s)` : '✓ all checks passed');
+process.exit(problems.length ? 1 : 0);

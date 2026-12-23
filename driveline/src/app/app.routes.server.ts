@@ -2,6 +2,20 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 import { environment } from '../environments/environment';
 import { VEHICLES } from './data/vehicles.data';
 import { makeSlug } from './utils/make-slug';
+import { listingPagesAfterFirst } from './utils/listing-pages';
+
+/**
+ * Page 2 onwards of a stock list. With only one page there is nothing to prerender, and the route must then
+ * not be a Prerender one: a parameter route that returns no pages makes Angular (21.2) skip the NEXT parameter
+ * route without an error, which silently dropped every /vehicle/ page from the build.
+ */
+function listingPages(list: 'cars' | 'vans', category: 'car' | 'van'): ServerRoute {
+  const onSale = VEHICLES.filter((v) => v.status !== 'sold' && v.category === category).length;
+  const pages = listingPagesAfterFirst(onSale);
+  const path = `${list}/page/:page`;
+  if (!pages.length) return { path, renderMode: RenderMode.Client };
+  return { path, renderMode: RenderMode.Prerender, getPrerenderParams: async () => pages.map((page) => ({ page })) };
+}
 
 export const serverRoutes: ServerRoute[] = [
   // Static (GitHub Pages) builds bake stock into the app, so every vehicle gets a real,
@@ -22,6 +36,8 @@ export const serverRoutes: ServerRoute[] = [
     getPrerenderParams: async () =>
       [...new Set(VEHICLES.filter((v) => v.status !== 'sold').map((v) => makeSlug(v.make)))].map((make) => ({ make })),
   },
+  listingPages('cars', 'car'),
+  listingPages('vans', 'van'),
   {
     path: 'legal/:page',
     renderMode: RenderMode.Prerender,

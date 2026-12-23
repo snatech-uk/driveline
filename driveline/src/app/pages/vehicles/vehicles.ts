@@ -2,10 +2,12 @@ import { DealerContextService } from '../../services/dealer-context.service';
 import { FindMeACarComponent } from '../../components/shared/find-me-a-car/find-me-a-car';
 import { PhotoPendingComponent } from '../../components/shared/photo-pending/photo-pending';
 import { FINANCE_DISCLAIMER_SHORT } from '../../utils/finance-display';
-import { Component, inject, signal, OnInit, PLATFORM_ID } from '@angular/core';
+import { Component, DestroyRef, inject, signal, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterLink, ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Router, RouterLink, ActivatedRoute } from '@angular/router';
+import { Meta, Title } from '@angular/platform-browser';
 import { VehicleService } from '../../services/vehicle.service';
 import { Vehicle, SearchFilters } from '../../models/vehicle.model';
 import { monthlyPaymentForVehicle } from '../../utils/finance-display';
@@ -13,10 +15,13 @@ import { VehicleCardComponent } from '../../components/vehicles/vehicle-card/veh
 import { SearchWidgetComponent } from '../../components/search/search-widget/search-widget';
 import { AlertButtonComponent } from '../../components/shared/alert-button/alert-button';
 import type { SavedSearch } from '../../services/alerts.service';
+import { SeoService } from '../../services/seo.service';
+import { ShopByMakeComponent } from '../../components/shared/shop-by-make/shop-by-make';
+import { LISTING_PAGE_SIZE } from '../../utils/listing-pages';
 
 @Component({
   selector: 'app-vehicles',
-  imports: [FormsModule, CommonModule, RouterLink, VehicleCardComponent, SearchWidgetComponent, FindMeACarComponent, PhotoPendingComponent, AlertButtonComponent],
+  imports: [FormsModule, CommonModule, RouterLink, VehicleCardComponent, SearchWidgetComponent, FindMeACarComponent, PhotoPendingComponent, AlertButtonComponent, ShopByMakeComponent],
   templateUrl: './vehicles.html',
   styleUrl: './vehicles.css',
 })
@@ -24,14 +29,18 @@ export class VehiclesComponent implements OnInit {
   /** Phone and WhatsApp details of the dealer this website belongs to. */
   protected readonly dealerSite = inject(DealerContextService);
   private route = inject(ActivatedRoute);
-  private platformId = inject(PLATFORM_ID);
+  private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
+  private seo = inject(SeoService);
+  private title = inject(Title);
+  private meta = inject(Meta);
   vehicleService = inject(VehicleService);
   readonly financeNote = FINANCE_DISCLAIMER_SHORT;
 
   category: 'car' | 'van' = 'car';
   viewMode = signal<'grid' | 'list'>('grid');
   currentPage = signal(1);
-  itemsPerPage = 9;
+  itemsPerPage = LISTING_PAGE_SIZE;
 
   sortOptions = [
     { label: 'Newest First', value: 'dateAdded-desc' },
@@ -41,7 +50,8 @@ export class VehiclesComponent implements OnInit {
     { label: 'Newest Year', value: 'year-desc' },
   ];
 
-  selectedSort = 'dateAdded-desc';
+  /** The order chosen on an earlier page of the list still applies on the next one. */
+  selectedSort = this.vehicleService.currentSort();
 
   ngOnInit() {
     const routeCategory = this.route.snapshot.data['category'];
@@ -67,6 +77,45 @@ export class VehiclesComponent implements OnInit {
       bodyType: params.get('bodyType') || undefined,
     };
     this.vehicleService.setFilters(filters);
+    // Moving from page 2 to page 3 keeps this component and only changes the number
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((p) => this.openPage(p.get('page')));
+  }
+
+  /** /cars/page/N/: shows page N, with its own title and canonical. A page that does not exist opens the list. */
+  private openPage(param: string | null): void {
+    if (param === null) return;
+    const page = Number(param);
+    if (!Number.isInteger(page) || page < 2 || page > this.totalPages) {
+      void this.router.navigate([this.listPath], { queryParamsHandling: 'preserve', replaceUrl: true });
+      return;
+    }
+    this.currentPage.set(page);
+    const kind = this.category === 'van' ? 'vans' : 'cars';
+    const name = this.dealerSite.isTenant ? this.dealerSite.dealerName() : 'DriveLine Car Sales';
+    const title = `Used ${kind} for sale, page ${page} | ${name}`;
+    const description = `Page ${page} of ${this.totalPages} of the used ${kind} for sale at ${name}, ${this.dealerSite.locationLabel()}. Finance, part exchange and warranty available.`;
+    this.title.setTitle(title);
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ property: 'og:title', content: title });
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ name: 'twitter:title', content: title });
+    this.meta.updateTag({ name: 'twitter:description', content: description });
+    this.seo.setCanonical(this.pageLink(page));
+    this.seo.setRobots(null);
+  }
+
+  get listPath(): string {
+    return this.category === 'van' ? '/vans' : '/cars';
+  }
+
+  /** The address of a page of this list (page 1 is the list itself). */
+  pageLink(page: number): string {
+    return page > 1 ? `${this.listPath}/page/${page}` : this.listPath;
+  }
+
+  /** Links between pages of a filtered list are for visitors only, not for search engines to follow. */
+  get filtered(): boolean {
+    return this.route.snapshot.queryParamMap.keys.length > 0;
   }
 
   private toNumber(v: string | null): number | undefined {
@@ -126,7 +175,9 @@ export class VehiclesComponent implements OnInit {
   }
 
   get paginatedVehicles() {
-    const start = (this.currentPage() - 1) * this.itemsPerPage;
+    // Cars sold since the page was built can leave fewer pages: show the last one, never an empty page
+    const page = Math.max(1, Math.min(this.currentPage(), this.totalPages));
+    const start = (page - 1) * this.itemsPerPage;
     return this.allVehicles.slice(start, start + this.itemsPerPage);
   }
 
@@ -136,16 +187,8 @@ export class VehiclesComponent implements OnInit {
 
   onSortChange() {
     this.vehicleService.setSortBy(this.selectedSort);
-    this.currentPage.set(1);
-  }
-
-  setPage(page: number) {
-    if (page >= 1 && page <= this.totalPages) {
-      this.currentPage.set(page);
-      if (isPlatformBrowser(this.platformId)) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
+    // A new order starts from its first page
+    if (this.currentPage() > 1) void this.router.navigate([this.listPath], { queryParamsHandling: 'preserve' });
   }
 
   setViewMode(mode: 'grid' | 'list') {

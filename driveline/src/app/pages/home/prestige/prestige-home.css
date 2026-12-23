@@ -32,6 +32,7 @@
 .pf-h2 .pf-gold, .pf-statement span.lit.pf-gold { color: var(--pf-gold-head); }
 .pf-h2-dark .pf-gold { color: #c9a66b; }
 .pf-sec { padding-top: clamp(4rem, 9vw, 7.5rem); padding-bottom: 0; }
+.pf-makes { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .pf-center { display: flex; justify-content: center; margin-top: 2.5rem; }
 .pf-kicker { font-family: var(--pf-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pf-muted); margin-bottom: 0.9rem; }
 .pf-h2 {

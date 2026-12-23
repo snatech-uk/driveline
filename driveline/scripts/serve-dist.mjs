@@ -1,6 +1,7 @@
 /**
  * Serves dist/driveline/browser like GitHub Pages does: real files first, folder
- * index.html for /cars etc., and 404.html (the app) for routes with no file, e.g. /hub.
+ * index.html for /cars/ etc. (a folder asked for without its "/" is redirected with a 301, as
+ * GitHub Pages and Firebase Hosting do), and 404.html (the app) for routes with no file, e.g. /hub.
  *
  *   node scripts/serve-dist.mjs   →  http://127.0.0.1:4310
  */
@@ -19,9 +20,15 @@ const TYPES = {
 };
 
 createServer((req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  const url = new URL(req.url, 'http://x');
+  const path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
   let file = join(ROOT, path);
   let status = 200;
+  if (!url.pathname.endsWith('/') && existsSync(file) && statSync(file).isDirectory()) {
+    res.writeHead(301, { Location: `${url.pathname}/${url.search}` });
+    res.end();
+    return;
+  }
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file)) {
     file = join(ROOT, '404.html');
