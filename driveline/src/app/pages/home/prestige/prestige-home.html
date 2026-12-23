@@ -5,9 +5,9 @@
   <div class="pf-hero-bg" aria-hidden="true">
     @for (s of slides(); track s.id; let i = $index) {
       @if (slideNear(i)) {
-        <picture class="pf-bg" [class.on]="slide() === i" [class.out]="lastSlide() === i && slide() !== i">
-          @if (s.webp) { <source type="image/webp" [attr.srcset]="s.webp" sizes="100vw" /> }
-          <img [src]="s.src" [attr.srcset]="s.srcset" [attr.sizes]="s.srcset ? '100vw' : null" alt="" [attr.fetchpriority]="i === 0 ? 'high' : null" decoding="async" [attr.width]="s.width" [attr.height]="s.height" />
+        <picture class="pf-bg" [class.on]="slide() === i" [class.out]="lastSlide() === i && slide() !== i" [class.first]="i === 0 && lastSlide() < 0">
+          @if (s.webp) { <source type="image/webp" [attr.srcset]="s.webp" [attr.sizes]="heroSizes" /> }
+          <img [src]="s.src" [attr.srcset]="s.srcset" [attr.sizes]="s.srcset ? heroSizes : null" alt="" [attr.fetchpriority]="i === 0 ? 'high' : 'low'" decoding="async" [attr.width]="s.width" [attr.height]="s.height" />
         </picture>
       }
     }
@@ -134,9 +134,9 @@
         <path class="pf-car-beam" d="M576 84 L800 52 L800 140 Z" fill="url(#pfCarBeam)" />
         <ellipse cx="324" cy="199" rx="282" ry="10" fill="#000" opacity="0.6" filter="url(#pfCarSoft)" />
         <g class="pf-car-body">
-          <image class="pf-car-photo" href="road/driveline-suv.webp" x="50.58" y="-5.77" width="546.7" height="208.03" preserveAspectRatio="none" />
-          <g transform="translate(160.63 152.56)"><g class="pf-wheel"><image class="pf-car-photo" href="road/driveline-suv-rim-rear.webp" x="-37.63" y="-37.63" width="75.26" height="75.26" /></g></g>
-          <g transform="translate(511.02 149.01)"><g class="pf-wheel"><image class="pf-car-photo" href="road/driveline-suv-rim-front.webp" x="-37.63" y="-37.63" width="75.26" height="75.26" /></g></g>
+          <image class="pf-car-photo" [attr.href]="roadNear() ? 'road/driveline-suv.webp' : null" x="50.58" y="-5.77" width="546.7" height="208.03" preserveAspectRatio="none" />
+          <g transform="translate(160.63 152.56)"><g class="pf-wheel"><image class="pf-car-photo" [attr.href]="roadNear() ? 'road/driveline-suv-rim-rear.webp' : null" x="-37.63" y="-37.63" width="75.26" height="75.26" /></g></g>
+          <g transform="translate(511.02 149.01)"><g class="pf-wheel"><image class="pf-car-photo" [attr.href]="roadNear() ? 'road/driveline-suv-rim-front.webp' : null" x="-37.63" y="-37.63" width="75.26" height="75.26" /></g></g>
           <text class="pf-car-name" x="336" y="124" text-anchor="middle">@if (dealer.isTenant) { {{ dealer.dealerName() }} } @else { <tspan>Drive</tspan><tspan class="pf-car-name-gold">Line</tspan> }</text>
           <path class="pf-car-head-glow" d="M558 79 L578 86" stroke="#ffe7a3" stroke-width="10" stroke-linecap="round" filter="url(#pfCarGlow)" />
           <path class="pf-car-tail-glow" d="M70 74 L86 71" stroke="#ff3a3a" stroke-width="10" stroke-linecap="round" filter="url(#pfCarGlow)" />

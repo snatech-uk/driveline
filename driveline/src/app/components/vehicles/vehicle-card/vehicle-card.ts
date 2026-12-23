@@ -1,6 +1,7 @@
 import { DealerContextService } from '../../../services/dealer-context.service';
 import {
   Component,
+  DOCUMENT,
   Input,
   OnChanges,
   SimpleChanges,
@@ -19,6 +20,7 @@ import { GarageService } from '../../../services/garage.service';
 import { euroStandard, meetsUlezStandard, priceReduction } from '../../../utils/vehicle-insights';
 import { PhotoPendingComponent } from '../../shared/photo-pending/photo-pending';
 import { IMG_SIZES, webpSrcset } from '../../../utils/stock-image';
+import { preloadImage } from '../../../utils/preload-image';
 import { advertAgreesWithRecords } from '../../../utils/official-check';
 
 @Component({
@@ -31,12 +33,15 @@ export class VehicleCardComponent implements OnChanges {
   /** Phone and WhatsApp details of the dealer this website belongs to. */
   protected readonly dealerSite = inject(DealerContextService);
   @Input({ required: true }) vehicle!: Vehicle;
+  /** The first card of a list: its photo is the largest thing on the screen, so it is not left for later. */
+  @Input() priority = false;
 
   readonly financeDisclaimerShort = FINANCE_DISCLAIMER_SHORT;
   readonly sizes = IMG_SIZES;
   readonly webp = webpSrcset;
 
   private platformId = inject(PLATFORM_ID);
+  private readonly document = inject(DOCUMENT);
   private router = inject(Router);
   protected readonly garage = inject(GarageService);
 
@@ -104,7 +109,15 @@ export class VehicleCardComponent implements OnChanges {
   hoverImageIndex = signal(0);
   private hoverTimer: ReturnType<typeof setInterval> | null = null;
 
+  /** Prerendering: <head> asks for the first card's photo, so it starts with the page. */
+  private preloadFirst(): void {
+    if (!this.priority || isPlatformBrowser(this.platformId) || !this.hasPhotos()) return;
+    const src = this.cardImageSrc();
+    preloadImage(this.document, { src, srcset: webpSrcset(src), sizes: IMG_SIZES.card });
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
+    if (changes['vehicle']?.firstChange) this.preloadFirst();
     if (changes['vehicle']) {
       this.stopHoverSlideshow();
       this.hoverImageIndex.set(0);

@@ -24,6 +24,10 @@ const CACHE_MS = 60_000;
 const OWN_PHOTO =
   /^https?:\/\/(?:www\.)?(?:drivelinecarsales\.co\.uk|driveline-car-sales\.web\.app)\/(stock\/[^?#]+?)(?:-(?:480|800|1600)\.webp|\.(?:jpe?g|png))$/i;
 
+/** A photo added in SNA Hub: the build copies it onto the website (same rule as scripts/hub-photos.mjs). */
+const HUB_PHOTO =
+  /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/snatech-hub[\w.-]*\/o\/dealers%2Fdriveline%2Fvehicles%2F([\w-]+)%2F([\w-]+?)(-s)?\.(jpe?g|png)(?:\?|$)/i;
+
 /** The website's car fields. SNA Hub's record holds more (its own photo list, who saved it). */
 const FIELDS = [
   'id', 'make', 'model', 'derivative', 'year', 'price', 'monthlyPrice', 'mileage', 'transmission', 'fuelType', 'engineSize',
@@ -115,6 +119,11 @@ function websiteCar(rec: Rec, has: (path: string) => boolean, cutoff: string): V
   if (car['status'] === 'live') delete car['status'];
   const photo = (u: unknown) => {
     if (!isStr(u)) return u;
+    const copy = HUB_PHOTO.exec(u);
+    if (copy) {
+      const path = `stock/hub/${copy[1]}-${copy[2]}.${copy[4].toLowerCase()}`;
+      return has(path) ? path : u;
+    }
     const m = OWN_PHOTO.exec(u);
     if (!m) return u;
     const local = ['jpg', 'jpeg', 'png'].map((e) => `${m[1]}.${e}`).find(has);

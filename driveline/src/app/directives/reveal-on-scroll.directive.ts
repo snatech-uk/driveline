@@ -10,7 +10,7 @@ import { isPlatformBrowser } from '@angular/common';
 
 /**
  * Fades/slides the host into view once when it enters the viewport.
- * Respects prefers-reduced-motion via global CSS (.reveal-init / .reveal-visible).
+ * Wider screens only: on phones and with prefers-reduced-motion the block is shown at once.
  */
 @Directive({
   selector: '[appReveal]',
@@ -28,6 +28,12 @@ export class RevealOnScrollDirective implements OnDestroy {
         return;
       }
       const node = this.el.nativeElement;
+      // Phones, and visitors who asked for less motion: everything is simply there. Watching and fading in dozens
+      // of blocks kept a phone's processor busy while the page loaded.
+      if (matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) {
+        node.classList.add('reveal-visible');
+        return;
+      }
       // Already on screen (or scrolled past) when the page loads: leave it visible.
       // Hiding it and fading it back in is what made sections flash on load.
       const top = node.getBoundingClientRect().top;

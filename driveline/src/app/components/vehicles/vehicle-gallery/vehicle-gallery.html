@@ -24,7 +24,8 @@
         <img [src]="vehicle()!.thumbBlur" alt="" aria-hidden="true" class="tile-blur" loading="lazy" />
       }
       <picture class="contents">
-        <source type="image/webp" [attr.srcset]="srcset(images()[0])" sizes="(max-width: 767px) 1px, (min-width: 1600px) 1150px, (min-width: 1280px) 820px, 64vw" />
+        <source media="(max-width: 767px)" [attr.srcset]="blank" />
+        <source type="image/webp" [attr.srcset]="srcset(images()[0])" [attr.sizes]="sizes.galleryMain" />
         <img [src]="images()[0]" [alt]="title() + ' — main photo'" fetchpriority="high" width="800" height="600" />
       </picture>
       <span class="tile-shade" aria-hidden="true"></span>
@@ -60,7 +61,8 @@
           <!-- Photos load as the visitor swipes (two ahead once the page has loaded), not all at once -->
           @if ($index <= stripReach() + stripAhead()) {
             <picture class="contents">
-              <source type="image/webp" [attr.srcset]="srcset(src)" sizes="(min-width: 768px) 1px, 100vw" />
+              <source media="(min-width: 768px)" [attr.srcset]="blank" />
+              <source type="image/webp" [attr.srcset]="srcset(src)" [attr.sizes]="sizes.full" />
               <img [src]="src" [alt]="title() + ' — photo ' + ($index + 1)" [attr.loading]="$index === 0 ? null : 'lazy'" [attr.fetchpriority]="$index === 0 ? 'high' : null" decoding="async" width="800" height="600" />
             </picture>
           }

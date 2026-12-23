@@ -1,0 +1,670 @@
+/**
+ * The Forecourt theme. Visitors only ever see Prestige (services/theme.service.ts), so these rules are their own
+ * file, downloaded only when Forecourt is on. Everything shared stays in styles.css.
+ * A rule here that restyles a utility class (.rounded-xl, .text-gray-500) does not reach the shared classes built
+ * from it with @apply (.card, .form-input): name those too.
+ */
+/* =====================================================================================
+   FORECOURT THEME  (html[data-theme='forecourt'])
+   Motorsport dealer look, deliberately unlike Prestige: tall condensed capitals (Barlow
+   Condensed), sharp corners with a cut-off corner, slanted red tags, red racing stripes,
+   a solid dark header and red bars that sweep in on hover. Charcoal and signal red on
+   warm off-white. Fonts load on demand (ThemeService / index.html).
+   ===================================================================================== */
+html[data-theme='forecourt'] {
+  /* Signal red (replaces rose): 600+ carry white text at WCAG AA */
+  --p-rose-50: 254 242 238; --p-rose-100: 253 228 220; --p-rose-200: 251 200 184; --p-rose-300: 248 160 135; --p-rose-400: 242 108 76; --p-rose-500: 226 51 14; --p-rose-600: 196 40 8; --p-rose-700: 163 33 7; --p-rose-800: 133 28 8; --p-rose-900: 110 26 10; --p-rose-950: 60 12 4;
+  /* Hot orange (replaces orange) */
+  --p-orange-50: 255 245 237; --p-orange-100: 255 230 210; --p-orange-200: 254 205 170; --p-orange-300: 253 172 120; --p-orange-400: 250 133 70; --p-orange-500: 240 100 30; --p-orange-600: 205 75 15; --p-orange-700: 170 58 12; --p-orange-800: 138 47 14; --p-orange-900: 112 40 15; --p-orange-950: 60 18 6;
+  /* Neutrals from warm off-white to near-black (replace stone and gray) */
+  --p-stone-50: 244 242 238; --p-stone-100: 236 234 229; --p-stone-200: 222 219 213; --p-stone-300: 200 197 191; --p-stone-400: 155 152 148; --p-stone-500: 106 104 101; --p-stone-600: 82 81 79; --p-stone-700: 60 59 58; --p-stone-800: 36 36 38; --p-stone-900: 18 18 20; --p-stone-950: 12 12 14;
+  --p-gray-50: 244 242 238; --p-gray-100: 236 234 229; --p-gray-200: 222 219 213; --p-gray-300: 200 197 191; --p-gray-400: 155 152 148; --p-gray-500: 106 104 101; --p-gray-600: 82 81 79; --p-gray-700: 60 59 58; --p-gray-800: 36 36 38; --p-gray-900: 18 18 20; --p-gray-950: 12 12 14;
+  /* Charcoal (replaces slate; mostly dark mode) */
+  --p-slate-50: 244 242 238; --p-slate-100: 235 233 229; --p-slate-200: 214 211 206; --p-slate-300: 186 183 178; --p-slate-400: 150 147 143; --p-slate-500: 112 110 107; --p-slate-600: 76 75 74; --p-slate-700: 52 52 55; --p-slate-800: 34 34 37; --p-slate-900: 24 24 27; --p-slate-950: 15 15 18;
+
+  --dl-font-sans: Barlow, system-ui, sans-serif;
+  --dl-font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --dl-font-mono: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+
+  --dl-surface-rgb: 244 242 238;
+  --dl-surface-raised-rgb: 255 255 255;
+  --dl-surface-sunken-rgb: 236 234 229;
+  --dl-ink-rgb: 18 18 20;
+  --dl-ink-muted-rgb: 82 81 79;
+  --dl-ink-faint-rgb: 106 104 101;
+  --dl-line-rgb: 222 219 213;
+  --dl-brand-rgb: 214 47 12;
+  --dl-brand-deep-rgb: 163 33 7;
+  --dl-brand-soft-rgb: 253 228 220;
+  --dl-accent-rgb: 205 75 15;
+  --dl-state-reduced-rgb: 163 33 7;
+  --dl-state-sold-rgb: 18 18 20;
+  --dl-radius-md: 0.25rem;
+  --dl-radius-lg: 0.375rem;
+  --dl-shadow-card: 0 1px 0 rgb(18 18 20 / 0.06);
+  --dl-shadow-pop: 0 18px 36px -18px rgb(18 18 20 / 0.45);
+
+  --dl-surface: rgb(244 242 238);
+  --dl-surface-warm: #ecebe6;
+  --dl-accent-deep: #a32107;
+  --dl-glow-rose: rgb(226 51 14 / 0.16);
+  --dl-gradient-brand: linear-gradient(135deg, #e2330e 0%, #c42808 100%);
+  --dl-gradient-hero: linear-gradient(125deg, #0f0f12 0%, #18181b 60%, #2a1210 100%);
+  --dl-gradient-banner: linear-gradient(105deg, #121214 0%, #2a1210 60%, #a32107 100%);
+  /* The cut-off corner used on buttons, cards and panels */
+  --fc-cut: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  --fc-cut-sm: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  --fc-stripes: repeating-linear-gradient(-55deg, #e2330e 0 10px, transparent 10px 20px);
+}
+html.dark[data-theme='forecourt'] {
+  --dl-surface-rgb: 15 15 18;
+  --dl-surface-raised-rgb: 30 30 34;
+  --dl-surface-sunken-rgb: 24 24 27;
+  --dl-ink-rgb: 244 242 238;
+  --dl-ink-muted-rgb: 214 211 206;
+  --dl-ink-faint-rgb: 155 152 148;
+  --dl-line-rgb: 52 52 55;
+  --dl-brand-rgb: 255 106 69;
+  --dl-brand-deep-rgb: 226 51 14;
+  --dl-brand-soft-rgb: 60 18 8;
+  --dl-state-reduced-rgb: 214 47 12;
+  --dl-state-sold-rgb: 244 242 238;
+  --dl-surface: #0f0f12;
+  --dl-surface-warm: #18181b;
+}
+/* ---- Type: tall condensed capitals, labels in condensed small caps ---- */
+html[data-theme='forecourt'] body { font-family: var(--dl-font-sans); }
+html[data-theme='forecourt'] :is(.font-display, .section-title, .page-title, .home-hero-title, .theme-title) { font-family: var(--dl-font-display); }
+html[data-theme='forecourt'] :is(.section-title, .page-title, .home-hero-title, .theme-title) {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+}
+html[data-theme='forecourt'] .section-title { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+html[data-theme='forecourt'] :is(.tool-kicker, .kicker, .uppercase.tracking-wider, .uppercase.tracking-widest, .uppercase.tracking-wide) {
+  font-family: var(--dl-font-mono);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+/* Red words: italic, like a race number */
+html[data-theme='forecourt'] .title-accent { color: rgb(var(--p-rose-500)); font-style: italic; }
+html.dark[data-theme='forecourt'] .title-accent { color: rgb(var(--dl-brand-rgb)); }
+html[data-theme='forecourt'] :is(.page-title, .home-hero-title) .title-accent { color: #ff6a45; }
+html[data-theme='forecourt'] .gradient-text { background: none; -webkit-text-fill-color: #ff6a45; color: #ff6a45; font-style: italic; }
+/* Section titles: a slanted red bar underneath instead of a line */
+html[data-theme='forecourt'] .section-title::after {
+  width: 3.5rem;
+  height: 6px;
+  border-radius: 0;
+  background: #e2330e;
+  box-shadow: none;
+  transform: skewX(-25deg);
+}
+/* ---- Buttons: square with a cut corner, red fill sweeps in on hover ---- */
+html[data-theme='forecourt'] :is(.btn-primary, .btn-secondary, .btn-outline, .btn-accent) {
+  border-radius: 0;
+  clip-path: var(--fc-cut-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--dl-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transform: none;
+  box-shadow: none;
+}
+html[data-theme='forecourt'] :is(.btn-primary, .btn-accent) {
+  background-image: linear-gradient(90deg, #121214 0 50%, transparent 50% 100%);
+  background-size: 202% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.45s cubic-bezier(0.65, 0, 0.35, 1), color 0.3s;
+}
+html[data-theme='forecourt'] .btn-primary,
+html[data-theme='forecourt'] .btn-primary:hover { background-color: rgb(var(--dl-brand-rgb)); color: #fff; box-shadow: none; }
+html[data-theme='forecourt'] :is(.btn-primary, .btn-accent):hover { background-position: 0 0; color: #fff; }
+html.dark[data-theme='forecourt'] .btn-primary,
+html.dark[data-theme='forecourt'] .btn-primary:hover { background-color: #d62f0c; }
+html.dark[data-theme='forecourt'] :is(.btn-primary, .btn-accent) { background-image: linear-gradient(90deg, #f4f2ee 0 50%, transparent 50% 100%); }
+html.dark[data-theme='forecourt'] :is(.btn-primary, .btn-accent):hover { color: #121214; }
+html[data-theme='forecourt'] .btn-accent,
+html[data-theme='forecourt'] .btn-accent:hover { background-color: #121214; color: #fff; }
+html[data-theme='forecourt'] .btn-accent { background-image: linear-gradient(90deg, #d62f0c 0 50%, transparent 50% 100%); }
+html[data-theme='forecourt'] .btn-outline { border: 2px solid currentColor; color: rgb(var(--dl-ink-rgb)); }
+html[data-theme='forecourt'] .btn-outline:hover { background: rgb(var(--dl-ink-rgb)); color: rgb(var(--dl-surface-rgb)); }
+html[data-theme='forecourt'] .btn-action-accent,
+html[data-theme='forecourt'] .btn-action-accent:hover { background: #121214; border-color: #121214; box-shadow: none; border-radius: 0; }
+/* ---- Cards and panels: square, flat, a red bar draws along the bottom on hover ---- */
+html[data-theme='forecourt'] .card { border-radius: 0.25rem; box-shadow: var(--dl-shadow-card); }
+html[data-theme='forecourt'] .card:hover { border-color: rgb(var(--dl-ink-rgb) / 0.35); box-shadow: var(--dl-shadow-pop); }
+html[data-theme='forecourt'] :is(.glass-warm, .glass, .tool-card) { border-radius: 0.25rem; }
+html[data-theme='forecourt'] .glass-warm { background: rgb(255 255 255 / 0.97); border-color: rgb(222 219 213); }
+html.dark[data-theme='forecourt'] .glass-warm { background: rgb(30 30 34 / 0.97); border-color: rgb(52 52 55); }
+html[data-theme='forecourt'] .tool-card { border-top: 4px solid #e2330e; }
+/* ---- Header: always a solid dark bar with a red edge; links get a sliding underline ---- */
+html[data-theme='forecourt'] .header-shell {
+  background-color: #121214 !important;
+  border-color: #e2330e !important;
+  border-bottom-width: 3px !important;
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.6) !important;
+}
+html[data-theme='forecourt'] .header-glow-line { opacity: 0 !important; }
+html[data-theme='forecourt'] .header-shell .logo-wordmark { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+html[data-theme='forecourt'] .header-shell .logo-wordmark > span:first-child { color: #f4f2ee; font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; font-size: 1.5rem; }
+html[data-theme='forecourt'] .header-shell .logo-tagline { color: #ff6a45 !important; }
+html[data-theme='forecourt'] .header-shell .nav-pill-track { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+html[data-theme='forecourt'] .header-shell .nav-pill-link {
+  position: relative;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgb(244 242 238 / 0.82) !important;
+  font-family: var(--dl-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+html[data-theme='forecourt'] .header-shell .nav-pill-link::after {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.15rem;
+  height: 3px;
+  background: #e2330e;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+html[data-theme='forecourt'] .header-shell .nav-pill-link:is(:hover, .active) { color: #fff !important; }
+html[data-theme='forecourt'] .header-shell .nav-pill-link:is(:hover, .active)::after { transform: scaleX(1); }
+html[data-theme='forecourt'] .header-shell :is([data-theme-picker] > button, a[href='/saved'], button[aria-label*='mode']) { color: rgb(244 242 238 / 0.85); }
+html[data-theme='forecourt'] .header-shell :is([data-theme-picker] > button, a[href='/saved']):hover { background: rgb(244 242 238 / 0.1); color: #fff; }
+html[data-theme='forecourt'] .header-shell button[aria-label='Toggle menu'] { background: rgb(244 242 238 / 0.1); border-color: rgb(244 242 238 / 0.2); color: #f4f2ee; border-radius: 0.25rem; }
+html[data-theme='forecourt'] .header-shell :is(a[href^='tel:'], a[href*='wa.me']) { border-radius: 0.25rem; }
+html[data-theme='forecourt'] .header-shell .mobile-drawer { border-radius: 0; }
+html[data-theme='forecourt'] .header-shell .mobile-drawer :is(.nav-pill-track, .mobile-nav-link) { border-radius: 0.25rem; }
+html[data-theme='forecourt'] .header-shell .mobile-nav-link { font-family: var(--dl-font-display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.04em; }
+/* ---- Page banners: dark, red racing stripes on the right, the page name in giant outline ---- */
+html[data-theme='forecourt'] .page-header { background: #121214; overflow: hidden; }
+html[data-theme='forecourt'] .page-header::before {
+  background: var(--fc-stripes);
+  opacity: 0.9;
+  inset: 0 0 0 auto;
+  width: min(34vw, 26rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 70%);
+}
+html[data-theme='forecourt'] .page-header[data-ghost]::after {
+  content: attr(data-ghost);
+  position: absolute;
+  left: -0.04em;
+  bottom: -0.2em;
+  font-family: var(--dl-font-display);
+  font-weight: 800;
+  font-style: italic;
+  font-size: clamp(5rem, 17vw, 15rem);
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(244 242 238 / 0.1);
+  pointer-events: none;
+}
+html[data-theme='forecourt'] .page-header > * { position: relative; z-index: 1; }
+html[data-theme='forecourt'] .page-header :is(.page-title, .theme-title) { font-size: clamp(2.8rem, 7vw, 5.6rem); }
+html[data-theme='forecourt'] .page-header-breadcrumb, html[data-theme='forecourt'] .page-header nav { color: #ff6a45; font-family: var(--dl-font-display); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+html[data-theme='forecourt'] .page-header-subtitle { color: rgb(244 242 238 / 0.85); }
+/* ---- Footer: a band of red racing stripes on top ---- */
+html[data-theme='forecourt'] .footer-shell { background: #121214; border-top: 0; position: relative; }
+html[data-theme='forecourt'] .footer-shell::before {
+  content: '';
+  display: block;
+  height: 14px;
+  background: var(--fc-stripes);
+  box-shadow: none;
+  opacity: 1;
+}
+/* Footer greys: lighter, so small text stays readable on the near-black footer */
+html[data-theme='forecourt'] .footer-shell :is(.text-gray-500, .text-gray-600, .text-stone-400, .text-stone-500, .btn-modal-close, .badge-gray, .util-btn, .tool-kicker) { color: rgb(178 175 170); }
+html[data-theme='forecourt'] .footer-shell h3 { font-family: var(--dl-font-display); font-size: 0.95rem; letter-spacing: 0.14em; }
+/* ---- Forms: square fields, a red line under the focused one ---- */
+html[data-theme='forecourt'] :is(.form-input, .form-select) { border-radius: 0.2rem; }
+html[data-theme='forecourt']:not(.dark) :is(.form-input, .form-select) { background: #fff; border-color: rgb(200 197 191); }
+html[data-theme='forecourt'] :is(.form-input, .form-select):focus { border-color: rgb(var(--dl-ink-rgb)); box-shadow: inset 0 -3px 0 #e2330e; }
+html[data-theme='forecourt'] .form-label { font-family: var(--dl-font-mono); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+/* ---- Car cards ---- */
+html[data-theme='forecourt'] app-vehicle-card .card { position: relative; border-radius: 0.2rem; overflow: hidden; }
+html[data-theme='forecourt'] app-vehicle-card .card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: #e2330e;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+html[data-theme='forecourt'] app-vehicle-card .card:hover::after { transform: scaleX(1); }
+html[data-theme='forecourt'] app-vehicle-card .card-media { border-radius: 0; }
+html[data-theme='forecourt'] app-vehicle-card .badge {
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  padding-right: 0.9rem !important;
+  background: #121214 !important;
+  color: #fff !important;
+  font-family: var(--dl-font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: none;
+}
+html[data-theme='forecourt'] app-vehicle-card .badge-reduced { background: #d62f0c !important; }
+html[data-theme='forecourt'] app-vehicle-card .badge-reserved { background: rgb(var(--dl-state-reserved-rgb)) !important; color: #451a03 !important; }
+html[data-theme='forecourt'] app-vehicle-card .text-\[26px\] { font-family: var(--dl-font-display); font-weight: 800; font-size: 1.9rem; letter-spacing: 0.01em; }
+html[data-theme='forecourt'] app-vehicle-card h3 { font-family: var(--dl-font-display); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.02em; }
+html[data-theme='forecourt'] app-vehicle-card a[data-vehicle-card-cta].flex-1 {
+  border-radius: 0;
+  clip-path: var(--fc-cut-sm);
+  background-color: #d62f0c;
+  background-image: linear-gradient(90deg, #121214 0 50%, transparent 50% 100%);
+  background-size: 202% 100%;
+  background-position: 100% 0;
+  color: #fff;
+  font-family: var(--dl-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-position 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+html[data-theme='forecourt'] app-vehicle-card a[data-vehicle-card-cta].flex-1:hover { background-position: 0 0; color: #fff; }
+html[data-theme='forecourt'] app-vehicle-card :is(button, a)[data-vehicle-card-cta]:not(.flex-1) { border-radius: 0.2rem; }
+/* ---- Car page: light gallery framed in black, underline photo tabs, red-topped price panel ---- */
+html[data-theme='forecourt'] .vd-crumbs { background: #121214; border-color: transparent; }
+html[data-theme='forecourt'] .vd-crumbs :is(a, svg) { color: rgb(244 242 238 / 0.66); }
+html[data-theme='forecourt'] .vd-crumbs span { color: #f4f2ee; }
+html[data-theme='forecourt'] app-vehicle-gallery .photo-tab {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  font-family: var(--dl-font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html[data-theme='forecourt'] app-vehicle-gallery .photo-tab.active { background: transparent; border-color: #e2330e; color: inherit; }
+html[data-theme='forecourt'] app-vehicle-gallery :is(img, .rounded-2xl, .rounded-xl, .card, .btn-primary, .btn-secondary, .btn-outline, .form-input, .form-select, .tool-card, .action-tile, .stat-chip) { border-radius: 0.2rem; }
+html[data-theme='forecourt'] .price-card {
+  border-radius: 0.25rem;
+  border-top: 6px solid #e2330e;
+  box-shadow: var(--dl-shadow-pop);
+}
+html[data-theme='forecourt'] .price-card h1 { font-family: var(--dl-font-display); font-weight: 800; font-size: 2rem; line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; }
+html[data-theme='forecourt'] .price-card :is(.text-3xl, .section-title) { font-family: var(--dl-font-display); font-weight: 800; font-size: 3rem; font-style: italic; }
+html[data-theme='forecourt'] .price-card .action-tile { border-radius: 0.2rem; font-family: var(--dl-font-display); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; }
+html[data-theme='forecourt'] .price-card .action-tile:hover { border-color: #e2330e; }
+html[data-theme='forecourt'] .price-card a[href^='tel:'] { border-radius: 0; clip-path: var(--fc-cut-sm); }
+/* ---- Misc ---- */
+html.dark[data-theme='forecourt'] .util-btn.is-on,
+html.dark[data-theme='forecourt'] :is(.text-rose-700, .link-brand, .btn-outline) { color: rgb(var(--p-rose-300)); }
+html.dark[data-theme='forecourt'] .text-orange-700 { color: rgb(var(--p-orange-300)); }
+/* Green 'good news' text: one shade deeper so it stays readable on the warm off-white */
+html[data-theme='forecourt']:not(.dark) :is(.text-green-700, .badge-green) { color: #166534; }
+html[data-theme='forecourt']:not(.dark) .bg-\[\#fffbf7\] { background-color: rgb(244 242 238); }
+/* Header is 4.25rem + a 3px red edge: no light strip between it and the page */
+@media (min-width: 768px) { html[data-theme='forecourt'] main.md\:pt-20 { padding-top: 4.375rem; } }
+/* Sharp corners everywhere in the page (round avatars and dots stay round) */
+html[data-theme='forecourt'] main :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, .card, .btn-primary, .btn-secondary, .btn-outline, .form-input, .form-select, .tool-card, .action-tile, .stat-chip, .skeleton, .util-btn) { border-radius: 0.3rem; }
+html[data-theme='forecourt'] app-vehicle-gallery :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, .card, .btn-primary, .btn-secondary, .btn-outline, .form-input, .form-select, .tool-card, .action-tile, .stat-chip, .skeleton, .util-btn) { border-radius: 0; }
+html[data-theme='forecourt'] app-find-me-a-car h2 { font-family: var(--dl-font-display); font-weight: 800; text-transform: uppercase; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 0.95; }
+html[data-theme='forecourt'] [data-theme-hide~='forecourt'] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='forecourt'] :is(.btn-primary, .btn-accent, app-vehicle-card a[data-vehicle-card-cta], .nav-pill-link::after, app-vehicle-card .card::after) { transition: none !important; }
+}
+/* ---------- FORECOURT: motorsport — race numbers, black slabs, red tags, a timing board ---------- */
+/* Car cards: the price is a red tag on the photo and a year · body label sits over the name (as on the home page) */
+html[data-theme='forecourt'] .fc-card-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0.9rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.3rem 1.25rem 0.3rem 0.85rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  background: #d62f0c;
+  color: #fff;
+  font-family: var(--dl-font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+html[data-theme='forecourt'] .fc-card-tag s { font-size: 0.85rem; font-weight: 600; opacity: 0.8; }
+html[data-theme='forecourt'] app-vehicle-card .card:hover .fc-card-tag { transform: translateX(0.4rem); }
+html[data-theme='forecourt'] .fc-card-kicker { margin-bottom: 0.15rem; font-family: var(--dl-font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--p-rose-700)); }
+html.dark[data-theme='forecourt'] .fc-card-kicker { color: #ff6a45; }
+/* With the tag on the photo the cash price below is kept for screen readers only */
+html[data-theme='forecourt'] app-vehicle-card .card:has(.fc-card-tag) .card-cash {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+html[data-theme='forecourt'] app-vehicle-card .card:has(.fc-card-tag) .card-prices { justify-content: flex-start; margin-top: 0.75rem; }
+html[data-theme='forecourt'] app-vehicle-card .card:has(.fc-card-tag) .card-prices .text-right { text-align: left; }
+/* Reviews: race-numbered cards on a black top bar, red stars */
+html[data-theme='forecourt'] :has(> app-testimonial-card) { counter-reset: rev; }
+html[data-theme='forecourt'] app-testimonial-card { counter-increment: rev; }
+html[data-theme='forecourt'] .tcard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  border: 0;
+  border-top: 6px solid #121214;
+  box-shadow: var(--dl-shadow-card);
+  --tw-ring-color: rgb(var(--dl-line-rgb));
+}
+html.dark[data-theme='forecourt'] .tcard { border-top-color: #e2330e; }
+html[data-theme='forecourt'] .tcard::before {
+  content: counter(rev, decimal-leading-zero);
+  position: absolute;
+  top: 0.35rem;
+  right: 0.9rem;
+  font-family: var(--dl-font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--dl-ink-rgb) / 0.22);
+  pointer-events: none;
+}
+html[data-theme='forecourt'] .tcard::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: #e2330e;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+html[data-theme='forecourt'] .tcard:hover::after { transform: scaleX(1); }
+html[data-theme='forecourt'] .tcard-stars svg { width: 0.95rem; height: 0.95rem; color: #e2330e; }
+html[data-theme='forecourt'] .tcard-title { max-width: 80%; font-family: var(--dl-font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.05; text-transform: uppercase; }
+html[data-theme='forecourt'] .tcard-avatar { border-radius: 0; clip-path: var(--fc-cut-sm); background: #d62f0c; color: #fff; }
+/* Reviews summary: red bars and stars, the score in condensed italic */
+html[data-theme='forecourt'] .reviews-summary { border-top: 6px solid #e2330e; }
+html[data-theme='forecourt'] .reviews-summary .text-yellow-400 { color: #e2330e; }
+html[data-theme='forecourt'] .reviews-summary .bg-yellow-400 { background: #e2330e; border-radius: 0; }
+html[data-theme='forecourt'] .reviews-summary .text-6xl { font-size: 4.5rem; font-weight: 800; font-style: italic; }
+/* FAQ: red cut-corner section tags; the open question becomes a black bar with a red edge */
+html[data-theme='forecourt'] .faq-group-title {
+  display: inline-block;
+  padding: 0.3rem 1.4rem 0.3rem 0.8rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  background: #d62f0c;
+  color: #fff;
+  font-family: var(--dl-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+html[data-theme='forecourt'] .faq-group { border-radius: 0.2rem; border-color: rgb(var(--dl-ink-rgb) / 0.85); border-width: 2px; }
+html[data-theme='forecourt'] .faq-item > summary {
+  font-family: var(--dl-font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+html[data-theme='forecourt'] .faq-item > summary:hover { box-shadow: inset 6px 0 0 #e2330e; }
+html[data-theme='forecourt'] .faq-item[open] > summary { background: #121214; color: #f4f2ee; box-shadow: inset 6px 0 0 #e2330e; }
+html[data-theme='forecourt'] .faq-item[open] > summary svg { color: #ff6a45; }
+html[data-theme='forecourt'] .faq-item[open] > div { padding-top: 1rem; border-left: 6px solid #e2330e; }
+/* Finance: a black scoreboard of monthly figures; product cards with a black numbered header */
+html[data-theme='forecourt'] .fin-calc { border-top: 6px solid #e2330e; }
+html[data-theme='forecourt'] .fin-tile {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--fc-cut);
+  background: #121214;
+  padding: 1.1rem 1rem 1.25rem;
+}
+html[data-theme='forecourt'] .fin-tile > p:first-child { font-family: var(--dl-font-display); font-size: 0.85rem; letter-spacing: 0.14em; color: #ff6a45; }
+html[data-theme='forecourt'] .fin-tile > p:nth-child(2) { font-family: var(--dl-font-display); font-size: 2.6rem; font-weight: 800; font-style: italic; line-height: 1; color: #fff; }
+html[data-theme='forecourt'] .fin-tile > p:last-child { color: rgb(244 242 238 / 0.7); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.7rem; }
+html[data-theme='forecourt'] :has(> .fin-type) { counter-reset: fin; }
+html[data-theme='forecourt'] .fin-type { counter-increment: fin; border: 0; border-radius: 0.2rem; box-shadow: var(--dl-shadow-pop); }
+html[data-theme='forecourt'] .fin-type > div:first-child {
+  position: relative;
+  border: 0;
+  background: #121214;
+  color: #f4f2ee;
+  --p-gray-900: 244 242 238; --p-gray-100: 244 242 238; --p-gray-600: 200 197 191; --p-gray-300: 200 197 191;
+}
+html[data-theme='forecourt'] .fin-type .text-4xl { font-size: 0; line-height: 1; margin-bottom: 0.6rem; }
+html[data-theme='forecourt'] .fin-type .text-4xl::before {
+  content: counter(fin, decimal-leading-zero);
+  font-family: var(--dl-font-display);
+  font-size: 3.2rem;
+  font-weight: 800;
+  font-style: italic;
+  color: #e2330e;
+}
+html[data-theme='forecourt'] .fin-type h3 { font-family: var(--dl-font-display); font-size: 1.5rem; text-transform: uppercase; color: #f4f2ee; }
+/* Contact: cards with a heavy black edge and red cut-corner icon blocks */
+html[data-theme='forecourt'] .contact-card { border-left: 6px solid #121214; border-radius: 0.2rem; transition: border-color 0.25s ease, transform 0.25s ease; }
+html[data-theme='forecourt'] .contact-card:hover { border-left-color: #e2330e; transform: translateX(3px); }
+html.dark[data-theme='forecourt'] .contact-card { border-left-color: #e2330e; }
+html[data-theme='forecourt'] .contact-icon { border-radius: 0 !important; clip-path: var(--fc-cut-sm); background: #d62f0c; }
+html[data-theme='forecourt'] .contact-icon svg { color: #fff !important; }
+html[data-theme='forecourt'] .contact-card h3 { font-family: var(--dl-font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+/* Enquiry forms: the heading is a black bar with a red edge across the top of the panel */
+html[data-theme='forecourt'] .form-panel { --fp-pad: 2rem; overflow: hidden; }
+html[data-theme='forecourt'] .form-panel.p-6 { --fp-pad: 1.5rem; }
+html[data-theme='forecourt'] .form-panel > :is(h2, h3):first-child {
+  margin: calc(-1 * var(--fp-pad)) calc(-1 * var(--fp-pad)) 1.5rem;
+  padding: 1rem var(--fp-pad);
+  border-bottom: 4px solid #e2330e;
+  background: #121214;
+  color: #f4f2ee;
+  font-family: var(--dl-font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+/* Sell your car: black header with slanted step blocks */
+html[data-theme='forecourt'] .px-head {
+  border-bottom: 4px solid #e2330e;
+  background: #121214;
+  --p-gray-900: 244 242 238; --p-gray-500: 178 175 170;
+}
+html[data-theme='forecourt'] .px-head h2 { font-family: var(--dl-font-display); font-size: 1.6rem; font-weight: 800; text-transform: uppercase; color: #f4f2ee; }
+html[data-theme='forecourt'] .px-step {
+  width: 2.6rem;
+  border-radius: 0 !important;
+  transform: skewX(-14deg);
+  background: rgb(244 242 238 / 0.12) !important;
+  color: #f4f2ee !important;
+  font-family: var(--dl-font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+html[data-theme='forecourt'] .px-step > * { transform: skewX(14deg); }
+html[data-theme='forecourt'] .px-step.bg-rose-500 { background: #d62f0c !important; }
+html[data-theme='forecourt'] .px-bar { height: 4px; border-radius: 0 !important; background: rgb(244 242 238 / 0.14) !important; }
+html[data-theme='forecourt'] .px-bar.bg-rose-500 { background: #e2330e !important; }
+/* MOT check: big outlined race numbers on the what-you-get cards */
+html[data-theme='forecourt'] :has(> .vc-feature) { counter-reset: vcf; }
+html[data-theme='forecourt'] .vc-feature { position: relative; counter-increment: vcf; }
+html[data-theme='forecourt'] .vc-feature::after {
+  content: counter(vcf, decimal-leading-zero);
+  position: absolute;
+  top: 0.3rem;
+  right: 0.8rem;
+  font-family: var(--dl-font-display);
+  font-size: 2.8rem;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--dl-ink-rgb) / 0.2);
+  pointer-events: none;
+}
+html[data-theme='forecourt'] .vc-feature h2 { font-family: var(--dl-font-display); font-size: 1.3rem; text-transform: uppercase; }
+/* Car page: key facts become a black timing board with red dividers */
+html[data-theme='forecourt'] .key-facts {
+  gap: 0;
+  padding: 0;
+  background: #121214;
+  clip-path: var(--fc-cut);
+  --dl-ink-rgb: 244 242 238;
+  --dl-ink-faint-rgb: 178 175 170;
+}
+/* Each divider sits just left of its cell; the board clips the one at the start of every row,
+   so it stays right however many columns fit */
+html[data-theme='forecourt'] .key-fact { border: 0; border-radius: 0; background: transparent; box-shadow: -2px 0 0 rgb(226 51 14 / 0.55); padding: 0.95rem 1.05rem; }
+@media (min-width: 1024px) {
+  html[data-theme='forecourt'] .key-facts { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+}
+html[data-theme='forecourt'] .key-fact svg { color: #ff6a45; }
+html[data-theme='forecourt'] .key-fact .uppercase { font-family: var(--dl-font-display); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; }
+html[data-theme='forecourt'] .key-fact :is(.font-semibold, .btn-primary, .btn-secondary, .btn-outline, .badge, .badge-ulez, .action-tile, .tool-kicker) { font-family: var(--dl-font-display); font-size: 1.15rem; font-weight: 700; text-transform: uppercase; }
+/* Car page: the cash price is a red slab inside the price panel */
+html[data-theme='forecourt'] .price-card .price-box {
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--fc-cut);
+  background: #d62f0c;
+  color: #fff;
+  --p-gray-900: 255 255 255; --p-gray-600: 255 236 230; --p-gray-500: 255 225 216;
+  --p-emerald-800: 255 255 255; --p-emerald-700: 255 255 255; --dl-state-reduced-rgb: 255 255 255;
+}
+html[data-theme='forecourt'] .price-card .price-box :is(.text-emerald-800, .text-emerald-700, .text-state-reduced, .text-gray-900, .text-gray-600, .text-gray-500, .btn-modal-close, .badge-gray, .util-btn) { color: #fff; }
+html[data-theme='forecourt'] .price-card .price-box > div { border-color: rgb(255 255 255 / 0.35); }
+html[data-theme='forecourt'] .stock-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+html[data-theme='forecourt'] .stock-toolbar {
+  border-block: 1px solid rgb(var(--p-rose-500) / 0.35);
+  padding-block: 0.6rem;
+}
+html[data-theme='forecourt'] .stock-grid app-vehicle-card .card {
+  display: grid;
+  grid-template-columns: clamp(6rem, 28vw, 19rem) minmax(0, 1fr);
+}
+html[data-theme='forecourt'] .stock-grid app-vehicle-card .card-media {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+html[data-theme='forecourt'] .stock-grid app-vehicle-card .card-details {
+  min-width: 0;
+  padding: clamp(0.7rem, 2vw, 1.5rem);
+}
+html[data-theme='forecourt'] .stock-grid app-vehicle-card .fc-card-tag {
+  display: none;
+}
+html[data-theme='forecourt'] .stock-grid app-vehicle-card .card .card-cash {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  margin: 0;
+  clip: auto;
+  white-space: normal;
+}
+html[data-theme='forecourt'] .stock-grid app-vehicle-card .card-actions {
+  flex-wrap: wrap;
+}
+html[data-theme='forecourt'] .stock-grid app-vehicle-card .card-cta {
+  flex-basis: 100%;
+}
+html[data-theme='forecourt'] .vehicle-showroom :is(.gallery-mosaic, .price-card, .price-box) {
+  border-radius: 0.2rem;
+}
+html[data-theme='forecourt'] .vehicle-showroom .price-card {
+  border-top: 4px solid rgb(var(--dl-brand-rgb));
+}
+html[data-theme='forecourt'] .vehicle-showroom :is(.price-card h1, .price-box > p:nth-child(2)) {
+  font-family: var(--dl-font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  html[data-theme='forecourt'] .stock-grid app-vehicle-card .card-media {
+    min-height: 12rem;
+  }
+
+  html[data-theme='forecourt'] .stock-grid app-vehicle-card .card-cta {
+    flex-basis: auto;
+  }
+}
+@media screen and (min-width: 1024px) {
+  html[data-theme='forecourt'] .vehicle-showroom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.54fr);
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  html[data-theme='forecourt'] .vehicle-detail-columns {
+    display: contents;
+  }
+
+  html[data-theme='forecourt'] .vehicle-showroom > :is(app-vehicle-gallery, .key-facts, .vehicle-walkaround),
+  html[data-theme='forecourt'] .vehicle-information {
+    grid-column: 1;
+    order: 0;
+    min-width: 0;
+  }
+
+  html[data-theme='forecourt'] .vehicle-purchase {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    order: 0;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  html[data-theme='forecourt'] .vehicle-showroom .gallery-mosaic {
+    height: clamp(285px, 32vw, 440px);
+    grid-template-columns: 3fr 1fr 1fr;
+  }
+
+  html[data-theme='forecourt'] .vehicle-showroom .gallery-mosaic.few {
+    grid-template-columns: 3fr 1fr;
+  }
+
+  html[data-theme='forecourt'] .vehicle-showroom .gallery-mosaic.single {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 639px) {
+  html[data-theme='forecourt'] .stock-grid app-vehicle-card .card-media > .absolute.flex-col {
+    top: 3.75rem;
+    left: 0.25rem;
+    right: 0.25rem;
+  }
+
+  html[data-theme='forecourt'] .stock-grid app-vehicle-card .card-media .badge {
+    padding-inline: 0.25rem;
+    font-size: 0.625rem;
+    white-space: nowrap;
+  }
+}

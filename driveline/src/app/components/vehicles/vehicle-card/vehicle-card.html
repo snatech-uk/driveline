@@ -18,7 +18,8 @@
           width="800"
           height="600"
           class="relative h-full w-full object-cover md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-[1.025]"
-          loading="lazy"
+          [attr.loading]="priority ? null : 'lazy'"
+          [attr.fetchpriority]="priority ? 'high' : null"
           decoding="async"
         >
       </picture>

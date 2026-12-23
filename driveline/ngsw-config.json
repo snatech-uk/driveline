@@ -28,7 +28,7 @@
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/brand/*.png", "/hero/*.webp", "/hero/*.jpeg"]
+        "files": ["/brand/*.png", "/fonts/*.woff2", "/hero/*.webp", "/hero/*.jpeg"]
       }
     },
     {

@@ -276,6 +276,10 @@ export class VehicleDetailComponent implements OnDestroy {
         if (v && !was) this.garage.markViewed(v.id);
       });
     });
+    // Drawn once the page has settled, so Ctrl/Cmd+P has it too, and again for each further car
+    effect(() => {
+      if (this.printImagesReady() && this.vehicle()) untracked(() => void this.drawQrCode().catch(() => {}));
+    });
     // The page behind a booking or part-exchange pop-up must not scroll
     effect(() => {
       const open = !!this.visitKind() || this.partExchangeOpen();
@@ -609,6 +613,7 @@ export class VehicleDetailComponent implements OnDestroy {
   async printVehicleDetails(): Promise<void> {
     if (!isPlatformBrowser(this.platformId)) return;
     this.printImagesReady.set(true);
+    await this.drawQrCode().catch(() => {}); // without it the sheet still prints, with the address in words
     // Let Angular switch the images to eager, then wait (max 5s) until every print image has loaded.
     await new Promise((r) => requestAnimationFrame(() => r(null)));
     const imgs = [...this.document.querySelectorAll<HTMLImageElement>('.vehicle-print-sheet img')];
@@ -625,11 +630,19 @@ export class VehicleDetailComponent implements OnDestroy {
     return v ? this.seo.publicUrl(`/vehicle/${encodeURIComponent(v.id)}`) : '';
   }
 
-  /** QR image encoding the current deployment listing URL for this vehicle only. */
-  getQrCodeImageUrl(): string {
+  /** The print sheet's QR code for this car's public address, drawn here in the browser (no outside service). */
+  readonly qrCode = signal('');
+  private async drawQrCode(): Promise<void> {
     const url = this.getCanonicalVehicleListingUrl();
-    if (!url) return '';
-    return `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(url)}`;
+    if (!url || !isPlatformBrowser(this.platformId)) return this.qrCode.set('');
+    const { default: qrcode } = await import('qrcode-generator');
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    // The visitor may have moved to another car meanwhile: that car draws its own
+    if (url === this.getCanonicalVehicleListingUrl()) {
+      this.qrCode.set(`data:image/svg+xml,${encodeURIComponent(qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true }))}`);
+    }
   }
 
   getPrintWebsiteDisplay(): string {

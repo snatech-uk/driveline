@@ -31,6 +31,7 @@ import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { copyHubPhotos, hubPhotoPath } from './hub-photos.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'src/app/data/vehicles.data.ts');
@@ -115,6 +116,8 @@ export async function hubCars({ emulator = process.env.FIRESTORE_EMULATOR_HOST, 
 /** A photo address SNA Hub holds, in the website's own form when the repo has that photo. */
 export function photoFor(url, has = (p) => existsSync(join(ROOT, 'public', p))) {
   if (typeof url !== 'string' || !url) return url;
+  const copy = hubPhotoPath(url);
+  if (copy) return has(copy) ? copy : url;
   const m = OWN_PHOTO.exec(url);
   if (!m) return url;
   for (const ext of ['jpg', 'jpeg', 'png']) if (has(`${m[1]}.${ext}`)) return `${m[1]}.${ext}`;
@@ -301,6 +304,12 @@ async function main() {
     return;
   }
   const records = await hubCars();
+  // Photos added in SNA Hub: copied onto the website first, so the list below can use the copies.
+  // Only for the real file: --check, --changed-since and the tests' --out write nothing here.
+  if (!flag('--check') && !flag('--changed-since') && !option('--out')) {
+    const p = await copyHubPhotos(records, join(ROOT, 'public'), { say });
+    if (p.photos) say(`SNA Hub's own photos: ${p.photos}, ${p.copied} copied now${p.failed ? `, ${p.failed} could not be copied` : ''}.`);
+  }
   const current = currentCars();
   const { cars, left, skipped } = websiteList(records, { current });
   for (const l of left) say(`left out: ${l}`);

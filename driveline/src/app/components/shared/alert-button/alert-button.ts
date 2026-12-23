@@ -25,8 +25,8 @@ export function describeSearch(s: SavedSearch): string {
 @Component({
   selector: 'app-alert-button',
   template: `
-    @if (alerts.offered()) {
-      <div class="alert-button" [attr.data-alert]="vehicleId ? 'price' : 'arrivals'">
+    @if (alerts.offered() || alerts.deciding()) {
+      <div class="alert-button" [class.is-waiting]="!alerts.offered()" [attr.data-alert]="vehicleId ? 'price' : 'arrivals'">
         <button
           type="button"
           class="alert-toggle"
@@ -51,6 +51,7 @@ export function describeSearch(s: SavedSearch): string {
   `,
   styles: `
     :host { display: block; }
+    .alert-button.is-waiting { visibility: hidden; }
     .alert-toggle {
       display: inline-flex; width: 100%; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem;
       border-radius: 0.75rem; border: 1px solid rgb(214 211 209); background: transparent;

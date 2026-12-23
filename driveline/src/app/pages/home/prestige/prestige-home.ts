@@ -18,6 +18,7 @@ import { DealerContextService } from '../../../services/dealer-context.service';
 import { Vehicle } from '../../../models/vehicle.model';
 import { meetsUlezStandard } from '../../../utils/vehicle-insights';
 import { webpSrcset, IMG_SIZES } from '../../../utils/stock-image';
+import { preloadImage } from '../../../utils/preload-image';
 import { ThumbPipe } from '../../../pipes/thumb.pipe';
 import {
   FINANCE_DISCLAIMER_SHORT,
@@ -76,7 +77,7 @@ const SHOWROOM_SLIDES: HeroSlide[] = SHOWROOM.map((s) => ({
   id: s.photo,
   link: s.link,
   src: `hero/${s.photo}-1600.webp`,
-  srcset: `hero/${s.photo}-960.webp 960w, hero/${s.photo}-1600.webp 1402w`,
+  srcset: `hero/${s.photo}-480.webp 480w, hero/${s.photo}-768.webp 768w, hero/${s.photo}-960.webp 960w, hero/${s.photo}-1600.webp 1402w`,
   webp: null,
   width: 1402,
   height: 1122,
@@ -190,6 +191,9 @@ export class PrestigeHomeComponent {
       : SHOWROOM_SLIDES,
   );
   readonly slide = signal(0);
+  /** The photo is as wide as the page (on phones, 80vw tall and 5:4, so also 100vw wide). */
+  readonly heroSizes = '100vw';
+
   /** 1: the next photo slides in from the right; -1: the previous one slides in from the left. */
   readonly slideDir = signal<1 | -1>(1);
   /** The photo sliding out while the new one slides in (-1 before the first change). */
@@ -199,10 +203,14 @@ export class PrestigeHomeComponent {
   private readonly reduceMotion = signal(false);
   /** True while the slider moves by itself; it drives the progress line under the current photo. */
   readonly showRunning = computed(() => !this.showPaused() && this.showInView() && !this.reduceMotion());
+  /** Off until the page runs, so the first photo does not share a phone's connection with pictures nobody sees yet. */
+  readonly pageReady = signal(false);
+  /** The road band is within a screen or so: its car (120 KB of pictures) is fetched then. */
+  readonly roadNear = signal(false);
   /** The hero photos in the page: the current one, the next (so it is ready) and the one fading out. */
   slideNear(i: number): boolean {
     const cur = this.slide();
-    return i === cur || i === (cur + 1) % this.slides().length || i === this.lastSlide();
+    return i === cur || (this.pageReady() && i === (cur + 1) % this.slides().length) || i === this.lastSlide();
   }
   private showTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -380,23 +388,7 @@ export class PrestigeHomeComponent {
     // the prerendered home page keeps the link).
     if (isPlatformServer(inject(PLATFORM_ID))) {
       const first = this.slides()[0];
-      const doc = inject(DOCUMENT);
-      if (first?.src && !doc.head.querySelector('link[data-hero-preload]')) {
-        const link = doc.createElement('link');
-        link.setAttribute('rel', 'preload');
-        link.setAttribute('as', 'image');
-        link.setAttribute('href', first.src);
-        if (first.srcset) {
-          link.setAttribute('imagesrcset', first.srcset);
-          link.setAttribute('imagesizes', '100vw');
-        }
-        link.setAttribute('fetchpriority', 'high');
-        link.setAttribute('data-hero-preload', '');
-        // near the top of <head>: after it come ~100 KB of first-paint styles, which the browser reads first
-        const after = doc.head.querySelector('meta[name="viewport"]');
-        if (after) after.after(link);
-        else doc.head.prepend(link);
-      }
+      if (first?.src) preloadImage(inject(DOCUMENT), { src: first.src, srcset: first.srcset ?? first.webp, sizes: this.heroSizes });
     }
     // Hero slider: it only moves while the hero is on screen (otherwise visitors scrolling back up
     // would arrive half-way through the photos).
@@ -422,6 +414,7 @@ export class PrestigeHomeComponent {
     afterNextRender(() => {
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.reduceMotion.set(reduce);
+      this.pageReady.set(true);
       this.scheduleSlide();
 
       // Hero numbers count up from 0 (eased), once.
@@ -453,7 +446,10 @@ export class PrestigeHomeComponent {
         const heroEl = this.hero()?.nativeElement;
         if (heroEl) document.documentElement.classList.toggle('prestige-over-film', heroEl.getBoundingClientRect().top > -40);
         const roadEl = this.road()?.nativeElement;
-        if (roadEl) this.driveCar(roadEl, reduce);
+        if (roadEl) {
+          if (!this.roadNear() && roadEl.getBoundingClientRect().top < innerHeight * 2) this.roadNear.set(true);
+          this.driveCar(roadEl, reduce);
+        }
         const st = this.statementEl()?.nativeElement;
         if (st) {
           const r = st.getBoundingClientRect();

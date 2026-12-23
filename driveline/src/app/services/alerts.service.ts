@@ -76,6 +76,11 @@ export class AlertsService {
 
   /** Show the alert buttons at all (also true on an iPhone that still needs the app installed). */
   readonly offered = computed(() => this.status() !== 'unavailable');
+  /**
+   * Not known yet (the prerendered page, and until the first render in the browser). The buttons keep their place
+   * meanwhile, unseen: appearing afterwards they pushed the stock list down while people were reading it.
+   */
+  readonly deciding = signal(true);
 
   constructor() {
     // After the first render, so the prerendered page and the browser start identical.
@@ -84,6 +89,7 @@ export class AlertsService {
 
   private start(): void {
     this.status.set(this.detect());
+    this.deciding.set(false);
     if (this.status() === 'unavailable') return;
     try {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') as { vehicleIds?: string[]; searches?: SavedSearch[] };

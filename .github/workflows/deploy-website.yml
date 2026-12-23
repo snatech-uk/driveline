@@ -189,6 +189,14 @@ jobs:
           print("Patched dvlaLookupUrl into environment.github-pages.ts.")
           PY
 
+      # Photos added in SNA Hub are copied onto the site (scripts/hub-photos.mjs); kept between runs so only new ones are fetched.
+      - name: Copies of SNA Hub's photos from earlier runs
+        uses: actions/cache@v4
+        with:
+          path: driveline/public/stock/hub
+          key: hub-photos-${{ github.run_id }}
+          restore-keys: hub-photos-
+
       - name: Cars from SNA Hub (only while STOCK_FROM_HUB is on)
         id: hubstock
         working-directory: driveline

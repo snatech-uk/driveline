@@ -23,7 +23,7 @@ import { makeSlug } from '../../utils/make-slug';
         <h2 class="sr-only">Cars for sale</h2>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           @for (v of cars(); track v.id) {
-            <app-vehicle-card [vehicle]="v" />
+            <app-vehicle-card [vehicle]="v" [priority]="$first" />
           }
         </div>
         <p class="mt-6 text-xs leading-relaxed text-ink-faint">* {{ financeNote }}</p>

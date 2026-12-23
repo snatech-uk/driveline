@@ -26,7 +26,8 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              { "input": "src/theme-forecourt.css", "bundleName": "theme-forecourt", "inject": false }
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",

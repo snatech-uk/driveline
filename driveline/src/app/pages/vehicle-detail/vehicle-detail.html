@@ -84,14 +84,16 @@
       <div class="flex gap-3 items-start px-3 py-2 border-x border-b border-gray-200">
         <p class="flex-1 text-[8px] leading-snug text-gray-800 m-0 veh-print-desc">{{ desc().highlights.join(' · ') }}{{ desc().highlights.length && desc().text ? ' — ' : '' }}{{ desc().text }}</p>
         <div class="flex-shrink-0 text-center w-[88px]">
-          @if (getQrCodeImageUrl()) {
-            <img [attr.loading]="printImagesReady() ? 'eager' : 'lazy'"
-              [src]="getQrCodeImageUrl()"
+          @if (getCanonicalVehicleListingUrl()) {
+            @if (qrCode(); as qr) {
+            <img
+              [src]="qr"
               alt="QR code — vehicle listing"
               class="w-[88px] h-[88px] mx-auto block border border-gray-200"
               width="88"
               height="88"
             >
+            }
             <span class="text-[7px] text-gray-600 block mt-0.5">Scan for full listing</span>
             <span class="text-[6px] text-gray-500 block mt-1 break-all leading-tight">{{ getCanonicalVehicleListingUrl() }}</span>
           }

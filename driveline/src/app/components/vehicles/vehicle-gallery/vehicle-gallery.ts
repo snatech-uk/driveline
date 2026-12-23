@@ -18,7 +18,8 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { PHOTO_TAG_CODES, type PhotoTag, type Vehicle } from '../../../models/vehicle.model';
 import { PhotoPendingComponent } from '../../shared/photo-pending/photo-pending';
-import { IMG_SIZES, webpSrcset } from '../../../utils/stock-image';
+import { BLANK_IMAGE, IMG_SIZES, webpSrcset } from '../../../utils/stock-image';
+import { preloadImage } from '../../../utils/preload-image';
 
 const RESUME_KEY = 'dl.photo.';
 const MAX_ZOOM = 3;
@@ -42,6 +43,7 @@ export class VehicleGalleryComponent {
     this.stripReach.set(0);
     this.closeViewer(false);
     this.resumeAt.set(this.readResume(v.id));
+    if (!this.browser) this.preloadMain(v);
   }
   @Output() requestPhotos = new EventEmitter<void>();
 
@@ -54,12 +56,25 @@ export class VehicleGalleryComponent {
 
   readonly vehicle = signal<Vehicle | null>(null);
   readonly sizes = IMG_SIZES;
+  /** The page holds a desktop and a phone gallery; the hidden one's first photo is this, so only one is downloaded. */
+  readonly blank = BLANK_IMAGE;
 
   /** WebP sizes for a photo; the car's main photo also has a 1600px version. */
   srcset(src: string): string | null {
     const v = this.vehicle();
     return webpSrcset(src, !!v?.mainHiRes && src === v.images?.[0]);
   }
+
+  /** Prerendering: the main photo is the largest thing on the page, so <head> asks for it (one size each for phones and wider). */
+  private preloadMain(v: Vehicle): void {
+    const src = v.images?.[0];
+    if (!src) return;
+    const srcset = this.srcset(src);
+    if (!srcset) return preloadImage(this.document, { src });
+    preloadImage(this.document, { src, srcset, sizes: IMG_SIZES.full, media: '(max-width: 767px)' });
+    preloadImage(this.document, { src, srcset, sizes: IMG_SIZES.galleryMain, media: '(min-width: 768px)' });
+  }
+
   private readonly allImages = computed(() => this.vehicle()?.images ?? []);
 
   /** Category of each photo (same order as images), decoded from the sync's e/i/d string. */

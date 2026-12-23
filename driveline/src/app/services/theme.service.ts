@@ -41,10 +41,6 @@ export const FORECOURT_FONTS_HREF =
 export const CLASSIC_FONTS_HREF =
   'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@500;600;700;800&display=swap';
 
-/** Extra fonts for Prestige, only downloaded when that theme is used. Keep in sync with index.html. */
-export const PRESTIGE_FONTS_HREF =
-  'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap';
-
 const STORAGE_KEY = 'dlTheme';
 
 @Injectable({ providedIn: 'root' })
@@ -77,9 +73,11 @@ export class ThemeService {
     const root = this.document.documentElement;
     if (theme === 'default') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', theme);
-    if (theme !== 'prestige') this.loadFonts('dl-classic-fonts', CLASSIC_FONTS_HREF);
-    if (theme === 'prestige') this.loadFonts('dl-prestige-fonts', PRESTIGE_FONTS_HREF);
-    if (theme === 'forecourt') this.loadFonts('dl-forecourt-fonts', FORECOURT_FONTS_HREF);
+    if (theme !== 'prestige') this.loadStyles('dl-classic-fonts', CLASSIC_FONTS_HREF);
+    if (theme === 'forecourt') {
+      this.loadStyles('dl-forecourt-styles', 'theme-forecourt.css');
+      this.loadStyles('dl-forecourt-fonts', FORECOURT_FONTS_HREF);
+    }
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {
@@ -94,7 +92,7 @@ export class ThemeService {
     return t === 'prestige' || t === 'forecourt' ? t : 'default';
   }
 
-  private loadFonts(id: string, href: string): void {
+  private loadStyles(id: string, href: string): void {
     if (this.document.getElementById(id)) return;
     const link = this.document.createElement('link');
     link.id = id;

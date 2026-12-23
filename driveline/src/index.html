@@ -2,6 +2,7 @@
 <html lang="en" data-theme="prestige">
 <head>
   <meta charset="utf-8">
+  <base href="/">
   <script>
     // Site theme (ThemeService): apply before first paint so the page never flashes the other look.
     // Prestige is the default. "default" is the stored id of Classic, the original rose look.
@@ -17,7 +18,7 @@
       if (dlStored === 'default' || dlStored === 'forecourt') dlTheme = dlStored;
     } catch (_) {}
     // The page is built with data-theme="prestige" (so the build keeps Prestige's styles in the
-    // first-paint CSS); Classic has no data-theme. Each theme downloads only its own fonts.
+    // first-paint CSS); Classic has no data-theme. Prestige's fonts are on this site (below).
     if (dlTheme === 'default') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', dlTheme);
     function dlFonts(id, href) {
@@ -31,10 +32,8 @@
       // Classic's fonts (Forecourt also falls back to them)
       dlFonts('dl-classic-fonts', 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Poppins:wght@500;600;700;800&display=swap');
     }
-    if (dlTheme !== 'default') {
-      dlFonts('dl-' + dlTheme + '-fonts', dlTheme === 'forecourt'
-        ? 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap'
-        : 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    if (dlTheme === 'forecourt') {
+      dlFonts('dl-forecourt-fonts', 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap');
     }
     // Installable app: keep the browser's install offer for our own "Install the app" button
     // (PwaService), and keep its pop-up bar from covering the bars at the bottom of the page.
@@ -44,7 +43,6 @@
     });
   </script>
   <title>DriveLine | Used Cars &amp; Vans in Peterborough</title>
-  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Quality, affordable, and reliable used car, van, and 4x4 sales at DriveLine, Peterborough. Finance, warranty and part exchange available.">
   <link rel="canonical" href="https://drivelinecarsales.co.uk/">
@@ -75,10 +73,31 @@
   <meta name="twitter:title" content="DriveLine | Quality Used Cars &amp; Vans">
   <meta name="twitter:description" content="Quality, affordable, and reliable used car, van, and 4x4 sales at DriveLine, Peterborough.">
   <meta name="twitter:image" content="https://drivelinecarsales.co.uk/og-image.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Prestige's fonts, from this site (cut to the letters, weights and widths it uses; SIL Open Font Licence).
+       The "Fallback" faces are Arial stretched to the same letter widths and line heights, so the words do not
+       move when the real font arrives; arrows, ticks and stars, which these fonts do not have, stay the device's own. The other two themes load theirs from Google Fonts, in the script above. -->
+  <style>
+    @font-face { font-family: 'Inter'; src: url('fonts/inter.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'Archivo'; src: url('fonts/archivo.woff2') format('woff2'); font-weight: 500 800; font-stretch: 100% 125%; font-display: swap; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); font-weight: 400 500; size-adjust: 107.4%; ascent-override: 90.2%; descent-override: 22.5%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Inter Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 600 700; size-adjust: 102%; ascent-override: 95.0%; descent-override: 23.6%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Archivo Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); font-weight: 500; font-stretch: 100% 125%; size-adjust: 100.1%; ascent-override: 87.7%; descent-override: 21.0%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 600 700; font-stretch: 100% 103%; size-adjust: 98.2%; ascent-override: 89.4%; descent-override: 21.4%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 800; font-stretch: 100% 103%; size-adjust: 103.1%; ascent-override: 85.2%; descent-override: 20.4%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 600 800; font-stretch: 104% 107%; size-adjust: 106.5%; ascent-override: 82.4%; descent-override: 19.7%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 600 800; font-stretch: 108% 110%; size-adjust: 110.2%; ascent-override: 79.7%; descent-override: 19.1%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 600 800; font-stretch: 111% 115%; size-adjust: 113.3%; ascent-override: 77.5%; descent-override: 18.5%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+    @font-face { font-family: 'Archivo Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'); font-weight: 600 800; font-stretch: 116% 125%; size-adjust: 127.1%; ascent-override: 69.1%; descent-override: 16.5%; line-gap-override: 0%; unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2026, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+  </style>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/inter.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
 </head>
 <body>
+  <script>
+    // Forecourt's own styles, after the main stylesheet so they win where the two are equally specific
+    if (dlTheme === 'forecourt') dlFonts('dl-forecourt-styles', 'theme-forecourt.css');
+  </script>
   <app-root></app-root>
 </body>
 </html>
