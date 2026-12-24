@@ -12,6 +12,13 @@ compatibility_date = "2024-01-01"
 workers_dev = true
 preview_urls = false
 
+# Run in the UK wherever the person is. Without this a look-up made by someone abroad is sent to
+# DVSA from a data centre near them, and DVSA's MOT service appears to refuse those (24 December
+# 2026: testers in Pakistan got the DVLA record but no MOT history, while the same look-ups made
+# from the UK worked).
+[placement]
+region = "aws:eu-west-2"
+
 # Alerts (push.js). The public signing key and project id are not secrets.
 # Secrets: VAPID_PRIVATE_JWK (scripts/make-vapid-keys.mjs), PUSH_ADMIN_KEY.
 [vars]

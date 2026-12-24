@@ -110,6 +110,24 @@ test('MOT: 404 when DVSA has no record, 503 when not set up', async () => {
   assert.equal((await worker.fetch(req('/mot/ZZ99ZZZ'), { DVLA_API_KEY: 'x' })).status, 503);
 });
 
+test('MOT: any refusal of the kept token gets a fresh one and asks again', async () => {
+  // DVSA refuses the kept token with words the worker does not know; the second ask, with a new token, is answered.
+  let asked = 0;
+  const calls = mockFetch((url) => {
+    if (url.includes('login.microsoftonline.com')) return new Response(JSON.stringify({ access_token: 'fresh', expires_in: 3600 }), { status: 200 });
+    asked += 1;
+    return asked === 1 ? new Response(JSON.stringify({ message: 'Forbidden' }), { status: 403 }) : new Response(JSON.stringify(motSample), { status: 200 });
+  });
+  const r = await worker.fetch(req('/mot/CD34EFG'), env);
+  assert.equal(r.status, 200);
+  assert.equal(calls.filter((c) => c.url.includes('login.microsoftonline.com')).length, 1);
+  assert.equal(calls.at(-1).init.headers.Authorization, 'Bearer fresh');
+  // Still refused with the fresh token: said plainly, asked twice and no more.
+  asked = -10;
+  mockFetch((url) => (url.includes('login.microsoftonline.com') ? new Response(JSON.stringify({ access_token: 't', expires_in: 3600 }), { status: 200 }) : new Response('{}', { status: 403 })));
+  assert.equal((await worker.fetch(req('/mot/EF56GHJ'), env)).status, 502);
+});
+
 test('health says which services are set up', async () => {
   const r = await worker.fetch(req('/health'), { DVLA_API_KEY: 'x' });
   assert.deepEqual(await r.json(), { dvla: true, mot: false, push: false, publish: false });

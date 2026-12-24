@@ -183,13 +183,17 @@ async function mot(vrmRaw, env, origin, ctx) {
       fetch((env.MOT_BASE || MOT_BASE) + encodeURIComponent(vrm), {
         headers: { Authorization: `Bearer ${await motAccessToken(env)}`, 'X-API-Key': env.MOT_API_KEY, Accept: 'application/json' },
       });
-    let r = await call();
-    if (r.status === 401 || r.status === 403) {
-      const body = await r.clone().text();
-      if (/MOTH-FB-02|MOTH-UA-01/.test(body)) {
-        motToken = null; // expired token: get a fresh one once
-        r = await call();
-      }
+    let r;
+    try {
+      r = await call();
+    } catch {
+      r = null; // the token request itself failed: drop the kept token and try once more below
+    }
+    // Any refusal (DVSA words an out-of-date token in several ways) or a failed token request:
+    // get a fresh token once and ask again, so one bad token never fails every look-up after it.
+    if (!r || r.status === 401 || r.status === 403) {
+      motToken = null;
+      r = await call();
     }
     if (r.status === 404) return err(404, 'Not found', 'No MOT record for that registration.', origin);
     if (!r.ok) return err(r.status === 429 ? 429 : 502, 'Upstream error', `DVSA answered ${r.status}.`, origin);
