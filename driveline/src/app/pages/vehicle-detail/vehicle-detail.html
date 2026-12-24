@@ -18,7 +18,7 @@
         <div class="veh-print-hero-main min-w-0 flex-1 bg-gray-100">
           <img [attr.loading]="printImagesReady() ? 'eager' : 'lazy'"
             [src]="getPrintMainImage() || 'hero/showroom-01-1600.webp'"
-            [alt]="vehicle()!.make + ' ' + vehicle()!.model"
+            [alt]="photoAlt(vehicle()!, 1, vehicle()!.images.length)"
             class="veh-print-hero-img w-full h-full object-cover"
             width="800"
             height="500"
@@ -34,7 +34,7 @@
           <div class="veh-print-hero-thumb flex-1 min-h-[72px] bg-gray-100 overflow-hidden">
             <img [attr.loading]="printImagesReady() ? 'eager' : 'lazy'"
               [src]="getPrintSecondaryImage() || 'hero/showroom-01-1600.webp'"
-              [alt]="vehicle()!.make + ' interior'"
+              [alt]="photoAlt(vehicle()!, vehicle()!.images.length > 1 ? 2 : 1, vehicle()!.images.length)"
               class="w-full h-full object-cover"
               width="400"
               height="300"
@@ -88,7 +88,7 @@
             @if (qrCode(); as qr) {
             <img
               [src]="qr"
-              alt="QR code — vehicle listing"
+              alt="QR code for this car's page"
               class="w-[88px] h-[88px] mx-auto block border border-gray-200"
               width="88"
               height="88"
@@ -125,6 +125,13 @@
     </div>
 
     <div class="print:hidden">
+    @if (sold()) {
+      <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8"><div class="sold-banner flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-stone-900 px-5 py-4 text-white dark:bg-slate-700" role="status">
+        <span class="rounded-md bg-white px-3 py-1 text-base font-extrabold uppercase tracking-widest text-stone-900">Sold</span>
+        <p class="m-0 min-w-0 flex-1 basis-56 text-sm sm:text-base">This {{ vehicle()!.make }} {{ vehicle()!.model }} was sold{{ soldAgo() }}.</p>
+        @if (similar().length) { <a [routerLink]="['/vehicle', vehicle()!.id]" fragment="similar-heading" class="text-sm font-bold text-white underline underline-offset-4">See similar cars</a> }
+      </div></div>
+    }
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:py-8 lg:pb-8 vehicle-showroom">
       <app-vehicle-gallery class="mb-5 lg:mb-6" [vehicleInput]="vehicle()!" (requestPhotos)="openVisit('video')" />
 
@@ -156,7 +163,7 @@
             <iframe class="aspect-video w-full" [src]="videoEmbedUrl(vid)" title="Video walkaround" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
           } @else {
             <button type="button" class="group relative block aspect-video w-full" (click)="videoPlaying.set(true)" aria-label="Play the video walkaround">
-              <img [src]="'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'" alt="" class="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" loading="lazy" />
+              <img [src]="'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'" [alt]="'Video of the ' + photoAlt(vehicle()!)" class="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" loading="lazy" />
               <span class="absolute inset-0 flex items-center justify-center">
                 <span class="flex h-16 w-16 items-center justify-center rounded-full bg-rose-500 text-white shadow-2xl transition-transform group-hover:scale-110">
                   <svg class="ml-1 h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -651,7 +658,7 @@
           @for (v of recent(); track v.id) {
             <a [routerLink]="['/vehicle', v.id]" class="group w-56 shrink-0 snap-start overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition-shadow hover:shadow-lg dark:border-slate-700 dark:bg-slate-800">
               @if (v.thumbnailImage) {
-                <img loading="lazy" decoding="async" [src]="v.thumbnailImage | thumb" [alt]="v.year + ' ' + v.make + ' ' + v.model" class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                <img loading="lazy" decoding="async" [src]="v.thumbnailImage | thumb" [alt]="photoAlt(v)" class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
               } @else {
                 <div class="aspect-[16/10] w-full"><app-photo-pending [compact]="true" /></div>
               }
@@ -669,7 +676,7 @@
     <div class="summary-bar hidden lg:block print:hidden" [class.is-visible]="showSummaryBar()" [attr.aria-hidden]="!showSummaryBar()">
       <div class="mx-auto flex max-w-7xl items-center gap-4 px-8 py-2.5">
         @if (vehicle()!.thumbnailImage) {
-          <img [src]="vehicle()!.thumbnailImage | thumb" alt="" class="h-11 w-14 shrink-0 rounded-lg object-cover" />
+          <img [src]="vehicle()!.thumbnailImage | thumb" [alt]="photoAlt(vehicle()!)" class="h-11 w-14 shrink-0 rounded-lg object-cover" />
         }
         <div class="min-w-0 flex-1">
           <p class="truncate text-sm font-bold text-ink">{{ vehicle()!.year }} {{ vehicle()!.make }} {{ vehicle()!.model }}</p>
@@ -700,7 +707,7 @@
         <div class="flex-1 min-w-0 flex flex-col justify-center pr-1">
           <p class="text-[11px] text-gray-500 dark:text-slate-400 truncate leading-tight">{{ vehicle()!.make }} {{ vehicle()!.model }}</p>
           <p class="text-base font-bold text-gray-900 dark:text-white tabular-nums leading-tight">{{ formatPrice(vehicle()!.price) }}</p>
-          @if (monthlyFinanceQuote(); as stickyMo) {
+          @if (!sold() && monthlyFinanceQuote(); as stickyMo) {
             <p class="text-[11px] font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">{{ formatPrice(stickyMo) }}/mo HP</p>
           }
         </div>
@@ -725,9 +732,13 @@
           </svg>
           <span class="hidden min-[400px]:inline">Call</span>
         </a>
-        <button type="button" (click)="openVisit('test-drive')" class="inline-flex h-12 shrink-0 items-center justify-center rounded-xl bg-stone-900 px-3 text-sm font-bold text-white shadow-md active:scale-[0.98] dark:bg-white dark:text-stone-900">
-          Test drive
-        </button>
+        @if (sold()) {
+          <a [routerLink]="vehicle()!.category === 'van' ? '/vans' : '/cars'" [queryParams]="{ bodyType: vehicle()!.bodyType }" class="inline-flex h-12 shrink-0 items-center justify-center rounded-xl bg-stone-900 px-3 text-sm font-bold text-white shadow-md active:scale-[0.98] dark:bg-white dark:text-stone-900">See similar</a>
+        } @else {
+          <button type="button" (click)="openVisit('test-drive')" class="inline-flex h-12 shrink-0 items-center justify-center rounded-xl bg-stone-900 px-3 text-sm font-bold text-white shadow-md active:scale-[0.98] dark:bg-white dark:text-stone-900">
+            Test drive
+          </button>
+        }
       </div>
     </div>
     </div>

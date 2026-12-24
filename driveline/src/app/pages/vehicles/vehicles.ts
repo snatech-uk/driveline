@@ -18,6 +18,7 @@ import type { SavedSearch } from '../../services/alerts.service';
 import { SeoService } from '../../services/seo.service';
 import { ShopByMakeComponent } from '../../components/shared/shop-by-make/shop-by-make';
 import { LISTING_PAGE_SIZE } from '../../utils/listing-pages';
+import { carPhotoAlt } from '../../utils/stock-image';
 
 @Component({
   selector: 'app-vehicles',
@@ -26,6 +27,7 @@ import { LISTING_PAGE_SIZE } from '../../utils/listing-pages';
   styleUrl: './vehicles.css',
 })
 export class VehiclesComponent implements OnInit {
+  readonly photoAlt = carPhotoAlt;
   /** Phone and WhatsApp details of the dealer this website belongs to. */
   protected readonly dealerSite = inject(DealerContextService);
   private route = inject(ActivatedRoute);

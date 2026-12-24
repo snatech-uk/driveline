@@ -18,7 +18,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { PHOTO_TAG_CODES, type PhotoTag, type Vehicle } from '../../../models/vehicle.model';
 import { PhotoPendingComponent } from '../../shared/photo-pending/photo-pending';
-import { BLANK_IMAGE, IMG_SIZES, webpSrcset } from '../../../utils/stock-image';
+import { BLANK_IMAGE, IMG_SIZES, carPhotoAlt, webpSrcset } from '../../../utils/stock-image';
 import { preloadImage } from '../../../utils/preload-image';
 
 const RESUME_KEY = 'dl.photo.';
@@ -110,6 +110,10 @@ export class VehicleGalleryComponent {
     const v = this.vehicle();
     return v ? `${v.year} ${v.make} ${v.model}` : '';
   });
+  photoAlt(n: number): string {
+    const v = this.vehicle();
+    return v ? carPhotoAlt(v, n, this.count()) : '';
+  }
   /** Side tiles: four in a 2×2 block, or a single column of up to two for small groups. */
   readonly tiles = computed(() => this.images().slice(1, this.count() < 5 ? 3 : 5));
   readonly moreCount = computed(() => Math.max(0, this.count() - 1 - this.tiles().length));

@@ -1,7 +1,7 @@
 import { DialogFocusDirective } from '../../directives/dialog-focus.directive';
 import { BootFitComponent } from '../../components/shared/boot-fit/boot-fit';
 import { ThumbPipe } from '../../pipes/thumb.pipe';
-import { webpAt } from '../../utils/stock-image';
+import { carPhotoAlt, webpAt } from '../../utils/stock-image';
 import { lockPageScroll, unlockPageScroll } from '../../utils/scroll-lock';
 import {
   effect,
@@ -81,6 +81,7 @@ import { AlertButtonComponent } from '../../components/shared/alert-button/alert
   host: { ngSkipHydration: 'true' },
 })
 export class VehicleDetailComponent implements OnDestroy {
+  readonly photoAlt = carPhotoAlt;
   /** Phone and WhatsApp details of the dealer this website belongs to. */
   protected readonly dealerSite = inject(DealerContextService);
   private route = inject(ActivatedRoute);
@@ -385,7 +386,8 @@ export class VehicleDetailComponent implements OnDestroy {
     this.meta.updateTag({ name: 'twitter:description', content: description });
     this.meta.updateTag({ name: 'twitter:image', content: shareImage });
     this.seo.setCanonical(`/vehicle/${encodeURIComponent(v.id)}`);
-    this.seo.setRobots(null);
+    // A sold car's page stays for 30 days for people who have its link; search engines should drop it.
+    this.seo.setRobots(v.status === 'sold' ? 'noindex,follow' : null);
     this.upsertVehicleSchema(v, canonical);
   }
 

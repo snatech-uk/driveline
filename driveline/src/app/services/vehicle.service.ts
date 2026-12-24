@@ -240,8 +240,8 @@ export class VehicleService {
       const snap = await getDocs(
         query(collection(db, 'dealers', dealerId, 'vehicles'), where('status', 'in', ['live', 'reserved', 'sold'])),
       );
-      // Sold vehicles stay on show for a week, then drop off the website.
-      const cutoff = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
+      // Sold vehicles stay on show for 30 days, then drop off the website.
+      const cutoff = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
       this.allVehicles.set(
         snap.docs
           .map((d) => ({ ...(d.data() as Vehicle), id: d.id }))

@@ -6,6 +6,7 @@ import { EnquirySubmitService } from '../../../services/enquiry-submit.service';
 import { validateEnquiryFields } from '../../../utils/enquiry-validation';
 import { scrollFormAlertIntoView } from '../../../utils/scroll-form-alert';
 import { formatGbp } from '../../../utils/vehicle-insights';
+import { carPhotoAlt } from '../../../utils/stock-image';
 
 export type VisitRequestKind = 'test-drive' | 'reserve' | 'video';
 
@@ -36,6 +37,7 @@ const COPY: Record<VisitRequestKind, { title: string; lead: string; button: stri
   templateUrl: './visit-request.html',
 })
 export class VisitRequestComponent implements OnInit {
+  readonly photoAlt = carPhotoAlt;
   @Input({ required: true }) vehicle!: Vehicle;
   @Input() kind: VisitRequestKind = 'test-drive';
   @Input() initialNote = '';

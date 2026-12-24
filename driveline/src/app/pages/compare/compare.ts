@@ -7,6 +7,7 @@ import { COMPARE_LIMIT, GarageService } from '../../services/garage.service';
 import type { Vehicle } from '../../models/vehicle.model';
 import { monthlyPaymentForVehicle, FINANCE_DISCLAIMER_SHORT } from '../../utils/finance-display';
 import { euroStandard, formatGbp, meetsUlezStandard } from '../../utils/vehicle-insights';
+import { carPhotoAlt } from '../../utils/stock-image';
 
 type Better = 'low' | 'high' | null;
 
@@ -27,6 +28,7 @@ const num = (n: number | undefined, suffix = '') =>
   templateUrl: './compare.html',
 })
 export class CompareComponent {
+  readonly photoAlt = carPhotoAlt;
   protected readonly garage = inject(GarageService);
   protected readonly limit = COMPARE_LIMIT;
   protected readonly disclaimer = FINANCE_DISCLAIMER_SHORT;

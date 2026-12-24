@@ -10340,14 +10340,15 @@ export const VEHICLES: Vehicle[] = [
   }
 ];
 
-/** Derived filter options from current stock */
-export const MAKES = [...new Set(VEHICLES.map((v) => v.make))].sort((a, b) =>
+/** Derived filter options from the cars for sale (not the sold ones) */
+const ON_SALE = VEHICLES.filter((v) => v.status !== 'sold');
+export const MAKES = [...new Set(ON_SALE.map((v) => v.make))].sort((a, b) =>
   a.localeCompare(b)
 );
-export const FUEL_TYPES = [...new Set(VEHICLES.map((v) => v.fuelType))].sort((a, b) =>
+export const FUEL_TYPES = [...new Set(ON_SALE.map((v) => v.fuelType))].sort((a, b) =>
   a.localeCompare(b)
 );
-export const TRANSMISSIONS = [...new Set(VEHICLES.map((v) => v.transmission))].sort((a, b) =>
+export const TRANSMISSIONS = [...new Set(ON_SALE.map((v) => v.transmission))].sort((a, b) =>
   a.localeCompare(b)
 );
-export const DOOR_OPTIONS = [...new Set(VEHICLES.map((v) => v.doors))].sort((a, b) => a - b);
+export const DOOR_OPTIONS = [...new Set(ON_SALE.map((v) => v.doors))].sort((a, b) => a - b);

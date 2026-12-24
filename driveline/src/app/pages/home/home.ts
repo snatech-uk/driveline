@@ -112,13 +112,13 @@ export class HomeComponent {
    * left out until its photo is in the repo (it is not served, so its slide showed no picture).
    */
   readonly heroSlides: readonly { src: string; alt: string }[] = [
-    { src: 'hero/showroom-01-1600.webp', alt: '' },
-    { src: 'hero/showroom-02-1600.webp', alt: '' },
-    { src: 'hero/showroom-03-1600.webp', alt: '' },
-    { src: 'hero/hero-04-1600.webp', alt: '' },
-    { src: 'hero/showroom-06-1600.webp', alt: '' },
-    { src: 'hero/showroom-07-1600.webp', alt: '' },
-    { src: 'hero/showroom-08-1600.webp', alt: '' },
+    { src: 'hero/showroom-01-1600.webp', alt: 'DriveLine Car Sales showroom, Fengate, Peterborough' },
+    { src: 'hero/showroom-02-1600.webp', alt: 'DriveLine Car Sales showroom, Fengate, Peterborough' },
+    { src: 'hero/showroom-03-1600.webp', alt: 'DriveLine Car Sales showroom, Fengate, Peterborough' },
+    { src: 'hero/hero-04-1600.webp', alt: 'DriveLine Car Sales showroom, Fengate, Peterborough' },
+    { src: 'hero/showroom-06-1600.webp', alt: 'DriveLine Car Sales showroom, Fengate, Peterborough' },
+    { src: 'hero/showroom-07-1600.webp', alt: 'DriveLine Car Sales showroom, Fengate, Peterborough' },
+    { src: 'hero/showroom-08-1600.webp', alt: 'DriveLine Car Sales showroom, Fengate, Peterborough' },
   ];
 
   heroActiveIndex = signal(0);

@@ -19,7 +19,7 @@ import {
 import { GarageService } from '../../../services/garage.service';
 import { euroStandard, meetsUlezStandard, priceReduction } from '../../../utils/vehicle-insights';
 import { PhotoPendingComponent } from '../../shared/photo-pending/photo-pending';
-import { IMG_SIZES, webpSrcset } from '../../../utils/stock-image';
+import { IMG_SIZES, carPhotoAlt, webpSrcset } from '../../../utils/stock-image';
 import { preloadImage } from '../../../utils/preload-image';
 import { advertAgreesWithRecords } from '../../../utils/official-check';
 
@@ -30,6 +30,7 @@ import { advertAgreesWithRecords } from '../../../utils/official-check';
   styleUrl: './vehicle-card.css',
 })
 export class VehicleCardComponent implements OnChanges {
+  readonly photoAlt = carPhotoAlt;
   /** Phone and WhatsApp details of the dealer this website belongs to. */
   protected readonly dealerSite = inject(DealerContextService);
   @Input({ required: true }) vehicle!: Vehicle;

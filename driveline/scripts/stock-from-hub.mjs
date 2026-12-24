@@ -4,7 +4,7 @@
  * for DriveLine (`dealers/driveline/vehicles`, the public part of each car), so SNA Hub is the one
  * place stock is managed. The build then prerenders every car page from that file as before.
  *
- * It reads only what any visitor may read (cars on sale, reserved, or sold in the last 7 days), over
+ * It reads only what any visitor may read (cars on sale, reserved, or sold in the last 30 days), over
  * Firestore's REST address, with no key and no login. It never writes to the database.
  *
  * The switch is `STOCK_FROM_HUB` in src/app/data/stock-source.ts. While it is false the website
@@ -52,8 +52,11 @@ export function hubPlace(text = readFileSync(SETTINGS, 'utf8')) {
 }
 const { project: PROJECT, database: DATABASE } = hubPlace();
 const DEALER = 'driveline';
-/** Sold cars stay on show for a week, as on dealer sites that read SNA Hub directly. */
-const SOLD_DAYS = 7;
+/** Sold cars keep their page for 30 days (as in hub-stock.ts and SNA Hub's Publish screen), then it is a 404. */
+const SOLD_DAYS = 30;
+/** A read that loses this share of the cars for sale (and at least DROP_MIN of them) is taken as a fault. */
+const DROP_SHARE = 0.4;
+const DROP_MIN = 8;
 /** The website's own addresses: a photo there that the repo holds is used in the website's own form. */
 const OWN_PHOTO = /^https?:\/\/(?:www\.)?(?:drivelinecarsales\.co\.uk|driveline-car-sales\.web\.app)\/(stock\/[^?#]+?)(?:-(?:480|800|1600)\.webp|\.(?:jpe?g|png))$/i;
 
@@ -104,8 +107,18 @@ export async function hubCars({ emulator = process.env.FIRESTORE_EMULATOR_HOST, 
       where: { fieldFilter: { field: { fieldPath: 'status' }, op: 'IN', value: { arrayValue: { values: ['live', 'reserved', 'sold'].map((s) => ({ stringValue: s })) } } } },
     },
   };
-  const r = await fetchImpl(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const text = await r.text();
+  // A short fault should not stop a publish: three tries (a refusal, 4xx, is not tried again).
+  let r, text;
+  for (let i = 0; ; i++) {
+    try {
+      r = await fetchImpl(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30_000) });
+      text = await r.text();
+      if (r.ok || r.status < 500 || i >= 2) break;
+    } catch (e) {
+      if (i >= 2) throw new Error(`SNA Hub's cars could not be read (${e.message})`);
+    }
+    await new Promise((ok) => setTimeout(ok, Number(process.env.STOCK_RETRY_MS ?? 5000) * (i + 1)));
+  }
   if (!r.ok) throw new Error(`SNA Hub's cars could not be read (HTTP ${r.status}): ${text.slice(0, 200)}`);
   const rows = JSON.parse(text);
   return rows.filter((x) => x.document).map((x) => ({ ...plain({ mapValue: { fields: x.document.fields ?? {} } }), id: x.document.name.split('/').pop() }));
@@ -218,6 +231,21 @@ export function websiteList(records, { current = [], fields = modelFields(), has
   return { cars: cars.map((c) => orderLike(c, byId.get(c.id) ?? template)), left, skipped };
 }
 
+const onSale = (cars) => cars.filter((c) => c.status !== 'sold');
+
+/**
+ * Why these cars must not replace the ones the live site shows, or ''. `deployed` is the live site's
+ * stock-version.json `stock`. Cars marked sold in SNA Hub are not lost: they count as accounted for.
+ */
+export function stockFault(cars, deployed) {
+  if (!onSale(cars).length) return 'SNA Hub answered with no cars for sale';
+  if (!Array.isArray(deployed)) return '';
+  const now = new Set(cars.map((c) => String(c.id)));
+  const before = onSale(deployed);
+  const lost = before.filter((c) => !now.has(String(c.id))).length;
+  return lost >= DROP_MIN && lost >= before.length * DROP_SHARE ? `${lost} of the ${before.length} cars for sale on the live site are missing from SNA Hub's answer` : '';
+}
+
 export const stockHash = (cars) => createHash('sha256').update(JSON.stringify(cars)).digest('hex').slice(0, 16);
 
 const canonical = (v) =>
@@ -247,17 +275,18 @@ export function fileText(cars) {
  */
 export const VEHICLES: Vehicle[] = ${JSON.stringify(cars, null, 2)};
 
-/** Derived filter options from current stock */
-export const MAKES = [...new Set(VEHICLES.map((v) => v.make))].sort((a, b) =>
+/** Derived filter options from the cars for sale (not the sold ones) */
+const ON_SALE = VEHICLES.filter((v) => v.status !== 'sold');
+export const MAKES = [...new Set(ON_SALE.map((v) => v.make))].sort((a, b) =>
   a.localeCompare(b)
 );
-export const FUEL_TYPES = [...new Set(VEHICLES.map((v) => v.fuelType))].sort((a, b) =>
+export const FUEL_TYPES = [...new Set(ON_SALE.map((v) => v.fuelType))].sort((a, b) =>
   a.localeCompare(b)
 );
-export const TRANSMISSIONS = [...new Set(VEHICLES.map((v) => v.transmission))].sort((a, b) =>
+export const TRANSMISSIONS = [...new Set(ON_SALE.map((v) => v.transmission))].sort((a, b) =>
   a.localeCompare(b)
 );
-export const DOOR_OPTIONS = [...new Set(VEHICLES.map((v) => v.doors))].sort((a, b) => a - b);
+export const DOOR_OPTIONS = [...new Set(ON_SALE.map((v) => v.doors))].sort((a, b) => a - b);
 `;
 }
 
@@ -313,13 +342,21 @@ async function main() {
   const current = currentCars();
   const { cars, left, skipped } = websiteList(records, { current });
   for (const l of left) say(`left out: ${l}`);
-  if (!cars.length) throw new Error('SNA Hub answered with no cars on show. The website keeps its list (an empty website is never meant).');
+  // The build passes --live (the live site's stock-version.json); the evening check has the same file.
+  const liveUrl = option('--live') ?? option('--changed-since');
+  let live = null;
+  if (liveUrl) {
+    try { live = await (await fetch(`${liveUrl}?t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(20_000) })).json(); }
+    catch { say('::warning::The live site\'s car list could not be read, so this list was not compared with it.'); }
+  }
+  const fault = stockFault(cars, live?.stock);
+  if (fault && !(flag('--allow-drop') && onSale(cars).length)) {
+    throw new Error(`${fault}. Nothing was published: the website keeps the cars it shows now.`);
+  }
   const hash = sourceHash(records);
 
   if (flag('--changed-since')) {
-    const url = option('--changed-since');
-    let deployed = null;
-    try { deployed = (await (await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' })).json())?.hash ?? null; } catch { deployed = null; }
+    const deployed = live?.hash ?? null;
     const changed = deployed !== hash;
     say(`SNA Hub ${hash}, deployed ${deployed ?? 'unknown'}: changed=${changed}`);
     output('changed', String(changed));
@@ -343,5 +380,5 @@ async function main() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  main().catch((e) => { console.error(e.message); process.exit(1); });
+  main().catch((e) => { console.error(`${process.env.GITHUB_ACTIONS ? '::error title=Website not updated::' : ''}${e.message}`); process.exit(1); });
 }

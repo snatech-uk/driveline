@@ -31,3 +31,10 @@ export const IMG_SIZES = {
   full: '100vw',
   thumb: '160px',
 };
+
+/** "2020 Vauxhall Insignia in silver", with ", photo 1 of 24" for a car's own photos. No colour given: left out. */
+export function carPhotoAlt(v: { year: number; make: string; model: string; colour?: string }, photo?: number, of?: number): string {
+  const colour = (v.colour ?? '').trim().toLowerCase();
+  const known = colour && !/^(unknown|not known|n\/a|tbc|none|-+)$/.test(colour);
+  return `${v.year} ${v.make} ${v.model}${known ? ` in ${colour}` : ''}${photo ? `, photo ${photo} of ${of}` : ''}`;
+}

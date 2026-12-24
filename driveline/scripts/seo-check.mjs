@@ -52,6 +52,8 @@ for (const [path, { status, html }] of pages) {
   const og = tags(html, /<meta\s[^>]*property="og:url"[^>]*>/g).map((t) => attr(t, 'content'));
   if (canon.length !== 1 || canon[0] !== PUBLIC + path) bad(`${path} canonical: ${canon.join(', ') || 'none'}`);
   if (og.length !== 1 || og[0] !== PUBLIC + path) bad(`${path} og:url: ${og.join(', ') || 'none'}`);
+  // Every picture says what it shows, except the ones screen readers skip (aria-hidden): blurred placeholders, icons.
+  for (const img of tags(html, /<img\s[^>]*>/g)) if (!attr(img, 'alt')?.trim() && attr(img, 'aria-hidden') !== 'true') bad(`${path} picture without alt text: ${attr(img, 'src')}`);
   const robots = tags(html, /<meta\s[^>]*name="robots"[^>]*>/g).map((t) => attr(t, 'content')).join();
   if (NOINDEX.has(path) ? robots !== 'noindex,follow' : /noindex/.test(robots)) bad(`${path} robots: ${robots || 'none'}`);
 }

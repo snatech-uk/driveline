@@ -14,7 +14,7 @@
         <source type="image/webp" [attr.srcset]="webp(cardImageSrc())" [attr.sizes]="sizes.card" />
         <img
           [src]="cardImageSrc()"
-          [alt]="vehicle.year + ' ' + vehicle.make + ' ' + vehicle.model"
+          [alt]="photoAlt(vehicle)"
           width="800"
           height="600"
           class="relative h-full w-full object-cover md:transition-transform md:duration-700 md:ease-out md:group-hover:scale-[1.025]"

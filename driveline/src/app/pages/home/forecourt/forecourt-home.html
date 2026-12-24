@@ -30,7 +30,7 @@
         <div class="fc-show-stage">
           @for (v of showcase(); track v.id; let i = $index) {
             <a [routerLink]="['/vehicle', v.id]" class="fc-slide" [class.on]="slide() === i" [attr.aria-hidden]="slide() !== i" [attr.tabindex]="slide() === i ? null : -1" aria-roledescription="slide">
-              <img [src]="slideImage(v)" [alt]="v.year + ' ' + v.make + ' ' + v.model" [attr.loading]="i === 0 ? 'eager' : 'lazy'" [attr.fetchpriority]="i === 0 ? 'high' : null" decoding="async" />
+              <img [src]="slideImage(v)" [alt]="photoAlt(v)" [attr.loading]="i === 0 ? 'eager' : 'lazy'" [attr.fetchpriority]="i === 0 ? 'high' : null" decoding="async" />
               <span class="fc-wipe" aria-hidden="true"></span>
               <span class="fc-slide-cap">
                 <span class="fc-slide-kicker">{{ v.year }} · {{ v.bodyType }} · {{ v.mileage.toLocaleString('en-GB') }} miles</span>
@@ -124,7 +124,7 @@
             <div class="fc-card-img">
               <picture>
                 @if (srcset(v); as ss) { <source type="image/webp" [attr.srcset]="ss" [attr.sizes]="sizes" /> }
-                <img [src]="(v.thumbnailImage || v.images[0]) | thumb" [alt]="v.year + ' ' + v.make + ' ' + v.model" loading="lazy" decoding="async" width="800" height="600" />
+                <img [src]="(v.thumbnailImage || v.images[0]) | thumb" [alt]="photoAlt(v)" loading="lazy" decoding="async" width="800" height="600" />
               </picture>
               <span class="fc-price-flag">{{ formatPrice(v.price) }}</span>
             </div>
@@ -185,7 +185,7 @@
 
 <!-- ================= 6. SELL: slanted photo split ================= -->
 <section class="fc-sell" aria-labelledby="fc-sell-title">
-  <div class="fc-sell-img" aria-hidden="true"><img src="hero/showroom-08-960.webp" alt="" loading="lazy" decoding="async" /></div>
+  <div class="fc-sell-img" aria-hidden="true"><img src="hero/showroom-08-960.webp" alt="DriveLine Car Sales showroom, Fengate, Peterborough" loading="lazy" decoding="async" /></div>
   <div class="fc-wrap fc-sell-inner">
     <div class="fc-sell-copy" data-reveal>
       <h2 id="fc-sell-title" class="fc-h2 fc-h2-light"><span class="fc-num-tag">03</span>Cash for your car. <span class="fc-red">No hoops.</span></h2>
@@ -209,7 +209,7 @@
   <div class="fc-brands" tabindex="0" role="region" aria-label="Makes in stock, scroll sideways">
     @for (b of brands(); track b.name) {
       <a routerLink="/cars" [queryParams]="{ make: b.name }" class="fc-brand">
-        <img [src]="b.image! | thumb" alt="" loading="lazy" decoding="async" />
+        <img [src]="b.image! | thumb" [alt]="b.name + ' for sale at DriveLine Car Sales'" loading="lazy" decoding="async" />
         <span class="fc-brand-name">{{ b.name }}</span>
         <span class="fc-brand-meta">{{ b.count }} in stock · from {{ formatPrice(b.from) }}</span>
       </a>

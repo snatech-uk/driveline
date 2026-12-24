@@ -33,7 +33,7 @@ function check(name, ok, detail = '') {
 const gbp = (n) => `£${n.toLocaleString('en-GB')}`;
 const day = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
 
-// Test copies: one price cut, one car sold 10 days ago (drops off), one new car added today
+// Test copies: one price cut, one car sold 31 days ago (drops off), one new car added today
 const current = currentCars();
 const [a, d] = current.filter((x) => x.images.length && !x.status && !x.photosPending);
 const cut = a.price - 750;
@@ -41,7 +41,7 @@ const N = newHubCar('20001', day(0));
 await putCars([
   ...current.map(hubShape),
   { ...hubShape(a), price: cut, previousPrice: a.price, priceReducedAt: day(0) },
-  { ...hubShape(d), status: 'sold', soldAt: day(-10) },
+  { ...hubShape(d), status: 'sold', soldAt: day(-31) },
   N,
 ]);
 
@@ -99,7 +99,7 @@ try {
 
       await page.goto(`${SITE}/vehicle/${d.id}/`, { waitUntil: 'load' });
       const gone = await page.getByText('Vehicle Not Found').waitFor({ timeout: 10_000 }).then(() => true, () => false);
-      check('a car sold 10 days ago in SNA Hub leaves its built page', gone);
+      check('a car sold 31 days ago in SNA Hub leaves its built page', gone);
 
       await page.goto(`${SITE}/cars`, { waitUntil: 'load' });
       const listed = await page.getByText(`${N.make} ${N.model}`).first().waitFor({ timeout: 10_000 }).then(() => true, () => false);

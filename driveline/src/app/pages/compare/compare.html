@@ -31,7 +31,7 @@
                 <div class="tool-card !p-3">
                   <a [routerLink]="['/vehicle', v.id]" class="block overflow-hidden rounded-xl">
                     @if (v.thumbnailImage) {
-                      <img loading="lazy" decoding="async" [src]="v.thumbnailImage | thumb" [alt]="v.year + ' ' + v.make + ' ' + v.model" class="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105" />
+                      <img loading="lazy" decoding="async" [src]="v.thumbnailImage | thumb" [alt]="photoAlt(v)" class="aspect-[16/10] w-full object-cover transition-transform duration-500 hover:scale-105" />
                     } @else {
                       <div class="aspect-[16/10] w-full"><app-photo-pending [compact]="true" /></div>
                     }

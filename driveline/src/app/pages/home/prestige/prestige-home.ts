@@ -17,7 +17,7 @@ import { VehicleService } from '../../../services/vehicle.service';
 import { DealerContextService } from '../../../services/dealer-context.service';
 import { Vehicle } from '../../../models/vehicle.model';
 import { meetsUlezStandard } from '../../../utils/vehicle-insights';
-import { webpSrcset, IMG_SIZES } from '../../../utils/stock-image';
+import { carPhotoAlt, webpSrcset, IMG_SIZES } from '../../../utils/stock-image';
 import { preloadImage } from '../../../utils/preload-image';
 import { ThumbPipe } from '../../../pipes/thumb.pipe';
 import {
@@ -64,14 +64,15 @@ type HeroSlide = {
  * the website; hero-04 has no plate). The wording is the site's own, from the hero film that
  * was here before 2 Dec 2026. Photo 05 is not used: it is a portrait photo and the hero is wide.
  */
-const SHOWROOM: { photo: string; alt: string; kicker: string; title: string; go: string; link: string }[] = [
-  { photo: 'showroom-01', alt: 'Grey Audi SUV in the DriveLine showroom', kicker: 'Our stock', title: 'Every car inspected', go: 'Browse our cars', link: '/cars' },
-  { photo: 'showroom-02', alt: 'BMW X7 in the DriveLine showroom', kicker: 'Finance', title: 'Drive now. Pay monthly.', go: 'Explore finance', link: '/finance' },
-  { photo: 'showroom-03', alt: 'Toyota Land Cruiser in the DriveLine showroom', kicker: 'Part exchange', title: 'Your old car, our best price.', go: 'Get a valuation', link: '/part-exchange' },
-  { photo: 'hero-04', alt: 'Range Rover in the DriveLine showroom', kicker: 'Warranty', title: 'Our own in-house warranty', go: 'About the warranty', link: '/warranty' },
-  { photo: 'showroom-06', alt: 'Audi and BMW in the DriveLine showroom', kicker: 'Delivery', title: 'Delivered across the UK', go: 'Delivery & collection', link: '/delivery' },
-  { photo: 'showroom-07', alt: 'Audi and BMW from behind in the DriveLine showroom', kicker: 'Sell your car', title: 'We buy cars too', go: 'Value my car', link: '/sell-your-car' },
-  { photo: 'showroom-08', alt: 'BMW saloon in the DriveLine showroom', kicker: 'Visit us', title: 'Come and see us', go: 'Find us', link: '/contact' },
+const SHOWROOM_ALT = 'DriveLine Car Sales showroom, Fengate, Peterborough';
+const SHOWROOM: { photo: string; kicker: string; title: string; go: string; link: string }[] = [
+  { photo: 'showroom-01', kicker: 'Our stock', title: 'Every car inspected', go: 'Browse our cars', link: '/cars' },
+  { photo: 'showroom-02', kicker: 'Finance', title: 'Drive now. Pay monthly.', go: 'Explore finance', link: '/finance' },
+  { photo: 'showroom-03', kicker: 'Part exchange', title: 'Your old car, our best price.', go: 'Get a valuation', link: '/part-exchange' },
+  { photo: 'hero-04', kicker: 'Warranty', title: 'Our own in-house warranty', go: 'About the warranty', link: '/warranty' },
+  { photo: 'showroom-06', kicker: 'Delivery', title: 'Delivered across the UK', go: 'Delivery & collection', link: '/delivery' },
+  { photo: 'showroom-07', kicker: 'Sell your car', title: 'We buy cars too', go: 'Value my car', link: '/sell-your-car' },
+  { photo: 'showroom-08', kicker: 'Visit us', title: 'Come and see us', go: 'Find us', link: '/contact' },
 ];
 const SHOWROOM_SLIDES: HeroSlide[] = SHOWROOM.map((s) => ({
   id: s.photo,
@@ -81,7 +82,7 @@ const SHOWROOM_SLIDES: HeroSlide[] = SHOWROOM.map((s) => ({
   webp: null,
   width: 1402,
   height: 1122,
-  alt: s.alt,
+  alt: SHOWROOM_ALT,
   kicker: s.kicker,
   title: s.title,
   price: null,
@@ -116,6 +117,7 @@ const CAR_VIEW_W = 640;
   styleUrl: './prestige-home.css',
 })
 export class PrestigeHomeComponent {
+  readonly photoAlt = carPhotoAlt;
   private readonly vehicles = inject(VehicleService);
   protected readonly dealer = inject(DealerContextService);
   private readonly router = inject(Router);
@@ -180,7 +182,7 @@ export class PrestigeHomeComponent {
           webp: webpSrcset(v.images?.[0], !!v.mainHiRes),
           width: 800,
           height: 600,
-          alt: `${v.year} ${v.make} ${v.model}`,
+          alt: carPhotoAlt(v),
           kicker: `${v.year} · ${v.category === 'van' ? 'Van' : v.bodyType} · ${v.mileage.toLocaleString('en-GB')} miles`,
           title: `${v.make} ${v.model}`,
           price: v.price,

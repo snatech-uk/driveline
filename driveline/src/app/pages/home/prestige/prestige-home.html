@@ -7,7 +7,7 @@
       @if (slideNear(i)) {
         <picture class="pf-bg" [class.on]="slide() === i" [class.out]="lastSlide() === i && slide() !== i" [class.first]="i === 0 && lastSlide() < 0">
           @if (s.webp) { <source type="image/webp" [attr.srcset]="s.webp" [attr.sizes]="heroSizes" /> }
-          <img [src]="s.src" [attr.srcset]="s.srcset" [attr.sizes]="s.srcset ? heroSizes : null" alt="" [attr.fetchpriority]="i === 0 ? 'high' : 'low'" decoding="async" [attr.width]="s.width" [attr.height]="s.height" />
+          <img [src]="s.src" [attr.srcset]="s.srcset" [attr.sizes]="s.srcset ? heroSizes : null" [alt]="s.alt" [attr.fetchpriority]="i === 0 ? 'high' : 'low'" decoding="async" [attr.width]="s.width" [attr.height]="s.height" />
         </picture>
       }
     }
@@ -170,7 +170,7 @@
             <div class="pf-card-img">
               <picture>
                 @if (srcset(v); as ss) { <source type="image/webp" [attr.srcset]="ss" [attr.sizes]="sizes" /> }
-                <img [src]="(v.thumbnailImage || v.images[0]) | thumb" [alt]="v.year + ' ' + v.make + ' ' + v.model" loading="lazy" decoding="async" width="800" height="600" />
+                <img [src]="(v.thumbnailImage || v.images[0]) | thumb" [alt]="photoAlt(v)" loading="lazy" decoding="async" width="800" height="600" />
               </picture>
               @if (badge(v); as b) { <span class="pf-tag">{{ b }}</span> }
             </div>
@@ -189,7 +189,7 @@
     @if (selected(); as s) {
       <aside class="pf-quote" aria-label="Finance estimate" appReveal data-reveal="right">
         <div class="pf-quote-img">
-          <img [src]="(s.thumbnailImage || s.images[0]) | thumb" [alt]="s.year + ' ' + s.make + ' ' + s.model" loading="lazy" decoding="async" />
+          <img [src]="(s.thumbnailImage || s.images[0]) | thumb" [alt]="photoAlt(s)" loading="lazy" decoding="async" />
         </div>
         <h3>{{ s.make }} {{ s.model }}</h3>
         <p class="pf-quote-sub">{{ s.year }} · {{ s.derivative }}</p>
@@ -229,7 +229,7 @@
 <!-- ================= 5. FEATURES: photo + four rows ================= -->
 <section class="pf-wrap pf-sec pf-features" aria-label="Why buy from DriveLine">
   <div class="pf-feature-img" appReveal data-reveal="left">
-    <img src="hero/showroom-02-960.webp" alt="BMW X7 in the DriveLine showroom" loading="lazy" decoding="async" />
+    <img src="hero/showroom-02-960.webp" alt="DriveLine Car Sales showroom, Fengate, Peterborough" loading="lazy" decoding="async" />
   </div>
   <div class="pf-rows">
     @for (f of [
@@ -270,7 +270,7 @@
 <section class="pf-dark" prestigeSpotlight aria-labelledby="pf-px-title">
   <div class="pf-wrap pf-split">
     <div class="pf-split-img" appReveal data-reveal="left">
-      <img src="hero/showroom-06-960.webp" alt="Audi and BMW in the DriveLine showroom" loading="lazy" decoding="async" />
+      <img src="hero/showroom-06-960.webp" alt="DriveLine Car Sales showroom, Fengate, Peterborough" loading="lazy" decoding="async" />
       <p class="pf-price-tag">Fair valuation<small>Takes about two minutes</small></p>
     </div>
     <div appReveal data-reveal="right" style="--d: 120ms">

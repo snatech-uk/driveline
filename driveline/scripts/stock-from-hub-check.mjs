@@ -13,8 +13,8 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { changes, currentCars, fileText, hubCars, hubPlace, mergedTemplate, orderLike, photoFor, sourceHash, websiteCar, websiteList } from './stock-from-hub.mjs';
-import { emulatorHost, hubShape, newHubCar, putCars } from './lib/hub-stock-seed.mjs';
+import { changes, currentCars, fileText, hubCars, hubPlace, mergedTemplate, orderLike, photoFor, sourceHash, stockFault, websiteCar, websiteList } from './stock-from-hub.mjs';
+import { emulatorHost, hubShape, newHubCar, putCars, toValue } from './lib/hub-stock-seed.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TMP = join(ROOT, 'tmp/stock-hub-check');
@@ -76,7 +76,8 @@ check('a car with no price is left out with the reason', websiteCar({ ...base, p
 check('a car with price 0 is left out', /price/.test(websiteCar({ ...base, price: 0 }, { today }).reason ?? ''));
 check('a car with an unreadable date added is left out', /dateAdded/.test(websiteCar({ ...base, dateAdded: 'soon' }, { today }).reason ?? ''));
 check('sold 3 days ago stays (shown as sold)', websiteCar({ ...base, status: 'sold', soldAt: day(-3) }, { has: () => true, today }).car?.status === 'sold');
-check('sold 10 days ago drops off', websiteCar({ ...base, status: 'sold', soldAt: day(-10) }, { today }).gone === true);
+check('sold 30 days ago stays', websiteCar({ ...base, status: 'sold', soldAt: day(-30) }, { has: () => true, today }).car?.status === 'sold');
+check('sold 31 days ago drops off', websiteCar({ ...base, status: 'sold', soldAt: day(-31) }, { today }).gone === true);
 check('sold with no sale date drops off', websiteCar({ ...base, status: 'sold', soldAt: undefined }, { today }).gone === true);
 const tpl = mergedTemplate([{ a: 1, b: 1, d: 1 }, { a: 1, c: 1, d: 1 }]);
 check('new car layout follows the file\'s field order', JSON.stringify(Object.keys(orderLike({ d: 1, z: 1, c: 1, a: 1, b: 1 }, tpl))) === '["a","b","c","d","z"]');
@@ -118,7 +119,7 @@ await putCars([
   { ...hubShape(a), price: a.price - 500, previousPrice: a.price, priceReducedAt: today },
   { ...hubShape(b), status: 'reserved' },
   { ...hubShape(c), status: 'sold', soldAt: day(-3) },
-  { ...hubShape(d), status: 'sold', soldAt: day(-10) },
+  { ...hubShape(d), status: 'sold', soldAt: day(-31) },
   { ...hubShape(e), status: 'draft' },
   N,
   { ...newHubCar('20002', today), price: null, make: 'Broken' },
@@ -130,7 +131,7 @@ const got = new Map(built.cars.map((x) => [x.id, x]));
 check('price cut shows, with the old price', got.get(a.id)?.price === a.price - 500 && got.get(a.id)?.previousPrice === a.price);
 check('reserved shows as reserved', got.get(b.id)?.status === 'reserved');
 check('sold 3 days ago shows as sold', got.get(c.id)?.status === 'sold');
-check('sold 10 days ago is gone', !got.has(d.id));
+check('sold 31 days ago is gone', !got.has(d.id));
 check('draft is gone', !got.has(e.id));
 check('new car is first (added today)', built.cars[0]?.id === N.id);
 check('new car keeps its SNA Hub photo addresses', got.get(N.id)?.images[0] === N.images[0]);
@@ -158,6 +159,17 @@ check('browser: picks up the same changes as the build', !!browser && browser.le
   browser ? `${browser.length} vs ${built.cars.length}` : 'no change seen');
 check('browser: unchanged cars keep the page\'s own objects', !!browser && browser.filter((x) => ![a.id, b.id, c.id, N.id].includes(x.id)).every((x) => current.includes(x)));
 
+// A faulty answer to an open page: it keeps the cars it was built with.
+{
+  const answer = (cars) => cars.map((x) => ({ document: { name: `x/${x.id}`, fields: toValue(hubShape(x)).mapValue.fields } }));
+  for (const [name, cars] of [['no cars', []], ['half the cars missing', current.slice(33)], ['every car sold', current.map((x) => ({ ...x, status: 'sold', soldAt: today }))]]) {
+    const s = await serve(answer(cars));
+    globalThis.sessionStorage?.clear?.();
+    check(`browser: ${name}: the page keeps its list`, (await hubStock(current, s.url, PAGE_PLACE)) === null);
+    await s.close();
+  }
+}
+
 // ------------------------------------------------------------- the build's guard rails
 console.log('\nGuard rails');
 const empty = await serve([{ readTime: new Date().toISOString() }]);
@@ -165,6 +177,24 @@ rmSync(out, { force: true });
 r = await cli(['--out', out, '--version-out', ver], { FIRESTORE_EMULATOR_HOST: empty.url });
 check('no cars at all: refused, nothing written', r.code === 1 && /no cars/.test(r.out) && !existsSync(out), r.out.slice(-300));
 await empty.close();
+// The live site's list compared with SNA Hub's answer.
+const shown = current.map((x) => ({ id: x.id, status: x.status }));
+check('same cars: no fault', stockFault(current, shown) === '');
+check('a few cars gone: no fault', stockFault(current.slice(7), shown) === '');
+check('half the cars gone: a fault', /missing/.test(stockFault(current.slice(Math.ceil(current.length / 2)), shown)));
+check('half the cars marked sold: no fault (their pages stay)', stockFault(current.map((x, i) => (i % 2 ? x : { ...x, status: 'sold' })), shown) === '');
+check('every car sold: a fault (an empty car list)', /no cars for sale/.test(stockFault(current.map((x) => ({ ...x, status: 'sold' })), shown)));
+check('live list unknown: only an empty answer is a fault', stockFault(current.slice(-1), undefined) === '' && !!stockFault([], undefined));
+const bigger = await serve({ hash: 'x', stock: [...shown, ...current.map((x) => ({ id: `gone-${x.id}` }))] });
+rmSync(out, { force: true });
+r = await cli(['--out', out, '--version-out', ver, '--live', `http://${bigger.url}/stock-version.json`]);
+check('build: half the live cars missing: refused, nothing written', r.code === 1 && /missing from SNA Hub/.test(r.out) && !existsSync(out), r.out.slice(-300));
+r = await cli(['--out', out, '--version-out', ver, '--live', `http://${bigger.url}/stock-version.json`, '--allow-drop']);
+check('build: the same with --allow-drop goes ahead', r.code === 0 && existsSync(out), r.out.slice(-300));
+await bigger.close();
+rmSync(out, { force: true });
+r = await cli(['--out', out, '--version-out', ver], { FIRESTORE_EMULATOR_HOST: '127.0.0.1:9', STOCK_RETRY_MS: '10' });
+check('SNA Hub not reachable: refused after three tries, nothing written', r.code === 1 && /could not be read/.test(r.out) && !existsSync(out), r.out.slice(-300));
 const ghOut = join(TMP, 'github-output.txt');
 writeFileSync(ghOut, '');
 // Test copies of the switch file, off and on (the real switch is left as it is, whichever way it is set).
@@ -204,7 +234,7 @@ await putCars([own], 'driveline', 'driveline-car-sales');
 const fromOwn = await hubCars({ emulator: host, project: 'driveline-car-sales', database: 'driveline' });
 check('the cars are read from the dealer\'s own database, not the main one', fromOwn.length === 1 && fromOwn[0].id === 'dealerdb1', `${fromOwn.length} cars`);
 globalThis.sessionStorage?.clear?.();
-const openPage = await hubStock(current, host, { project: 'driveline-car-sales', database: 'driveline' });
+const openPage = await hubStock(current.slice(0, 5), host, { project: 'driveline-car-sales', database: 'driveline' });
 check('an open page reads the dealer\'s own database too', !!openPage && openPage.some((c) => c.id === 'dealerdb1'), openPage ? `${openPage.length} cars` : 'null');
 
 const visitor = await fetch(`http://${host}/v1/projects/driveline-car-sales/databases/(default)/documents/dealers/driveline:runQuery`, {

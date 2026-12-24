@@ -17,7 +17,7 @@ import type { Vehicle } from '../models/vehicle.model';
 export interface HubPlace { project: string; database: string }
 const OLD_PLACE: HubPlace = { project: 'driveline-car-sales', database: '(default)' };
 const DEALER = 'driveline';
-const SOLD_DAYS = 7;
+const SOLD_DAYS = 30;
 /** One answer serves every page opened in the next minute (each read costs the dealer a little). */
 const CACHE_KEY = 'driveline:hubStock';
 const CACHE_MS = 60_000;
@@ -158,8 +158,13 @@ export async function hubStock(built: readonly Vehicle[], emulator: string | nul
   }
   const cutoff = new Date(Date.now() - SOLD_DAYS * 86_400_000).toISOString().slice(0, 10);
   const cars = recs.map((r) => websiteCar(r, (p) => paths.has(p), cutoff)).filter((c): c is Vehicle => !!c);
-  // An empty answer is never what the dealer means (the build refuses it too): keep the page's list.
-  if (!cars.length) return null;
+  // An answer with no cars for sale, or with a large share of the page's cars missing, is a fault, not what
+  // the dealer means (the build refuses both too, see stockFault in stock-from-hub.mjs): keep the page's list.
+  if (!cars.some((c) => c.status !== 'sold')) return null;
+  const now = new Set(cars.map((c) => c.id));
+  const before = built.filter((c) => c.status !== 'sold');
+  const lost = before.filter((c) => !now.has(c.id)).length;
+  if (lost >= 8 && lost >= before.length * 0.4) return null;
   const pos = new Map(built.map((c, i) => [c.id, i]));
   cars.sort(
     (a, b) =>

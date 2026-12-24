@@ -99,7 +99,7 @@
                 @if (vehicle.thumbnailImage) {
                   <img
                     [src]="vehicle.thumbnailImage"
-                    [alt]="vehicle.make + ' ' + vehicle.model"
+                    [alt]="photoAlt(vehicle)"
                     class="w-full h-full object-cover"
                     loading="lazy"
                   >

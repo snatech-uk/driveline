@@ -36,6 +36,10 @@ on:
         description: 'Deploy only when SNA Hub''s stock differs from the deployed site''s'
         type: boolean
         default: false
+      allow_drop:
+        description: 'Publish even though many cars have gone from SNA Hub since the last deploy (only when that is right)'
+        type: boolean
+        default: false
 
 # The names SNA Hub's Publish screen reads back from the worker (no person's name: this repository is public).
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.reason == 'publish' && 'Publish from SNA Hub' || github.event_name == 'workflow_dispatch' && inputs.reason == 'evening' && 'Evening publish from SNA Hub (if anything changed)' || github.event_name == 'workflow_dispatch' && 'Deploy website (started by hand)' || github.event.head_commit.message }}
@@ -200,7 +204,12 @@ jobs:
       - name: Cars from SNA Hub (only while STOCK_FROM_HUB is on)
         id: hubstock
         working-directory: driveline
-        run: node scripts/stock-from-hub.mjs --if-on || echo "::warning::SNA Hub's cars could not be read; this build uses the car list in the repository."
+        env:
+          ALLOW_DROP: ${{ inputs.allow_drop && '--allow-drop' || '' }}
+        # A failed, empty or badly short read stops the run here, so nothing is deployed and the live site
+        # keeps its last good cars, pages and sitemap. GitHub emails the person whose account started the
+        # run, and SNA Hub's Publish screen shows that the publish failed.
+        run: node scripts/stock-from-hub.mjs --if-on --live https://driveline-car-sales.web.app/stock-version.json $ALLOW_DROP
 
       - name: Customer alerts, part 1 (what changes compared with the live site)
         if: steps.hubstock.outputs.wrote == 'true'

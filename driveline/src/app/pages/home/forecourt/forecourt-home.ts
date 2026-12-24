@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { VehicleService } from '../../../services/vehicle.service';
 import { DealerContextService, telHref } from '../../../services/dealer-context.service';
 import { Vehicle } from '../../../models/vehicle.model';
-import { webpAt, webpSrcset, IMG_SIZES } from '../../../utils/stock-image';
+import { carPhotoAlt, webpAt, webpSrcset, IMG_SIZES } from '../../../utils/stock-image';
 import { ThumbPipe } from '../../../pipes/thumb.pipe';
 import {
   FINANCE_DISCLAIMER_SHORT,
@@ -41,6 +41,7 @@ const SLIDE_MS = 6500;
   styleUrl: './forecourt-home.css',
 })
 export class ForecourtHomeComponent {
+  readonly photoAlt = carPhotoAlt;
   private readonly vehicles = inject(VehicleService);
   protected readonly dealer = inject(DealerContextService);
   private readonly router = inject(Router);

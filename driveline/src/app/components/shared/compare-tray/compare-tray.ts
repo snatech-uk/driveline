@@ -6,6 +6,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { PhotoPendingComponent } from '../photo-pending/photo-pending';
 import { COMPARE_LIMIT, GarageService } from '../../../services/garage.service';
+import { carPhotoAlt } from '../../../utils/stock-image';
 
 /** Floating "compare" bar plus the small toast used by save / compare actions. */
 @Component({
@@ -14,6 +15,7 @@ import { COMPARE_LIMIT, GarageService } from '../../../services/garage.service';
   templateUrl: './compare-tray.html',
 })
 export class CompareTrayComponent {
+  readonly photoAlt = carPhotoAlt;
   protected readonly garage = inject(GarageService);
   private readonly router = inject(Router);
   protected readonly limit = COMPARE_LIMIT;
