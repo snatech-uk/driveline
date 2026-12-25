@@ -4,6 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { DealerContextService } from './dealer-context.service';
+import { BUSINESS_NAME } from '../constants/business-name';
 import { SITE_ORIGIN, isFirebaseCopy, withTrailingSlash } from '../constants/site-origin';
 
 interface SeoRouteData {
@@ -29,7 +30,13 @@ export class SeoService {
 
   constructor(@Inject(DOCUMENT) private readonly document: Document) {}
 
+  /** The full trading name for search engines (the site's other texts use the shorter dealer name). */
+  businessName(): string {
+    return this.dealerContext.isTenant ? this.dealerName() : BUSINESS_NAME;
+  }
+
   init(): void {
+    if (!this.dealerContext.isTenant) this.meta.updateTag({ property: 'og:site_name', content: BUSINESS_NAME });
     // Before the first navigation ends there is no page yet: the prerendered tags stay as they are
     if (this.router.navigated) this.applyForRoute(this.router.routerState.snapshot.root);
     this.router.events

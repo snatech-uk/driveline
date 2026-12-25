@@ -85,6 +85,8 @@ export const BUSINESS_INFO: BusinessInfo = {
     county: 'Cambridgeshire',
     postcode: 'PE1 5BH',
   },
+  // Google Maps pin for "Vision House, Fengate, PE1 5BH", as given in the SEO ticket DT-07 (25 Dec 2026)
+  geo: { latitude: 52.57127, longitude: -0.21829 },
   phone: '01733 563559',
   mobile: '07423 374244',
   email: SALES_EMAIL,

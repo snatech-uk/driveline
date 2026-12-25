@@ -58,6 +58,33 @@ for (const [path, { status, html }] of pages) {
   if (NOINDEX.has(path) ? robots !== 'noindex,follow' : /noindex/.test(robots)) bad(`${path} robots: ${robots || 'none'}`);
 }
 
+// Markup (JSON-LD): one script on the home, car and make pages, saying what the page itself says.
+const text = (s) => s.replace(/<[^>]+>/g, ' ').replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"').replace(/\s+/g, ' ').trim();
+for (const [path, { status, html }] of pages) {
+  const kind = path === '/' ? 'home' : /^\/vehicle\//.test(path) ? 'car' : /^\/used-cars\//.test(path) ? 'make' : '';
+  if (status !== 200 || !kind) continue;
+  const scripts = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  if (scripts.length !== 1) { bad(`${path} has ${scripts.length} JSON-LD scripts`); continue; }
+  if (/aggregateRating|"review"/.test(JSON.stringify(scripts[0]))) bad(`${path} markup has a rating or review`);
+  if (!/property="og:site_name"[^>]*content="DriveLine Car Sales"|content="DriveLine Car Sales"[^>]*property="og:site_name"/.test(html)) bad(`${path} og:site_name`);
+  const nodes = scripts[0]['@graph'] ?? [scripts[0]];
+  if (kind === 'home') {
+    if (nodes.map((n) => n['@type']).join() !== 'AutoDealer,WebSite') bad(`${path} markup types: ${nodes.map((n) => n['@type'])}`);
+    continue;
+  }
+  const crumbs = nodes.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement ?? [];
+  const nav = html.match(/<nav[^>]*aria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+  const shown = [...nav.matchAll(/<(a|span)\s([^>]*)>([\s\S]*?)<\/\1>/g)].map((m) => [text(m[3]), m[1] === 'a' ? PUBLIC + (attr(` ${m[2]}`, 'href') ?? '') : PUBLIC + path]);
+  if (JSON.stringify(crumbs.map((c) => [c.name, c.item])) !== JSON.stringify(shown)) bad(`${path} breadcrumb markup differs from the page: ${JSON.stringify(shown)}`);
+  if (kind === 'make') continue;
+  const car = nodes[0];
+  const heading = text(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '');
+  if (text(car.name) !== heading) bad(`${path} markup name "${car.name}", page "${heading}"`);
+  if (car.name !== `${car.vehicleModelDate} ${car.brand.name} ${car.model} ${car.vehicleConfiguration}`) bad(`${path} model and variant do not add up to the name`);
+  if (!html.includes(`£${car.offers.price.toLocaleString('en-GB')}`)) bad(`${path} markup price ${car.offers.price} is not on the page`);
+  if (car.offers.seller['@id'] !== `${PUBLIC}/#dealer`) bad(`${path} seller is not the home page's dealer`);
+}
+
 const xml = await (await fetch(`${BASE}/sitemap.xml`)).text();
 const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => !/\.(jpe?g|webp|png)$/i.test(u));
 for (const u of listed) {

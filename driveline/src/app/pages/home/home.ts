@@ -23,6 +23,8 @@ import { FINANCE_DISCLAIMER_SHORT } from '../../utils/finance-display';
 import { SeoService } from '../../services/seo.service';
 import { ThemeService } from '../../services/theme.service';
 import { DEALER_SCHEMA_ID, dealerSchema } from '../../utils/dealer-schema';
+import { setJsonLd } from '../../utils/json-ld';
+import { BUSINESS_SHORT_NAME } from '../../constants/business-name';
 import { PrestigeHomeComponent } from './prestige/prestige-home';
 import { ForecourtHomeComponent } from './forecourt/forecourt-home';
 import { VehicleCheckBandComponent } from '../../components/shared/vehicle-check-band/vehicle-check-band';
@@ -131,20 +133,32 @@ export class HomeComponent {
       if (this.heroRotateTimer !== undefined) clearInterval(this.heroRotateTimer);
       this.document.getElementById(DEALER_SCHEMA_ID)?.remove();
     });
-    // The dealer's details for Google (schema.org AutoDealer). Also written while prerendering,
+    // The dealer's details for Google (schema.org AutoDealer and WebSite). Also written while prerendering,
     // so it is in the home page HTML.
     effect(() => {
       const b = this.business();
       if (!b) return;
-      const base = this.seo.origin();
-      let script = this.document.getElementById(DEALER_SCHEMA_ID) as HTMLScriptElement | null;
-      if (!script) {
-        script = this.document.createElement('script');
-        script.type = 'application/ld+json';
-        script.id = DEALER_SCHEMA_ID;
-        this.document.head.appendChild(script);
-      }
-      script.textContent = JSON.stringify(dealerSchema(b, this.dealerName(), base));
+      const url = this.seo.publicUrl('/');
+      if (!url) return;
+      const own = !this.dealerContext.isTenant;
+      const { line1, line2, town } = b.address;
+      setJsonLd(
+        this.document,
+        DEALER_SCHEMA_ID,
+        dealerSchema(b, {
+          name: this.seo.businessName(),
+          url,
+          prices: this.vehicleService.allStock().map((v) => v.price),
+          ...(own
+            ? {
+                alternateName: BUSINESS_SHORT_NAME,
+                logo: { url: `${url}brand/icon-512.png`, width: 512, height: 512 },
+                images: [`${url}hero/showroom-01-1600.webp`, `${url}og-image.jpg`],
+                description: `Used car and van dealer at ${line1}, ${line2}, ${town}. Finance, part exchange, warranty, video viewings and UK delivery.`,
+              }
+            : {}),
+        }),
+      );
     });
     afterNextRender(() => {
       if (!isPlatformBrowser(this.platformId)) return;

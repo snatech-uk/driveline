@@ -31,6 +31,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { VehicleService } from '../../services/vehicle.service';
 import { SeoService } from '../../services/seo.service';
 import { makeSlug } from '../../utils/make-slug';
+import { breadcrumbList, setJsonLd } from '../../utils/json-ld';
+import { vehicleSchema } from '../../utils/vehicle-schema';
 import { Vehicle } from '../../models/vehicle.model';
 import { PartExchangeFormComponent } from '../../components/shared/part-exchange-form/part-exchange-form';
 import { VehicleCardComponent } from '../../components/vehicles/vehicle-card/vehicle-card';
@@ -361,7 +363,10 @@ export class VehicleDetailComponent implements OnDestroy {
   }
 
   private updateVehicleSeo(v: Vehicle | undefined): void {
-    if (!v) return;
+    if (!v) {
+      this.clearVehicleSchema();
+      return;
+    }
     const canonical = this.getCanonicalVehicleListingUrl();
     const dealerName = this.dealerContext.dealerName();
     const loc = this.dealerContext.locationLabel();
@@ -388,7 +393,7 @@ export class VehicleDetailComponent implements OnDestroy {
     this.seo.setCanonical(`/vehicle/${encodeURIComponent(v.id)}`);
     // A sold car's page stays for 30 days for people who have its link; search engines should drop it.
     this.seo.setRobots(v.status === 'sold' ? 'noindex,follow' : null);
-    this.upsertVehicleSchema(v, canonical);
+    this.upsertVehicleSchema(v, canonical, description);
   }
 
   /** A photo or share image as a full address on the public site (photos kept elsewhere stay as they are). */
@@ -402,55 +407,28 @@ export class VehicleDetailComponent implements OnDestroy {
     }
   }
 
-  /** Google's car listing data (schema.org Car + Offer). Also written while prerendering, so it is in the page HTML. */
-  private upsertVehicleSchema(v: Vehicle, canonical: string): void {
-    const head = this.document.head;
-    const id = 'vehicle-schema-jsonld';
-    let script = this.document.getElementById(id) as HTMLScriptElement | null;
-    if (!script) {
-      script = this.document.createElement('script');
-      script.type = 'application/ld+json';
-      script.id = id;
-      head.appendChild(script);
-    }
-
-    const schema = {
+  /** The car, its offer and the breadcrumb for search engines. Also written while prerendering, so it is in the page HTML. */
+  private upsertVehicleSchema(v: Vehicle, canonical: string, description: string): void {
+    const home = this.seo.publicUrl('/');
+    const make = this.makeLink();
+    setJsonLd(this.document, 'vehicle-schema-jsonld', {
       '@context': 'https://schema.org',
-      '@type': v.category === 'van' ? 'Vehicle' : 'Car',
-      name: `${v.year} ${v.make} ${v.model} ${v.derivative}`.trim(),
-      brand: { '@type': 'Brand', name: v.make },
-      model: `${v.model} ${v.derivative}`.trim(),
-      bodyType: v.bodyType,
-      vehicleTransmission: v.transmission,
-      fuelType: v.fuelType,
-      vehicleModelDate: String(v.year),
-      color: v.colour,
-      numberOfDoors: v.doors,
-      mileageFromOdometer: {
-        '@type': 'QuantitativeValue',
-        value: v.mileage,
-        unitCode: 'SMI',
-      },
-      image: (v.images || [])
-        .slice(0, 8)
-        .map((img) => this.toAbsoluteUrl(img))
-        .filter(Boolean),
-      url: canonical,
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'GBP',
-        price: v.price,
-        availability: v.status === 'sold' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/UsedCondition',
-        url: canonical,
-        seller: {
-          '@type': 'AutoDealer',
-          name: this.dealerContext.dealerName(),
-          url: this.seo.publicUrl('/') || canonical,
-        },
-      },
-    };
-    script.textContent = JSON.stringify(schema);
+      '@graph': [
+        vehicleSchema(v, {
+          url: canonical,
+          description,
+          images: (v.images || []).slice(0, 8).map((img) => this.toAbsoluteUrl(img)).filter(Boolean),
+          seller: { name: this.seo.businessName(), url: home || canonical },
+        }),
+        // The visible breadcrumb's steps. A make with nothing for sale has no page to link to: that step is left out.
+        breadcrumbList([
+          { name: 'Home', item: home },
+          { name: v.category === 'van' ? 'Used vans' : 'Used cars', item: this.seo.publicUrl(this.listingsParentPath()) },
+          ...(make ? [{ name: v.make, item: this.seo.publicUrl(make.join('/')) }] : []),
+          { name: `${v.year} ${v.make} ${v.model}`, item: canonical },
+        ]),
+      ],
+    });
   }
 
   private clearVehicleSchema(): void {
