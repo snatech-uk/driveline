@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../pipes/own.pipe';
 import { Component, DestroyRef, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -24,19 +25,19 @@ const titleCase = (s: string | undefined) =>
  */
 @Component({
   selector: 'app-vehicle-check',
-  imports: [PageHeaderComponent, RegSearchComponent, MotHistoryComponent, RouterLink, DatePipe],
+  imports: [OwnPipe, PageHeaderComponent, RegSearchComponent, MotHistoryComponent, RouterLink, DatePipe],
   template: `
     <app-page-header
       crumb="MOT &amp; vehicle check"
-      title="Free MOT history and DVLA check"
-      lead="Enter any UK registration to see the official MOT history and DVLA record. Free, instant and no sign-up."
+      [title]="'Free MOT history and DVLA check' | own: 'mot-check.title'"
+      [lead]="'Enter any UK registration to see the official MOT history and DVLA record. Free, instant and no sign-up.' | own: 'mot-check.lead'"
     />
 
     <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <!-- Search -->
       <section class="tool-card !p-5 sm:!p-7" aria-labelledby="vc-search-title">
-        <h2 id="vc-search-title" class="text-lg font-bold text-gray-900 dark:text-white">Which vehicle?</h2>
-        <p class="mb-4 mt-1 text-sm text-gray-600 dark:text-slate-300">Type the registration exactly as it is on the number plate. Spaces don’t matter.</p>
+        <h2 id="vc-search-title" class="text-lg font-bold text-gray-900 dark:text-white">{{ 'Which vehicle?' | own: 'mot-check.which-vehicle' }}</h2>
+        <p class="mb-4 mt-1 text-sm text-gray-600 dark:text-slate-300">{{ 'Type the registration exactly as it is on the number plate. Spaces don’t matter.' | own: 'mot-check.type-the-registration' }}</p>
         @if (available) {
           <div class="max-w-xl">
             <app-reg-search [value]="reg()" [busy]="state() === 'loading'" [navigate]="false" (search)="check($event)" />
@@ -122,21 +123,21 @@ const titleCase = (s: string | undefined) =>
             <!-- Full MOT history -->
             <section class="tool-card mt-6 !p-5 sm:!p-7" aria-labelledby="vc-mot-title">
               <h2 id="vc-mot-title" class="text-lg font-bold text-gray-900 dark:text-white">MOT history</h2>
-              <p class="mb-5 mt-1 text-sm text-gray-600 dark:text-slate-300">Every MOT on record from the DVSA, newest first, with the mileage and anything the tester noted.</p>
+              <p class="mb-5 mt-1 text-sm text-gray-600 dark:text-slate-300">{{ 'Every MOT on record from the DVSA, newest first, with the mileage and anything the tester noted.' | own: 'mot-check.every-mot-on-record' }}</p>
               <app-mot-history [registration]="reg()" [preloaded]="mot()" />
             </section>
 
             <!-- What next -->
             <section class="mt-6 grid gap-4 sm:grid-cols-2" aria-label="What next">
               <div class="tool-card !p-5">
-                <h2 class="font-bold text-gray-900 dark:text-white">Selling or part-exchanging it?</h2>
-                <p class="mt-1 text-sm text-gray-600 dark:text-slate-300">Get a fair valuation from us. It takes about two minutes.</p>
-                <a routerLink="/sell-your-car" [queryParams]="{ reg: reg() || null }" class="btn-primary mt-4 !px-4 !py-2.5 text-sm">Value my car</a>
+                <h2 class="font-bold text-gray-900 dark:text-white">{{ 'Selling or part-exchanging it?' | own: 'mot-check.selling-it' }}</h2>
+                <p class="mt-1 text-sm text-gray-600 dark:text-slate-300">{{ 'Get a fair valuation from us. It takes about two minutes.' | own: 'mot-check.fair-valuation' }}</p>
+                <a routerLink="/sell-your-car" [queryParams]="{ reg: reg() || null }" class="btn-primary mt-4 !px-4 !py-2.5 text-sm">{{ 'Value my car' | own: 'mot-check.value-my-car' }}</a>
               </div>
               <div class="tool-card !p-5">
-                <h2 class="font-bold text-gray-900 dark:text-white">Looking for your next car?</h2>
-                <p class="mt-1 text-sm text-gray-600 dark:text-slate-300">Every car we sell is inspected and comes with our own warranty.</p>
-                <a routerLink="/cars" class="btn-outline mt-4 !px-4 !py-2.5 text-sm">Browse our cars</a>
+                <h2 class="font-bold text-gray-900 dark:text-white">{{ 'Looking for your next car?' | own: 'mot-check.next-car' }}</h2>
+                <p class="mt-1 text-sm text-gray-600 dark:text-slate-300">{{ 'Every car we sell is inspected and comes with our own warranty.' | own: 'mot-check.every-car-inspected' }}</p>
+                <a routerLink="/cars" class="btn-outline mt-4 !px-4 !py-2.5 text-sm">{{ 'Browse our cars' | own: 'mot-check.browse-our-cars' }}</a>
               </div>
             </section>
 

@@ -5,7 +5,7 @@
  * Usage: npm run build:gh-pages && node scripts/content-map.mjs <playwright folder> <out.json> [address of the website]
  */
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -38,6 +38,17 @@ for (const [path, name] of PAGES) {
   await p.context().close();
 }
 await browser.close(); server.close();
+// What a visit does not show: the thanks after a form is sent, and parts that are switched off in a test build.
+for (const f of readdirSync('src/app', { recursive: true }).filter((x) => /\.(ts|html)$/.test(x))) {
+  for (const [, one, two, three, key] of readFileSync(join('src/app', f), 'utf8').matchAll(/(?:'((?:[^'\\\n]|\\.)*)'|"([^"\n]*)"|&quot;((?:(?!&quot;)[^\n])*)&quot;)\s*\|\s*own:\s*'([^']+)'/g)) {
+    if (seen.has(key) || key.endsWith('.')) continue;
+    const value = (one ?? two ?? three).replace(/\\(.)/g, '$1').replace(/&amp;/g, '&').replace(/&rsquo;/g, '’');
+    const id = shared[key.split('.')[0]]?.[0] ?? key.split('.')[0]; const title = shared[id]?.[1];
+    if (!pages.has(id) && title) pages.set(id, { id, name: title, path: '', fields: [] });
+    if (!pages.has(id)) { console.error('No page for', key); process.exitCode = 1; continue; }
+    seen.add(key); pages.get(id).fields.push({ key, value, kind: value.length > 70 ? 'long' : 'line', locked: LOCKED.test(key) || LOCKED_WORDS.test(value) });
+  }
+}
 const list = [...pages.values()];
 // The lists as built, from the website's own data files.
 const data = async (f) => import(new URL(`../src/app/data/${f}.data.ts`, import.meta.url).href);
