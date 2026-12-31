@@ -5,7 +5,7 @@
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       <span class="text-white">{{ content.title }}</span>
     </div>
-    <h1 class="page-title">{{ content.title }}</h1>
+    <h1 class="page-title">{{ content.title | own: 'legal.' + currentPage() + '.title' }}</h1>
   </div>
 </div>
 
@@ -14,15 +14,15 @@
     <div class="space-y-8">
       @for (section of content.sections; track section.heading) {
         <div>
-          <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">{{ section.heading }}</h2>
-          <p class="text-gray-600 dark:text-slate-300 leading-relaxed">{{ section.body }}</p>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3">{{ section.heading | own: 'legal.' + currentPage() + '.' + ($index + 1) + '.heading' }}</h2>
+          <p class="text-gray-600 dark:text-slate-300 leading-relaxed">{{ section.body | own: 'legal.' + currentPage() + '.' + ($index + 1) + '.text' }}</p>
         </div>
       }
     </div>
   } @else {
     <p class="mb-8 text-gray-600 dark:text-slate-300">{{ content.sections[0].body }}</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-      @for (group of sitemapLinks; track group.section) {
+      @for (group of sitemapLinks(); track group.section) {
         <div>
           <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">{{ group.section }}</h2>
           <ul class="space-y-2">

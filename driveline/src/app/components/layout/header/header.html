@@ -41,7 +41,7 @@
               : ''
           "
         >
-          @for (item of navItems; track item.route) {
+          @for (item of navItems(); track item.route) {
             <a
               [routerLink]="item.route"
               routerLinkActive="active"
@@ -206,7 +206,7 @@
         <div
           class="nav-pill-track flex flex-col gap-1 rounded-2xl border border-stone-200/90 bg-stone-100/95 p-1.5 dark:border-slate-600/90 dark:bg-slate-800/95"
         >
-          @for (item of navItems; track item.route) {
+          @for (item of navItems(); track item.route) {
             <a
               [routerLink]="item.route"
               routerLinkActive="bg-white !text-rose-700 shadow-md dark:bg-slate-700 dark:!text-rose-300"

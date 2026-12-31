@@ -1,4 +1,5 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { OwnPipe } from '../../pipes/own.pipe';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, ActivatedRoute } from '@angular/router';
 import { DealerContextService } from '../../services/dealer-context.service';
 
@@ -6,7 +7,7 @@ type LegalPage = 'privacy-policy' | 'cookie-policy' | 'disclaimer' | 'sitemap';
 
 @Component({
   selector: 'app-legal',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [OwnPipe, RouterLink, RouterLinkActive],
   templateUrl: './legal.html',
   styleUrl: './legal.css',
 })
@@ -116,7 +117,7 @@ export class LegalComponent implements OnInit {
     return this.pageContentRaw[this.currentPage()];
   }
 
-  sitemapLinks = [
+  private readonly allSitemapLinks = [
     { section: 'Vehicles', links: [
       { label: 'Used Cars', route: '/cars' },
       { label: 'Used Vans', route: '/vans' },
@@ -140,4 +141,5 @@ export class LegalComponent implements OnInit {
       { label: 'Disclaimer', route: '/legal/disclaimer' },
     ]},
   ];
+  readonly sitemapLinks = computed(() => this.allSitemapLinks.map((g) => ({ ...g, links: g.links.filter((l) => !this.dealerContext.hiddenPages().has(l.route)) })));
 }

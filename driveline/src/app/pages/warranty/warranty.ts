@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../pipes/own.pipe';
 import { Component, signal, inject, PLATFORM_ID } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { scrollFormAlertIntoView } from '../../utils/scroll-form-alert';
 
 @Component({
   selector: 'app-warranty',
-  imports: [RouterLink, FormsModule],
+  imports: [OwnPipe, RouterLink, FormsModule],
   templateUrl: './warranty.html',
   styleUrl: './warranty.css',
 })

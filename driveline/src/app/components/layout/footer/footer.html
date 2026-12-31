@@ -14,7 +14,7 @@
           <span class="text-lg font-bold font-display text-white">{{ dealerName() }}</span>
         </a>
         <p class="text-gray-500 text-xs leading-relaxed mb-4">
-          {{ business.tagline }}
+          {{ dealerSite.ownText('footer.tagline', business.tagline) }}
         </p>
         @if (business.social?.facebook || business.social?.x || business.social?.instagram || business.social?.tiktok) {
           <div class="flex items-center gap-2">
@@ -47,7 +47,7 @@
       <div class="lg:col-span-2">
         <h3 class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Quick links</h3>
         <ul class="space-y-1.5">
-          @for (link of quickLinks; track link.route) {
+          @for (link of quickLinks(); track link.route) {
             <li>
               <a [routerLink]="link.route" class="text-stone-400 hover:text-rose-200 text-xs transition-colors">{{ link.label }}</a>
             </li>

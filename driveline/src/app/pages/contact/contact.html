@@ -6,8 +6,8 @@
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       <span class="text-white">Contact Us</span>
     </div>
-    <h1 class="page-title mb-3">Contact Us</h1>
-    <p class="text-rose-100/90 text-lg">We'd love to hear from you. Get in touch with our friendly team today.</p>
+    <h1 class="page-title mb-3">{{ 'Contact Us' | own: 'contact.contact-us' }}</h1>
+    <p class="text-rose-100/90 text-lg">{{ "We'd love to hear from you. Get in touch with our friendly team today." | own: 'contact.wed-love-to-hear-from' }}</p>
   </div>
 </div>
 
@@ -38,13 +38,13 @@
             </svg>
           </div>
           <div>
-            <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">Visit Us</h2>
+            <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ 'Visit Us' | own: 'contact.visit-us' }}</h2>
             <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
               {{ business.address.line1 }}, {{ business.address.line2 }}<br>
               {{ business.address.town }}, {{ business.address.county }}<br>
               {{ business.address.postcode }}
             </p>
-            <p class="text-xs text-rose-700 mt-2 font-medium">Full lighting for viewings after sunset</p>
+            <p class="text-xs text-rose-700 mt-2 font-medium">{{ 'Full lighting for viewings after sunset' | own: 'contact.full-lighting-for-viewings-after' }}</p>
           </div>
         </div>
 
@@ -55,7 +55,7 @@
             </svg>
           </div>
           <div>
-            <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">Call Us</h2>
+            <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ 'Call Us' | own: 'contact.call-us' }}</h2>
             <div class="space-y-1">
               <a [href]="tel(business.phone)" class="block text-gray-600 dark:text-gray-300 text-sm hover:text-rose-700 transition-colors">
                 Sales: {{ business.phone }}
@@ -74,8 +74,8 @@
             </svg>
           </div>
           <div>
-            <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">WhatsApp</h2>
-            <p class="text-gray-600 dark:text-gray-300 text-sm">Chat with us instantly</p>
+            <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ 'WhatsApp' | own: 'contact.whatsapp' }}</h2>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">{{ 'Chat with us instantly' | own: 'contact.chat-with-us-instantly' }}</p>
             <p class="text-green-700 text-sm font-medium mt-1">{{ dealerSite.whatsAppDisplay() }}</p>
           </div>
         </a>
@@ -87,7 +87,7 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">Email Us</h2>
+            <h2 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ 'Email Us' | own: 'contact.email-us' }}</h2>
             <a [href]="salesMailtoHref()" class="break-all text-gray-600 dark:text-gray-300 text-sm hover:text-rose-700 transition-colors">
               {{ business.email }}
             </a>
@@ -97,7 +97,7 @@
 
       <!-- Opening Hours -->
       <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 p-6">
-        <h2 class="font-bold text-gray-900 dark:text-gray-100 mb-4">Opening Hours</h2>
+        <h2 class="font-bold text-gray-900 dark:text-gray-100 mb-4">{{ 'Opening Hours' | own: 'contact.opening-hours' }}</h2>
         <div class="space-y-2.5">
           @for (hour of business.openingHours; track hour.day) {
             <div class="flex items-center justify-between">
@@ -109,15 +109,15 @@
         <div class="mt-4 pt-4 border-t border-gray-50 space-y-1.5">
           <p class="text-xs text-gray-500 dark:text-gray-400 flex items-start gap-1.5">
             <svg class="w-3.5 h-3.5 text-rose-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            Open on all bank holidays including Boxing Day & Easter
+            {{ 'Open on all bank holidays including Boxing Day & Easter' | own: 'contact.open-on-all-bank-holidays' }}
           </p>
           <p class="text-xs text-gray-500 dark:text-gray-400 flex items-start gap-1.5">
             <svg class="w-3.5 h-3.5 text-rose-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            Alternative times available by appointment
+            {{ 'Alternative times available by appointment' | own: 'contact.alternative-times-available-by-appointment' }}
           </p>
           <p class="text-xs text-gray-500 dark:text-gray-400 flex items-start gap-1.5">
             <svg class="w-3.5 h-3.5 text-rose-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-            UK-wide delivery available
+            {{ 'UK-wide delivery available' | own: 'contact.ukwide-delivery-available' }}
           </p>
         </div>
       </div>
@@ -127,7 +127,7 @@
     <div>
       <!-- Get In Touch Form -->
       <div class="form-panel bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 p-8 mb-6">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Get In Touch</h2>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{{ 'Get In Touch' | own: 'contact.get-in-touch' }}</h2>
 
         @if (enquirySent()) {
           <div class="text-center py-8">
@@ -136,8 +136,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
               </svg>
             </div>
-            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Message Sent!</h3>
-            <p class="text-gray-500 dark:text-gray-400">Thank you for getting in touch. We'll get back to you very soon.</p>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">{{ 'Message Sent!' | own: 'contact.message-sent' }}</h3>
+            <p class="text-gray-500 dark:text-gray-400">{{ "Thank you for getting in touch. We'll get back to you very soon." | own: 'contact.thank-you-for-getting-in' }}</p>
           </div>
         } @else {
           <form (ngSubmit)="submitEnquiry()" class="space-y-4">
@@ -208,7 +208,7 @@
             rel="noopener noreferrer"
             class="text-rose-700 text-sm font-medium hover:underline flex items-center gap-1"
           >
-            Directions
+            {{ 'Directions' | own: 'contact.directions' }}
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
         </div>

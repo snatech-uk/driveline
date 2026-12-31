@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../pipes/own.pipe';
 import { Component, signal, inject, PLATFORM_ID, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
@@ -10,7 +11,7 @@ import { scrollFormAlertIntoView } from '../../utils/scroll-form-alert';
 
 @Component({
   selector: 'app-contact',
-  imports: [RouterLink, FormsModule],
+  imports: [OwnPipe, RouterLink, FormsModule],
   templateUrl: './contact.html',
   styleUrl: './contact.css',
 })

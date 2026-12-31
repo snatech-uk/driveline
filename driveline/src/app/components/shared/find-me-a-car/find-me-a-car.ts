@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../../pipes/own.pipe';
 import { Component, Input, PLATFORM_ID, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { EnquirySubmitService } from '../../../services/enquiry-submit.service';
@@ -7,7 +8,7 @@ import { scrollFormAlertIntoView } from '../../../utils/scroll-form-alert';
 /** "Can't see it? We'll find it" — a sourcing request sent to the dealer. */
 @Component({
   selector: 'app-find-me-a-car',
-  imports: [FormsModule],
+  imports: [OwnPipe, FormsModule],
   // The form's <select> options don't hydrate cleanly; let the browser render it fresh.
   host: { ngSkipHydration: 'true' },
   template: `
@@ -16,19 +17,19 @@ import { scrollFormAlertIntoView } from '../../../utils/scroll-form-alert';
       <div class="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-orange-500/20 blur-3xl" aria-hidden="true"></div>
       <div class="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
         <div>
-          <p class="text-xs font-bold uppercase tracking-[0.2em] text-rose-300">Vehicle sourcing</p>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-rose-300">{{ 'Vehicle sourcing' | own: 'find-a-car.vehicle-sourcing' }}</p>
           <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{{ heading }}</h2>
-          <p class="mt-3 text-white/75">Tell us what you’re after and your budget. We search the trade every week and call you the moment we find a match, before it goes on sale. No obligation, no fee.</p>
+          <p class="mt-3 text-white/75">{{ 'Tell us what you’re after and your budget. We search the trade every week and call you the moment we find a match, before it goes on sale. No obligation, no fee.' | own: 'find-a-car.tell-us-what-youre-after' }}</p>
           <ul class="mt-5 space-y-2 text-sm text-white/85">
-            <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Inspected and prepared like all our stock</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> First refusal before it’s advertised</li>
-            <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Part exchange and finance welcome</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> {{ 'Inspected and prepared like all our stock' | own: 'find-a-car.inspected-and-prepared-like-all' }}</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> {{ 'First refusal before it’s advertised' | own: 'find-a-car.first-refusal-before-its-advertised' }}</li>
+            <li class="flex items-center gap-2"><span class="text-emerald-400">✓</span> {{ 'Part exchange and finance welcome' | own: 'find-a-car.part-exchange-and-finance-welcome' }}</li>
           </ul>
         </div>
         @if (sent()) {
           <div class="rounded-2xl bg-white/10 p-8 text-center ring-1 ring-white/15" role="status">
-            <p class="text-xl font-bold">Request received</p>
-            <p class="mt-2 text-white/75">We’ll be in touch as soon as we find a match.</p>
+            <p class="text-xl font-bold">{{ 'Request received' | own: 'find-a-car.request-received' }}</p>
+            <p class="mt-2 text-white/75">{{ 'We’ll be in touch as soon as we find a match.' | own: 'find-a-car.well-be-in-touch-as' }}</p>
           </div>
         } @else {
           <form (ngSubmit)="submit()" class="grid grid-cols-2 gap-3 rounded-2xl bg-white p-5 text-stone-900 shadow-xl dark:bg-slate-800 dark:text-white" novalidate>

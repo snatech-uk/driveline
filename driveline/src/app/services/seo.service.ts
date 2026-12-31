@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Inject, Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { Inject, Injectable, PLATFORM_ID, effect, inject, untracked } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
@@ -27,7 +27,12 @@ export class SeoService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly dealerContext = inject(DealerContextService);
 
-  constructor(@Inject(DOCUMENT) private readonly document: Document) {}
+  constructor(@Inject(DOCUMENT) private readonly document: Document) {
+    // The dealer's own titles arrive after the page: write them once they are here.
+    effect(() => {
+      if (this.dealerContext.ownRead() && untracked(() => this.router.navigated)) untracked(() => this.applyForRoute(this.router.routerState.snapshot.root));
+    });
+  }
 
   init(): void {
     // Before the first navigation ends there is no page yet: the prerendered tags stay as they are
@@ -101,14 +106,16 @@ export class SeoService {
   private applyForRoute(root: ActivatedRouteSnapshot): void {
     const seo = this.getSeoData(root);
     if (seo?.managed) return;
-    const title =
+    const path = this.router.url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+    const own = (kind: 'title' | 'description', built: string) => this.dealerContext.ownText(`search.${path === '/' ? 'home' : path.slice(1)}.${kind}`, built);
+    const title = own('title',
       seo?.title ||
       this.resolveFromKey(seo?.titleKey, 'title') ||
-      this.dealerName();
-    const description =
+      this.dealerName());
+    const description = own('description',
       seo?.description ||
       this.resolveFromKey(seo?.descriptionKey, 'description') ||
-      `${this.dealerName()} — used cars and vans in ${this.location()}.`;
+      `${this.dealerName()} — used cars and vans in ${this.location()}.`);
 
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
@@ -120,7 +127,7 @@ export class SeoService {
     this.setCanonical(this.router.url);
     const params = this.router.parseUrl(this.router.url).queryParams;
     const when = seo?.robotsWhenParam;
-    this.setRobots(seo?.robots ?? (when && params[when.param] ? when.robots : null));
+    this.setRobots(this.dealerContext.hiddenPages().has(path) ? 'noindex' : seo?.robots ?? (when && params[when.param] ? when.robots : null));
   }
 
   /** The public address pages are listed under (no trailing slash). Other dealers' sites use their own domain. */

@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../pipes/own.pipe';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PartExchangeFormComponent } from '../../components/shared/part-exchange-form/part-exchange-form';
@@ -5,7 +6,7 @@ import { DealerContextService } from '../../services/dealer-context.service';
 
 @Component({
   selector: 'app-sell-your-car',
-  imports: [RouterLink, PartExchangeFormComponent],
+  imports: [OwnPipe, RouterLink, PartExchangeFormComponent],
   templateUrl: './sell-your-car.html',
   styleUrl: './sell-your-car.css',
 })

@@ -6,11 +6,11 @@
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       <span class="text-white">Warranty</span>
     </div>
-    <h1 class="page-title mb-3">Our Warranty</h1>
+    <h1 class="page-title mb-3">{{ 'Our Warranty' | own: 'warranty.our-warranty' }}</h1>
     @if (dealerSite.isTenant) {
       <p class="whitespace-pre-line text-rose-100/90 text-lg max-w-2xl" data-warranty-text>{{ dealerSite.warrantyText() }}</p>
     } @else {
-    <p class="text-rose-100/90 text-lg max-w-2xl">Every vehicle comes with our own in-house warranty. No third parties, no hassle — just peace of mind.</p>
+    <p class="text-rose-100/90 text-lg max-w-2xl">{{ 'Every vehicle comes with our own in-house warranty. No third parties, no hassle — just peace of mind.' | own: 'warranty.every-vehicle-comes-with-our' }}</p>
     }
   </div>
 </div>
@@ -19,16 +19,16 @@
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
     <!-- Left: Content -->
     <div>
-      <h2 class="section-title mb-6">Why Our Warranty is Different</h2>
+      <h2 class="section-title mb-6">{{ 'Why Our Warranty is Different' | own: 'warranty.why-our-warranty-is-different' }}</h2>
       <div class="prose prose-gray max-w-none mb-8">
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-          We understand that our customers don't want to deal with third-party warranty providers, with their restrictions, exclusions, additional admin, and long waits in call centre holding queues.
+          {{ "We understand that our customers don't want to deal with third-party warranty providers, with their restrictions, exclusions, additional admin, and long waits in call centre holding queues." | own: 'warranty.we-understand-that-our-customers' }}
         </p>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-          That's why we take responsibility for ensuring the continuity of good service by offering our own in-house warranties.
+          {{ "That's why we take responsibility for ensuring the continuity of good service by offering our own in-house warranties." | own: 'warranty.thats-why-we-take-responsibility' }}
         </p>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
-          Despite extensive checks and the highest possible standards of preparation, with used cars, sometimes things can go wrong. If anything were to go wrong, just give us a call and we will quickly make a plan to have it fixed, whether you are local or further afield.
+          {{ 'Despite extensive checks and the highest possible standards of preparation, with used cars, sometimes things can go wrong. If anything were to go wrong, just give us a call and we will quickly make a plan to have it fixed, whether you are local or further afield.' | own: 'warranty.despite-extensive-checks-and-the' }}
         </p>
       </div>
 
@@ -51,8 +51,8 @@
               }
             </div>
             <div>
-              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1 text-sm">{{ feature.title }}</h3>
-              <p class="text-gray-500 dark:text-slate-300 text-sm leading-relaxed">{{ feature.description }}</p>
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1 text-sm">{{ feature.title | own: 'warranty.point.' + ($index + 1) + '.title' }}</h3>
+              <p class="text-gray-500 dark:text-slate-300 text-sm leading-relaxed">{{ feature.description | own: 'warranty.point.' + ($index + 1) + '.text' }}</p>
             </div>
           </div>
         }
@@ -60,17 +60,17 @@
 
       <!-- Process -->
       <div class="bg-rose-50 dark:bg-slate-800 rounded-2xl p-6 border border-rose-100/80 dark:border-slate-600 ring-1 ring-black/5 dark:ring-white/5">
-        <h3 class="font-bold text-gray-900 dark:text-white mb-4">How Our Warranty Works</h3>
+        <h3 class="font-bold text-gray-900 dark:text-white mb-4">{{ 'How Our Warranty Works' | own: 'warranty.how-our-warranty-works' }}</h3>
         <div class="space-y-4">
           @for (step of [
             {num: '1', text: 'Something goes wrong with your vehicle'},
-            {num: '2', text: 'Call us directly on ' + dealerSite.phone()},
+            {num: '2', text: 'Call us directly on {phone}'},
             {num: '3', text: 'We arrange repair at a convenient location'},
             {num: '4', text: 'We handle all the paperwork and costs'}
           ]; track step.num) {
             <div class="flex items-center gap-4">
               <div class="w-8 h-8 bg-rose-500 dark:bg-rose-500 rounded-full text-white text-sm font-bold flex items-center justify-center flex-shrink-0 shadow-sm">{{ step.num }}</div>
-              <p class="text-gray-800 dark:text-slate-100 text-sm font-medium">{{ step.text }}</p>
+              <p class="text-gray-800 dark:text-slate-100 text-sm font-medium">{{ step.text | own: 'warranty.step.' + step.num }}</p>
             </div>
           }
         </div>
@@ -79,8 +79,8 @@
 
     <!-- Right: Enquiry Form -->
     <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 p-8">
-      <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">Enquire About Our Warranties</h3>
-      <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">Have a question about warranty coverage? Get in touch and we'll help.</p>
+      <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">{{ 'Enquire About Our Warranties' | own: 'warranty.enquire-about-our-warranties' }}</h3>
+      <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">{{ "Have a question about warranty coverage? Get in touch and we'll help." | own: 'warranty.have-a-question-about-warranty' }}</p>
 
       @if (enquirySent()) {
         <div class="text-center py-8">
@@ -89,8 +89,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
             </svg>
           </div>
-          <h4 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Enquiry Received!</h4>
-          <p class="text-gray-500 dark:text-gray-400">We'll be in touch shortly regarding your warranty query.</p>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">{{ 'Enquiry Received!' | own: 'warranty.enquiry-received' }}</h4>
+          <p class="text-gray-500 dark:text-gray-400">{{ "We'll be in touch shortly regarding your warranty query." | own: 'warranty.well-be-in-touch-shortly' }}</p>
         </div>
       } @else {
         <form (ngSubmit)="submitEnquiry()" class="space-y-4">

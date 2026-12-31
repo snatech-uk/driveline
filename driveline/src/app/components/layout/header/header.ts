@@ -52,11 +52,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     { label: 'Contact', route: '/contact' },
   ];
   /** Hub-run websites hide the Reviews page until the dealer has added a review. */
-  get navItems() {
-    return this.dealerSite.isTenant && !this.dealerSite.reviews().length
-      ? this.allNavItems.filter((i) => i.route !== '/reviews')
-      : this.allNavItems;
-  }
+  readonly navItems = computed(() => {
+    const noReviews = this.dealerSite.isTenant && !this.dealerSite.reviews().length;
+    return this.allNavItems
+      .filter((i) => !(noReviews && i.route === '/reviews') && !this.dealerSite.hiddenPages().has(i.route))
+      .map((i) => ({ ...i, label: this.dealerSite.ownText('menu.' + i.route.slice(1), i.label) }));
+  });
 
   private scrollCleanup: (() => void) | null = null;
 

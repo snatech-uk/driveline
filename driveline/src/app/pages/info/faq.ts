@@ -1,4 +1,5 @@
-import { Component, DOCUMENT, OnDestroy, OnInit, inject } from '@angular/core';
+import { OwnPipe } from '../../pipes/own.pipe';
+import { Component, DOCUMENT, OnDestroy, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PageHeaderComponent } from '../../components/layout/page-header/page-header';
 import { DealerContextService } from '../../services/dealer-context.service';
@@ -16,12 +17,12 @@ interface Faq {
  */
 @Component({
   selector: 'app-faq',
-  imports: [RouterLink, PageHeaderComponent],
+  imports: [OwnPipe, RouterLink, PageHeaderComponent],
   template: `
-    <app-page-header crumb="FAQ" title="Questions buyers ask us" lead="Straight answers about buying, finance, warranty, part exchange and delivery. Can't see yours? Call or WhatsApp us." />
+    <app-page-header crumb="FAQ" [title]="'Questions buyers ask us' | own: 'faq.questions-buyers-ask-us'" [lead]="&quot;Straight answers about buying, finance, warranty, part exchange and delivery. Can't see yours? Call or WhatsApp us.&quot; | own: 'faq.straight-answers-about-buying-finance'" />
 
     <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
-      @for (group of groups; track group.title) {
+      @for (group of groups(); track group.title) {
         <section class="mb-10" [attr.aria-labelledby]="'faq-' + $index">
           <h2 [id]="'faq-' + $index" class="faq-group-title mb-4 text-xl font-bold text-ink">{{ group.title }}</h2>
           <div class="faq-group divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface-raised shadow-card">
@@ -44,7 +45,7 @@ interface Faq {
       }
 
       <section class="mb-10" aria-labelledby="faq-hours">
-        <h2 id="faq-hours" class="mb-4 text-xl font-bold text-ink">When are you open?</h2>
+        <h2 id="faq-hours" class="mb-4 text-xl font-bold text-ink">{{ 'When are you open?' | own: 'faq.when-are-you-open' }}</h2>
         <div class="rounded-2xl border border-line bg-surface-raised p-5 shadow-card">
           @if (business(); as b) {
             <dl class="grid grid-cols-1 gap-x-8 gap-y-1.5 sm:grid-cols-2">
@@ -62,11 +63,11 @@ interface Faq {
 
       <div class="rounded-2xl bg-stone-900 p-6 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div>
-          <p class="text-lg font-bold">Still have a question?</p>
-          <p class="text-sm text-white/75">We're happy to help by phone, WhatsApp or email.</p>
+          <p class="text-lg font-bold">{{ 'Still have a question?' | own: 'faq.still-have-a-question' }}</p>
+          <p class="text-sm text-white/75">{{ "We're happy to help by phone, WhatsApp or email." | own: 'faq.were-happy-to-help-by' }}</p>
         </div>
         <div class="mt-4 flex flex-wrap gap-2 sm:mt-0">
-          <a [href]="dealerSite.whatsAppUrl()" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold hover:bg-emerald-800">WhatsApp us</a>
+          <a [href]="dealerSite.whatsAppUrl()" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold hover:bg-emerald-800">{{ 'WhatsApp us' | own: 'faq.whatsapp-us' }}</a>
           <a [href]="dealerSite.telHref()" class="inline-flex h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-stone-900 hover:bg-stone-100">{{ dealerSite.phone() }}</a>
         </div>
       </div>
@@ -74,13 +75,15 @@ interface Faq {
   `,
   styles: [`.faq-item summary::-webkit-details-marker { display: none; }`],
 })
-export class FaqComponent implements OnInit, OnDestroy {
+export class FaqComponent implements OnDestroy {
   /** Phone and WhatsApp details of the dealer this website belongs to. */
   protected readonly dealerSite = inject(DealerContextService);
   private readonly document = inject(DOCUMENT);
   readonly business = inject(DealerContextService).businessInfo;
 
-  readonly groups: { title: string; items: Faq[] }[] = [
+  /** The dealer's own questions from SNA Hub, else these. */
+  readonly groups = computed<{ title: string; items: Faq[] }[]>(() => this.dealerSite.ownFaqs() ?? this.built);
+  private readonly built: { title: string; items: Faq[] }[] = [
     {
       title: 'Buying a car',
       items: [
@@ -121,12 +124,14 @@ export class FaqComponent implements OnInit, OnDestroy {
 
   private schema: HTMLScriptElement | null = null;
 
-  ngOnInit(): void {
+  constructor() { effect(() => this.writeSchema()); }
+
+  private writeSchema(): void {
     // FAQ rich results for Google
     const data = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: this.groups.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+      mainEntity: this.groups().flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
     };
     this.schema = this.document.createElement('script');
     this.schema.type = 'application/ld+json';

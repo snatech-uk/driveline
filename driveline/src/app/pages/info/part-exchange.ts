@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../pipes/own.pipe';
 import { DealerContextService } from '../../services/dealer-context.service';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -6,35 +7,35 @@ import { PageHeaderComponent } from '../../components/layout/page-header/page-he
 /** How part exchange works: steps, what affects the value, what to have ready. */
 @Component({
   selector: 'app-part-exchange-info',
-  imports: [RouterLink, PageHeaderComponent],
+  imports: [OwnPipe, RouterLink, PageHeaderComponent],
   template: `
-    <app-page-header crumb="Part exchange" title="How part exchange works" lead="Trade in your current car against your next one. A fair valuation, and we can collect it from you." />
+    <app-page-header crumb="Part exchange" [title]="'How part exchange works' | own: 'part-exchange.how-part-exchange-works'" [lead]="'Trade in your current car against your next one. A fair valuation, and we can collect it from you.' | own: 'part-exchange.trade-in-your-current-car'" />
 
     <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
       <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Part exchange steps">
         @for (s of steps; track s.title; let i = $index) {
           <li class="rounded-2xl border border-line bg-surface-raised p-6 shadow-card">
             <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{{ i + 1 }}</span>
-            <h2 class="mb-2 text-lg font-bold text-ink">{{ s.title }}</h2>
-            <p class="text-sm leading-relaxed text-ink-muted">{{ s.text }}</p>
+            <h2 class="mb-2 text-lg font-bold text-ink">{{ s.title | own: 'part-exchange.step.' + (i + 1) + '.title' }}</h2>
+            <p class="text-sm leading-relaxed text-ink-muted">{{ s.text | own: 'part-exchange.step.' + (i + 1) + '.text' }}</p>
           </li>
         }
       </ol>
 
       <div class="mt-10 grid gap-6 lg:grid-cols-2">
         <section class="rounded-2xl border border-line bg-surface-raised p-6 shadow-card" aria-labelledby="value-h">
-          <h2 id="value-h" class="mb-3 text-lg font-bold text-ink">What affects the value</h2>
+          <h2 id="value-h" class="mb-3 text-lg font-bold text-ink">{{ 'What affects the value' | own: 'part-exchange.what-affects-the-value' }}</h2>
           <ul class="space-y-2 text-sm text-ink-muted">
             @for (f of factors; track f) {
-              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>{{ f }}</li>
+              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>{{ f | own: 'part-exchange.value.' + ($index + 1) }}</li>
             }
           </ul>
         </section>
         <section class="rounded-2xl border border-line bg-surface-raised p-6 shadow-card" aria-labelledby="ready-h">
-          <h2 id="ready-h" class="mb-3 text-lg font-bold text-ink">Useful to have ready</h2>
+          <h2 id="ready-h" class="mb-3 text-lg font-bold text-ink">{{ 'Useful to have ready' | own: 'part-exchange.useful-to-have-ready' }}</h2>
           <ul class="space-y-2 text-sm text-ink-muted">
             @for (f of ready; track f) {
-              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>{{ f }}</li>
+              <li class="flex gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>{{ f | own: 'part-exchange.ready.' + ($index + 1) }}</li>
             }
           </ul>
         </section>
@@ -42,12 +43,12 @@ import { PageHeaderComponent } from '../../components/layout/page-header/page-he
 
       <div class="mt-10 rounded-2xl bg-stone-900 p-6 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div>
-          <p class="text-lg font-bold">Ready for a valuation?</p>
-          <p class="text-sm text-white/75">It takes about two minutes. Photos on WhatsApp help us give you an accurate figure.</p>
+          <p class="text-lg font-bold">{{ 'Ready for a valuation?' | own: 'part-exchange.ready-for-a-valuation' }}</p>
+          <p class="text-sm text-white/75">{{ 'It takes about two minutes. Photos on WhatsApp help us give you an accurate figure.' | own: 'part-exchange.it-takes-about-two-minutes' }}</p>
         </div>
         <div class="mt-4 flex flex-wrap gap-2 sm:mt-0">
-          <a routerLink="/sell-your-car" class="inline-flex h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-stone-900 hover:bg-stone-100">Value my car</a>
-          <a [href]="dealerSite.whatsAppUrl(valuationMessage)" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold hover:bg-emerald-800">Send photos on WhatsApp</a>
+          <a routerLink="/sell-your-car" class="inline-flex h-11 items-center rounded-xl bg-white px-4 text-sm font-semibold text-stone-900 hover:bg-stone-100">{{ 'Value my car' | own: 'part-exchange.value-my-car' }}</a>
+          <a [href]="dealerSite.whatsAppUrl(valuationMessage)" target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold hover:bg-emerald-800">{{ 'Send photos on WhatsApp' | own: 'part-exchange.send-photos-on-whatsapp' }}</a>
         </div>
       </div>
     </div>

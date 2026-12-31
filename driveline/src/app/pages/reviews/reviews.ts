@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../pipes/own.pipe';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DealerContextService } from '../../services/dealer-context.service';
@@ -5,7 +6,7 @@ import { TestimonialCardComponent } from '../../components/shared/testimonial-ca
 
 @Component({
   selector: 'app-reviews',
-  imports: [RouterLink, TestimonialCardComponent],
+  imports: [OwnPipe, RouterLink, TestimonialCardComponent],
   templateUrl: './reviews.html',
   styleUrl: './reviews.css',
 })

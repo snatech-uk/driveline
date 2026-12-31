@@ -147,8 +147,21 @@ export class DealerContextService {
   readonly site = signal<DealerSite | null>(null);
   /** DriveLine's own site: what the dealer changed in SNA Hub since the build (site-content.ts); null until read. */
   private readonly own = signal<SiteContent | null>(null);
+  readonly ownRead = computed(() => this.own() !== null);
   readonly ownItems = computed(() => this.own()?.items ?? []);
   readonly facebookPosts = signal<FacebookPost[]>([]);
+  /** The dealer's own lists, instead of the ones the site was built with; null: as built. */
+  readonly ownFaqs = computed(() => this.own()?.faqs ?? null);
+  readonly ownPartners = computed(() => this.own()?.partners ?? null);
+  /** Pages the dealer took off the website: out of the menu, footer and search engines. */
+  readonly hiddenPages = computed(() => new Set(this.own()?.hidden ?? []));
+
+  /** The dealer's words for one place on the site, else the words it was built with. */
+  ownText(key: string, built: string): string {
+    // Only while the list of places is being made (scripts/content-map.mjs).
+    (globalThis as { __ownMap?: Map<string, string> }).__ownMap?.set(key, built);
+    return this.own()?.texts[key] ?? built;
+  }
   /** True when this build takes the dealer and stock from the Hub. */
   readonly isTenant = environment.firestoreTenant;
 
@@ -251,8 +264,9 @@ export class DealerContextService {
       const d = own.details;
       this.dealer.update((x) => x && { ...x, business: { ...x.business,
         phone: d.phone || x.business.phone, mobile: d.whatsapp || x.business.mobile, email: d.email || x.business.email,
-        openingHours: d.hours.length ? d.hours : x.business.openingHours, bankHolidayNote: d.hoursNote || x.business.bankHolidayNote,
+        address: own.address ?? x.business.address, openingHours: d.hours.length ? d.hours : x.business.openingHours, bankHolidayNote: d.hoursNote || x.business.bankHolidayNote,
         social: { facebook: d.social.facebook || x.business.social?.facebook || '', instagram: d.social.instagram || x.business.social?.instagram || '', x: d.social.x || x.business.social?.x || '', tiktok: d.social.tiktok || x.business.social?.tiktok || '' } } });
+      if (own.reviews) this.reviews.set(own.reviews);
       if (own.facebookPosts && feed) this.facebookPosts.set(await m.readPosts(feed));
     };
     const start = () => setTimeout(() => void look().catch(() => undefined), 150);

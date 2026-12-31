@@ -25,7 +25,7 @@ export class FooterComponent {
   dealerName = computed(() => this.dealerContext.dealerName());
   currentYear = new Date().getFullYear();
 
-  quickLinks = [
+  private readonly allLinks = [
     { label: 'Used Cars', route: '/cars' },
     { label: 'Used Vans', route: '/vans' },
     { label: 'Finance Options', route: '/finance' },
@@ -37,6 +37,7 @@ export class FooterComponent {
     { label: 'Delivery & Collection', route: '/delivery' },
     { label: 'FAQ', route: '/faq' },
   ];
+  readonly quickLinks = computed(() => this.allLinks.filter((l) => !this.dealerSite.hiddenPages().has(l.route)).map((l) => ({ ...l, label: this.dealerSite.ownText('footer.' + l.route.slice(1), l.label) })));
 
   legalLinks = [
     { label: 'Cookie Policy', route: '/legal/cookie-policy' },

@@ -66,3 +66,6 @@ STOCK-CHECK-REPORT.md
 # Written by scripts/stock-from-hub.mjs at each build while STOCK_FROM_HUB is on
 /public/stock-version.json
 /public/sitemap-dates.json
+
+# Upload cache of the Firebase tool
+.firebase/

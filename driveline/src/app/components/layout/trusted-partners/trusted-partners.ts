@@ -1,5 +1,6 @@
 import { NgClass } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { DealerContextService } from '../../../services/dealer-context.service';
 import { FINANCE_PARTNERS } from '../../../data/finance-partners.data';
 
 @Component({
@@ -11,5 +12,7 @@ import { FINANCE_PARTNERS } from '../../../data/finance-partners.data';
 export class TrustedPartnersComponent {
   /** `dark` = footer on gray-900; `light` = contact page band */
   variant = input<'dark' | 'light'>('dark');
-  partners = FINANCE_PARTNERS;
+  private readonly own = inject(DealerContextService).ownPartners;
+  /** The dealer's own list from SNA Hub, else the one the site was built with. */
+  readonly partners = computed(() => this.own() ?? FINANCE_PARTNERS);
 }

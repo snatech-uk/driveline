@@ -1,4 +1,5 @@
-import type { OpeningHour } from '../models/contact.model';
+import type { BusinessInfo, OpeningHour } from '../models/contact.model';
+import type { Review } from '../models/review.model';
 
 /**
  * What the dealer put on their website in SNA Hub (its Website page): banners, events, home page
@@ -18,7 +19,14 @@ export interface OwnDetails {
   hours: OpeningHour[];
   social: { facebook: string; instagram: string; x: string; tiktok: string };
 }
-export interface SiteContent { items: SiteItem[]; details: OwnDetails; facebookPosts: boolean }
+export interface OwnFaqGroup { title: string; items: { q: string; a: string }[] }
+export interface OwnPartner { id: string; name: string; url: string; logoSrc: string }
+export interface SiteContent {
+  items: SiteItem[]; details: OwnDetails; facebookPosts: boolean;
+  /** Words and pictures by place (the `own` pipe); a list left as built is null. */
+  texts: Record<string, string>; hidden: string[]; faqs: OwnFaqGroup[] | null; reviews: Review[] | null; partners: OwnPartner[] | null;
+  address: BusinessInfo['address'] | null;
+}
 export interface FacebookPost { id: string; date: string; title: string; video: boolean; link: string; image: string }
 
 type Rec = Record<string, unknown>;
@@ -67,7 +75,21 @@ export function siteContentFrom(raw: unknown, today: string, pictures: RegExp): 
   const given = (Array.isArray(d['hours']) ? d['hours'] : []).map(rec).filter((h) => TIME.test(str(h['open'], 5)) && TIME.test(str(h['close'], 5)));
   const hours = WEEK.flatMap((day) => given.filter((h) => h['day'] === day).slice(0, 1).map((h) => ({ day, open: str(h['open'], 5), close: str(h['close'], 5) })));
   const number = (k: string) => (/^\+?[\d ()]{9,20}$/.test(str(d[k], 20)) ? str(d[k], 20) : '');
+  const pic = (v: unknown) => (pictures.test(str(v, 600)) ? str(v, 600) : '');
+  const list = (k: string, most: number) => (Array.isArray(x[k]) ? (x[k] as unknown[]).slice(0, most).map(rec) : null);
+  const texts = Object.fromEntries((list('texts', 600) ?? []).flatMap((t) => {
+    const key = str(t['key'], 120); const value = key.endsWith('.photo') ? pic(t['value']) : str(t['value'], 3000);
+    return key && value ? [[key, value]] : [];
+  }));
+  const a = rec(x['address']);
+  const address = { line1: str(a['line1'], 80), line2: str(a['line2'], 80), town: str(a['town'], 60), county: str(a['county'], 60), postcode: str(a['postcode'], 10) };
   return {
+    texts,
+    hidden: (Array.isArray(x['hidden']) ? x['hidden'] : []).slice(0, 30).map((p) => str(p, 60)).filter((p) => /^\/[a-z-]+$/.test(p)),
+    faqs: list('faqs', 12)?.map((g) => ({ title: str(g['title'], 80), items: (Array.isArray(g['items']) ? g['items'] : []).slice(0, 30).map(rec).map((i) => ({ q: str(i['q'], 200), a: str(i['a'], 1500) })).filter((i) => i.q && i.a) })).filter((g) => g.items.length) ?? null,
+    reviews: list('reviews', 60)?.map((r, i): Review => ({ id: 'own-' + i, author: str(r['author'], 60), date: DAY.test(str(r['date'], 10)) ? str(r['date'], 10) : '', rating: Math.min(5, Math.max(1, Math.round(Number(r['rating']) || 5))), title: str(r['title'], 100), body: str(r['body'], 1500), source: str(r['source'], 20) as Review['source'], verified: false })).filter((r) => r.author && r.body && r.date) ?? null,
+    partners: list('partners', 20)?.map((p, i) => ({ id: 'own-' + i, name: str(p['name'], 60), url: web(p['url']), logoSrc: pic(p['logo']) || (/^partners\/[a-z0-9-]+\.(svg|png|webp)$/.test(str(p['logo'], 80)) ? str(p['logo'], 80) : '') })).filter((p) => p.name && p.url && p.logoSrc) ?? null,
+    address: address.line1 && address.town && address.postcode ? address : null,
     items, facebookPosts: x['facebookPosts'] === true,
     details: {
       phone: number('phone'), whatsapp: number('whatsapp'), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str(d['email'], 200)) ? str(d['email'], 200) : '',

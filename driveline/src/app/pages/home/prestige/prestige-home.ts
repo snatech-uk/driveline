@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../../pipes/own.pipe';
 import {
   afterNextRender,
   Component,
@@ -113,7 +114,7 @@ const CAR_VIEW_W = 640;
  */
 @Component({
   selector: 'app-prestige-home',
-  imports: [DealerNewsComponent, RouterLink, FormsModule, ThumbPipe, FindMeACarComponent, RevealOnScrollDirective, PrestigeTiltDirective, PrestigeMagneticDirective, PrestigeSpotlightDirective, VehicleCheckBandComponent, ShopByMakeComponent],
+  imports: [OwnPipe, DealerNewsComponent, RouterLink, FormsModule, ThumbPipe, FindMeACarComponent, RevealOnScrollDirective, PrestigeTiltDirective, PrestigeMagneticDirective, PrestigeSpotlightDirective, VehicleCheckBandComponent, ShopByMakeComponent],
   templateUrl: './prestige-home.html',
   styleUrl: './prestige-home.css',
 })
@@ -191,7 +192,12 @@ export class PrestigeHomeComponent {
           go: null,
           name: `${v.make} ${v.model}`,
         }))
-      : SHOWROOM_SLIDES,
+      : SHOWROOM_SLIDES.map((s, i) => {
+          const at = `home.slide.${i + 1}.`;
+          const photo = this.dealer.ownText(at + 'photo', s.src);
+          const words = { kicker: this.dealer.ownText(at + 'small', s.kicker), title: this.dealer.ownText(at + 'title', s.title), go: this.dealer.ownText(at + 'button', s.go ?? '') };
+          return photo === s.src ? { ...s, ...words } : { ...s, ...words, src: photo, srcset: null };
+        }),
   );
   readonly slide = signal(0);
   /** The photo is as wide as the page (on phones, 80vw tall and 5:4, so also 100vw wide). */
@@ -324,7 +330,9 @@ export class PrestigeHomeComponent {
   initials(name: string): string {
     return name.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
   }
-  readonly faqs = [
+  /** The dealer's first four own questions, once they have written any. */
+  readonly faqs = computed(() => this.dealer.ownFaqs()?.flatMap((g) => g.items).slice(0, 4) ?? this.builtFaqs);
+  private readonly builtFaqs = [
     { q: 'Are your cars checked before they go on sale?', a: 'Yes. Every vehicle has a thorough multi-point safety inspection before we offer it for sale.' },
     { q: 'Do your cars come with a warranty?', a: 'Every vehicle comes with our own in-house warranty: no third parties and no call-centre queues.' },
     { q: 'Do you offer finance?', a: 'Yes. We are authorised and regulated by the Financial Conduct Authority and offer finance packages for all credit histories.' },
@@ -333,7 +341,7 @@ export class PrestigeHomeComponent {
   readonly openFaq = signal(0);
 
   // ---------------- Statement (words light up as you scroll) ----------------
-  readonly statement = 'A family-run dealer with honest prices, cars we would buy ourselves and no pressure, ever.'.split(' ');
+  readonly statement = computed(() => this.dealer.ownText('home.statement', 'A family-run dealer with honest prices, cars we would buy ourselves and no pressure, ever.').split(/\s+/));
   readonly accentWords = new Set(['honest', 'prices,', 'no', 'pressure,', 'ever.']);
   readonly lit = signal(0);
   private readonly statementEl = viewChild<ElementRef<HTMLElement>>('statementRef');
@@ -457,7 +465,7 @@ export class PrestigeHomeComponent {
         if (st) {
           const r = st.getBoundingClientRect();
           const t = Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
-          this.lit.set(reduce ? this.statement.length : Math.round(t * this.statement.length));
+          this.lit.set(reduce ? this.statement().length : Math.round(t * this.statement().length));
         }
       };
       const onScroll = () => {

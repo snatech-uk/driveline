@@ -6,8 +6,8 @@
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
       <span class="text-white">Finance</span>
     </div>
-    <h1 class="page-title mb-3">Car Finance</h1>
-    <p class="text-rose-100/90 text-lg max-w-2xl">FCA-registered dealership offering flexible finance packages for all credit histories. Drive away your dream car today.</p>
+    <h1 class="page-title mb-3">{{ 'Car Finance' | own: 'finance.car-finance' }}</h1>
+    <p class="text-rose-100/90 text-lg max-w-2xl">{{ 'FCA-registered dealership offering flexible finance packages for all credit histories. Drive away your dream car today.' | own: 'finance.fcaregistered-dealership-offering-flexible-finance' }}</p>
   </div>
 </div>
 
@@ -30,7 +30,7 @@
     <svg class="mt-0.5 h-5 w-5 shrink-0 text-rose-700 dark:text-rose-300 sm:mt-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
     </svg>
-    <p class="text-sm text-rose-900 dark:text-rose-100"><span class="font-semibold">FCA Registered Dealership.</span> Finance subject to status. Written quotation available on request. We are authorised and regulated by the Financial Conduct Authority.</p>
+    <p class="text-sm text-rose-900 dark:text-rose-100"><span class="font-semibold">{{ 'FCA Registered Dealership.' | own: 'finance.fca-registered-dealership' }}</span> {{ 'Finance subject to status. Written quotation available on request. We are authorised and regulated by the Financial Conduct Authority.' | own: 'finance.finance-subject-to-status-written' }}</p>
   </div>
 </div>
 }
@@ -38,9 +38,9 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
   <!-- Intro -->
   <div class="max-w-3xl mx-auto text-center mb-16">
-    <h2 class="section-title mb-4">Finance Options Explained</h2>
+    <h2 class="section-title mb-4">{{ 'Finance Options Explained' | own: 'finance.finance-options-explained' }}</h2>
     <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-      We know that purchasing a vehicle is a big investment for most people and we're dedicated to making the buying process as straightforward and hassle-free as possible. We've developed relationships with a wide range of lenders nationwide for your convenience.
+      {{ "We know that purchasing a vehicle is a big investment for most people and we're dedicated to making the buying process as straightforward and hassle-free as possible. We've developed relationships with a wide range of lenders nationwide for your convenience." | own: 'finance.we-know-that-purchasing-a' }}
     </p>
   </div>
 
@@ -48,7 +48,7 @@
   <div
     class="fin-calc max-w-3xl mx-auto mb-16 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-600 dark:bg-slate-800 sm:p-8"
   >
-    <h2 class="section-title mb-2 text-center">Payment calculator</h2>
+    <h2 class="section-title mb-2 text-center">{{ 'Payment calculator' | own: 'finance.payment-calculator' }}</h2>
     <p class="mb-6 text-center text-sm text-gray-600 dark:text-slate-400">
       Illustrative <strong>Hire Purchase</strong> — <strong>no deposit</strong> (full price financed),
       <strong>{{ financeCalcParams.representativeApr }}% APR</strong> representative. Compare
@@ -84,12 +84,12 @@
 
   <!-- Finance Types -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-    @for (type of financeTypes; track type.title) {
+    @for (type of financeTypes; track type.title; let n = $index) {
       <div class="fin-type bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 overflow-hidden hover:shadow-lg transition-shadow duration-300">
         <div class="p-6 border-b border-gray-50">
           <div class="text-4xl mb-3">{{ type.icon }}</div>
-          <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">{{ type.title }}</h3>
-          <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{{ type.description }}</p>
+          <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">{{ type.title | own: 'finance.type.' + ($index + 1) + '.title' }}</h3>
+          <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{{ type.description | own: 'finance.type.' + ($index + 1) + '.text' }}</p>
         </div>
         <div class="p-6">
           <ul class="space-y-2.5 mb-4">
@@ -98,13 +98,13 @@
                 <svg class="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
-                {{ feature }}
+                {{ feature | own: 'finance.type.' + (n + 1) + '.line.' + ($index + 1) }}
               </li>
             }
           </ul>
           <div class="bg-gray-50 dark:bg-slate-900 rounded-xl p-3">
-            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Best for:</p>
-            <p class="text-sm text-gray-700 dark:text-gray-200">{{ type.bestFor }}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">{{ 'Best for:' | own: 'finance.best-for' }}</p>
+            <p class="text-sm text-gray-700 dark:text-gray-200">{{ type.bestFor | own: 'finance.type.' + ($index + 1) + '.best-for' }}</p>
           </div>
         </div>
       </div>
@@ -114,7 +114,7 @@
   <!-- Why Finance With Us -->
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mb-20">
     <div>
-      <h2 class="section-title mb-6">Why Finance with {{ dealerName() }}?</h2>
+      <h2 class="section-title mb-6">{{ 'Why Finance with {name}?' | own: 'finance.why-finance-with-name' }}</h2>
       <div class="space-y-5">
         <div class="flex items-start gap-4">
           <div class="w-10 h-10 bg-rose-100 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -123,8 +123,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">All Credit Histories Welcome</h3>
-            <p class="text-gray-600 dark:text-gray-300 text-sm">We work with a wide range of lenders and can often find solutions even for challenging credit situations.</p>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ 'All Credit Histories Welcome' | own: 'finance.all-credit-histories-welcome' }}</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">{{ 'We work with a wide range of lenders and can often find solutions even for challenging credit situations.' | own: 'finance.we-work-with-a-wide' }}</p>
           </div>
         </div>
         <div class="flex items-start gap-4">
@@ -134,8 +134,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">Quick Decisions</h3>
-            <p class="text-gray-600 dark:text-gray-300 text-sm">We can often provide a finance decision within minutes, meaning you could drive away the same day.</p>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ 'Quick Decisions' | own: 'finance.quick-decisions' }}</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">{{ 'We can often provide a finance decision within minutes, meaning you could drive away the same day.' | own: 'finance.we-can-often-provide-a' }}</p>
           </div>
         </div>
         <div class="flex items-start gap-4">
@@ -145,8 +145,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">Competitive Rates</h3>
-            <p class="text-gray-600 dark:text-gray-300 text-sm">We check our rates against competitors daily to ensure you always get a competitive deal.</p>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ 'Competitive Rates' | own: 'finance.competitive-rates' }}</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">{{ 'We check our rates against competitors daily to ensure you always get a competitive deal.' | own: 'finance.we-check-our-rates-against' }}</p>
           </div>
         </div>
         <div class="flex items-start gap-4">
@@ -156,8 +156,8 @@
             </svg>
           </div>
           <div>
-            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">No Hidden Fees</h3>
-            <p class="text-gray-600 dark:text-gray-300 text-sm">Complete transparency - all costs are fully outlined upfront before you agree to any finance package.</p>
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ 'No Hidden Fees' | own: 'finance.no-hidden-fees' }}</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-sm">{{ 'Complete transparency - all costs are fully outlined upfront before you agree to any finance package.' | own: 'finance.complete-transparency-all-costs-are' }}</p>
           </div>
         </div>
       </div>
@@ -165,7 +165,7 @@
 
     <!-- Enquiry Form -->
     <div class="form-panel bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 p-8" id="enquire">
-      <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Enquire About Finance</h3>
+      <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{{ 'Enquire About Finance' | own: 'finance.enquire-about-finance' }}</h3>
       @if (enquirySent()) {
         <div class="text-center py-8">
           <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -173,8 +173,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
             </svg>
           </div>
-          <h4 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">Enquiry Received!</h4>
-          <p class="text-gray-500 dark:text-gray-400">A member of our team will be in touch with you shortly to discuss your finance options.</p>
+          <h4 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">{{ 'Enquiry Received!' | own: 'finance.enquiry-received' }}</h4>
+          <p class="text-gray-500 dark:text-gray-400">{{ 'A member of our team will be in touch with you shortly to discuss your finance options.' | own: 'finance.a-member-of-our-team' }}</p>
         </div>
       } @else {
         <form (ngSubmit)="submitEnquiry()" class="space-y-4">

@@ -1,3 +1,4 @@
+import { OwnPipe } from '../../pipes/own.pipe';
 import { Component, signal, inject, PLATFORM_ID, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink, type ParamMap } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +14,7 @@ import {
 
 @Component({
   selector: 'app-finance',
-  imports: [RouterLink, FormsModule],
+  imports: [OwnPipe, RouterLink, FormsModule],
   templateUrl: './finance.html',
   styleUrl: './finance.css',
 })
