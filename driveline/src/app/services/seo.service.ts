@@ -127,7 +127,7 @@ export class SeoService {
     this.setCanonical(this.router.url);
     const params = this.router.parseUrl(this.router.url).queryParams;
     const when = seo?.robotsWhenParam;
-    this.setRobots(this.dealerContext.hiddenPages().has(path) ? 'noindex' : seo?.robots ?? (when && params[when.param] ? when.robots : null));
+    this.setRobots(this.dealerContext.previewing() || this.dealerContext.hiddenPages().has(path) ? 'noindex' : seo?.robots ?? (when && params[when.param] ? when.robots : null));
   }
 
   /** The public address pages are listed under (no trailing slash). Other dealers' sites use their own domain. */

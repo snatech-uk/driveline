@@ -77,7 +77,8 @@ export function siteContentFrom(raw: unknown, today: string, pictures: RegExp): 
   const number = (k: string) => (/^\+?[\d ()]{9,20}$/.test(str(d[k], 20)) ? str(d[k], 20) : '');
   const pic = (v: unknown) => (pictures.test(str(v, 600)) ? str(v, 600) : '');
   const list = (k: string, most: number) => (Array.isArray(x[k]) ? (x[k] as unknown[]).slice(0, most).map(rec) : null);
-  const texts = Object.fromEntries((list('texts', 600) ?? []).flatMap((t) => {
+  // Finance and legal wording counts only from `fixed`, which only SNA Tech can write.
+  const texts = Object.fromEntries([...(list('texts', 600) ?? []).filter((t) => !/^(finance|legal)\.|^search\.(finance|legal)/.test(str(t['key'], 120))), ...(list('fixed', 600) ?? [])].flatMap((t) => {
     const key = str(t['key'], 120); const value = key.endsWith('.photo') ? pic(t['value']) : str(t['value'], 3000);
     return key && value ? [[key, value]] : [];
   }));
@@ -134,9 +135,10 @@ async function cached(url: string): Promise<unknown> {
   return body;
 }
 
-export async function readSiteContent(place: { project: string; database: string; bucket: string; dealer: string }, emulator: string | null): Promise<SiteContent> {
+export async function readSiteContent(place: { project: string; database: string; bucket: string; dealer: string }, emulator: string | null, preview = ''): Promise<SiteContent> {
   const base = emulator ? `http://${emulator}/v1` : 'https://firestore.googleapis.com/v1';
-  const doc = rec(await cached(`${base}/projects/${place.project}/databases/${place.database}/documents/dealers/${place.dealer}/siteContent/live`));
+  // A draft is read fresh each time.
+  const doc = rec(await (preview ? read : cached)(`${base}/projects/${place.project}/databases/${place.database}/documents/dealers/${place.dealer}/siteContent/${preview ? 'preview-' + preview : 'live'}`));
   // Only pictures in this dealer's own folder (on this computer: the local test storage).
   const host = emulator ? String.raw`http:\/\/(?:127\.0\.0\.1|localhost):\d+` : String.raw`https:\/\/firebasestorage\.googleapis\.com`;
   const bucket = emulator ? '[^/]+' : place.bucket.replace(/\./g, '\\.');

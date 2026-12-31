@@ -147,6 +147,8 @@ export class DealerContextService {
   readonly site = signal<DealerSite | null>(null);
   /** DriveLine's own site: what the dealer changed in SNA Hub since the build (site-content.ts); null until read. */
   private readonly own = signal<SiteContent | null>(null);
+  /** The dealer is looking at their draft (the "See the draft" button in SNA Hub), in this tab only. */
+  readonly previewing = signal(false);
   readonly ownRead = computed(() => this.own() !== null);
   readonly ownItems = computed(() => this.own()?.items ?? []);
   readonly facebookPosts = signal<FacebookPost[]>([]);
@@ -257,9 +259,16 @@ export class DealerContextService {
         feed = localStorage.getItem('facebookFeed') ?? feed;
       }
     } catch { /* no storage */ }
+    let preview = '';
+    try {
+      const asked = new URLSearchParams(this.document.location.search).get('preview');
+      if (asked !== null) sessionStorage.setItem('driveline:preview', /^[a-z0-9]{20}$/.test(asked) ? asked : '');
+      preview = sessionStorage.getItem('driveline:preview') ?? '';
+    } catch { /* no storage: the live site */ }
     const look = async () => {
       const m = await import('./site-content');
-      const own = await m.readSiteContent({ project: at.projectId, database: at.databaseId || '(default)', bucket: at.storageBucket ?? '', dealer: environment.defaultDealerSlug }, emulator);
+      const own = await m.readSiteContent({ project: at.projectId, database: at.databaseId || '(default)', bucket: at.storageBucket ?? '', dealer: environment.defaultDealerSlug }, emulator, preview);
+      this.previewing.set(!!preview);
       this.own.set(own);
       const d = own.details;
       this.dealer.update((x) => x && { ...x, business: { ...x.business,
