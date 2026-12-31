@@ -31,7 +31,7 @@
   <section class="wrap" data-dealer-posts aria-labelledby="own-posts">
     <div class="head"><h2 id="own-posts">Fresh from <span class="gold">Facebook.</span></h2>
       @if (page()) { <a class="dn-link" [href]="page()" target="_blank" rel="noopener">See our Facebook page</a> }</div>
-    <ul class="grid">
+    <ul class="grid posts">
       @for (p of posts(); track p.id) {
         <li class="card">
           <a [href]="p.link" target="_blank" rel="noopener" data-dealer-post>

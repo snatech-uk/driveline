@@ -84,7 +84,7 @@ export function postsFrom(raw: unknown, feed: string): FacebookPost[] {
     const link = str(p['link'], 300);
     const post = { id: str(p['id'], 40), date: DAY.test(str(p['date'], 10)) ? str(p['date'], 10) : '', title: str(p['title'], 160), video: p['video'] === true, link, image: str(p['image'], 300).startsWith(new URL(feed).origin + '/') ? str(p['image'], 300) : '' };
     return post.id && post.title && /^https:\/\/www\.facebook\.com\//.test(link) ? [post] : [];
-  }).slice(0, 6);
+  }).slice(0, 4);
 }
 
 async function read(url: string): Promise<unknown> {
