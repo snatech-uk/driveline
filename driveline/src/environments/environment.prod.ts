@@ -13,5 +13,7 @@ export const environment = {
   pushApiUrl: '',
   vapidPublicKey: '',
   /** Platform builds store enquiries through the platform API instead. */
+  /** The dealer's newest Facebook posts, read by SNA Tech's feed ('' = none). Shown only when switched on in SNA Hub. */
+  facebookFeed: '',
   firebase: null as FirebaseWebConfig | null,
 };

@@ -1,0 +1,45 @@
+@for (s of sections(); track s.id; let i = $index) {
+  <section class="wrap own" [class.with-picture]="s.image" [class.turned]="i % 2" data-dealer-section [attr.aria-labelledby]="'own-' + s.id">
+    @if (s.image) { <img [src]="s.image" [alt]="s.alt" loading="lazy" decoding="async" /> }
+    <div>
+      <h2 [id]="'own-' + s.id">{{ s.title }}</h2>
+      @if (s.text) { <p class="words">{{ s.text }}</p> }
+      @if (s.link && s.button) { <app-smart-link [to]="s.link" css="dn-btn">{{ s.button }}</app-smart-link> }
+    </div>
+  </section>
+}
+@if (events().length) {
+  <section class="wrap" data-dealer-events aria-labelledby="own-events">
+    <h2 id="own-events">What’s <span class="gold">on.</span></h2>
+    <ul class="grid">
+      @for (e of events(); track e.id) {
+        <li class="card">
+          @if (e.image) { <img [src]="e.image" [alt]="e.alt" loading="lazy" decoding="async" /> }
+          <div class="body">
+            <p class="when">{{ day(e.day) }}@if (e.time) {, {{ e.time }}}</p>
+            <h3>{{ e.title }}</h3>
+            @if (e.place) { <p class="place">{{ e.place }}</p> }
+            @if (e.text) { <p class="words">{{ e.text }}</p> }
+            @if (e.link && e.button) { <app-smart-link [to]="e.link" css="dn-link">{{ e.button }}</app-smart-link> }
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+}
+@if (posts().length) {
+  <section class="wrap" data-dealer-posts aria-labelledby="own-posts">
+    <div class="head"><h2 id="own-posts">Fresh from <span class="gold">Facebook.</span></h2>
+      @if (page()) { <a class="dn-link" [href]="page()" target="_blank" rel="noopener">See our Facebook page</a> }</div>
+    <ul class="grid">
+      @for (p of posts(); track p.id) {
+        <li class="card">
+          <a [href]="p.link" target="_blank" rel="noopener" data-dealer-post>
+            @if (p.image) { <span class="shot"><img [src]="p.image" alt="" loading="lazy" decoding="async" />@if (p.video) { <span class="reel">▶ Video</span> }</span> }
+            <span class="body"><span class="when">{{ p.date ? day(p.date, 'short') : '' }}@if (p.video && !p.image) { Video }</span><span class="post">{{ p.title }}</span><span class="dn-link">{{ p.video ? 'Watch' : 'Read' }} on Facebook</span></span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}

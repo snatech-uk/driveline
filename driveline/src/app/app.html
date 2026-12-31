@@ -8,6 +8,7 @@
   [class.md:pt-20]="!isHubRoute()"
   [class.pt-0]="isHubRoute()"
 >
+  @if (!isHubRoute()) { <app-dealer-banner /> }
   <app-offline-notice />
   <router-outlet></router-outlet>
 </main>

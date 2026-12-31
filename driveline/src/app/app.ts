@@ -16,6 +16,7 @@ import { TrustedPartnersComponent } from './components/layout/trusted-partners/t
 import { CompareTrayComponent } from './components/shared/compare-tray/compare-tray';
 import { VehicleCheckBandComponent } from './components/shared/vehicle-check-band/vehicle-check-band';
 import { OfflineNoticeComponent } from './components/layout/offline-notice/offline-notice';
+import { DealerBannerComponent } from './components/shared/dealer-content/dealer-banner';
 import { SeoService } from './services/seo.service';
 import { DealerContextService, telHref } from './services/dealer-context.service';
 
@@ -30,6 +31,7 @@ import { DealerContextService, telHref } from './services/dealer-context.service
     CompareTrayComponent,
     VehicleCheckBandComponent,
     OfflineNoticeComponent,
+    DealerBannerComponent,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

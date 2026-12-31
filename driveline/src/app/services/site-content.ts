@@ -1,0 +1,124 @@
+import type { OpeningHour } from '../models/contact.model';
+
+/**
+ * What the dealer put on their website in SNA Hub (its Website page): banners, events, home page
+ * sections, contact details and hours, and whether their Facebook posts show. Loaded in the browser
+ * after the page; when it cannot be read, the website stays as it was built.
+ *
+ * Only what any visitor may read, no key, no login. SNA Hub checks all of it before saving, and every
+ * link, picture and date is checked again here: nothing in the record is trusted.
+ */
+export type SiteKind = 'banner' | 'event' | 'section';
+export interface SiteItem {
+  id: string; kind: SiteKind; title: string; text: string; image: string; alt: string;
+  button: string; link: string; from: string; until: string; day: string; time: string; place: string;
+}
+export interface OwnDetails {
+  phone: string; whatsapp: string; email: string; headline: string; intro: string; hoursNote: string;
+  hours: OpeningHour[];
+  social: { facebook: string; instagram: string; x: string; tiktok: string };
+}
+export interface SiteContent { items: SiteItem[]; details: OwnDetails; facebookPosts: boolean }
+export interface FacebookPost { id: string; date: string; title: string; video: boolean; link: string; image: string }
+
+type Rec = Record<string, unknown>;
+const CACHE_MS = 60_000;
+const DAY = /^\d{4}-\d\d-\d\d$/;
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const rec = (v: unknown): Rec => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Rec) : {});
+const str = (v: unknown, most: number): string => (typeof v === 'string' ? v.trim().slice(0, most) : '');
+const web = (v: unknown): string => (/^https:\/\/[^\s/]+\.[^\s]+$/i.test(str(v, 300)) ? str(v, 300) : '');
+
+export function safeLink(v: unknown): string {
+  const s = str(v, 300);
+  return web(s) || (/^tel:\+?[\d ]{6,20}$/.test(s) || /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) || /^\/(?!\/)[\w\-./?=&%#]*$/.test(s) ? s : '');
+}
+
+function plain(v: unknown): unknown {
+  const x = rec(v);
+  if ('stringValue' in x) return x['stringValue'];
+  if ('booleanValue' in x) return x['booleanValue'];
+  if ('arrayValue' in x) return ((rec(x['arrayValue'])['values'] as unknown[]) ?? []).map(plain);
+  if ('mapValue' in x) return Object.fromEntries(Object.entries(rec(rec(x['mapValue'])['fields'])).map(([k, f]) => [k, plain(f)]));
+  return undefined;
+}
+
+/** Today in the UK, wherever the visitor is. */
+export const ukToday = (now = new Date()): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+
+/** The record as the website may show it on this day. */
+export function siteContentFrom(raw: unknown, today: string, pictures: RegExp): SiteContent {
+  const x = rec(raw);
+  const d = rec(x['details']);
+  const items = (Array.isArray(x['items']) ? x['items'] : []).slice(0, 30).map(rec).flatMap((i): SiteItem[] => {
+    const kind = i['kind'] as SiteKind;
+    const day = (k: string) => (DAY.test(str(i[k], 10)) ? str(i[k], 10) : '');
+    const link = safeLink(i['link']);
+    const image = pictures.test(str(i['image'], 600)) ? str(i['image'], 600) : '';
+    const item: SiteItem = {
+      id: str(i['id'], 40), kind, title: str(i['title'], 90), text: str(i['text'], 1500), image, alt: str(i['alt'], 160),
+      button: link ? str(i['button'], 30) : '', link, from: day('from'), until: day('until'), day: day('day'), time: str(i['time'], 60), place: str(i['place'], 120),
+    };
+    const shown = ['banner', 'event', 'section'].includes(kind) && item.id && item.title && (!item.from || item.from <= today) && (!item.until || item.until >= today)
+      && (kind !== 'event' || (item.day && item.day >= today));
+    return shown ? [item] : [];
+  });
+  const given = (Array.isArray(d['hours']) ? d['hours'] : []).map(rec).filter((h) => TIME.test(str(h['open'], 5)) && TIME.test(str(h['close'], 5)));
+  const hours = WEEK.flatMap((day) => given.filter((h) => h['day'] === day).slice(0, 1).map((h) => ({ day, open: str(h['open'], 5), close: str(h['close'], 5) })));
+  const number = (k: string) => (/^\+?[\d ()]{9,20}$/.test(str(d[k], 20)) ? str(d[k], 20) : '');
+  return {
+    items, facebookPosts: x['facebookPosts'] === true,
+    details: {
+      phone: number('phone'), whatsapp: number('whatsapp'), email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str(d['email'], 200)) ? str(d['email'], 200) : '',
+      headline: str(d['headline'], 90), intro: str(d['intro'], 400), hoursNote: str(d['hoursNote'], 200), hours,
+      social: { facebook: web(d['facebook']), instagram: web(d['instagram']), x: web(d['x']), tiktok: web(d['tiktok']) },
+    },
+  };
+}
+
+/** The feed's posts (the feed reads the dealer's Facebook page every 15 minutes and keeps the pictures itself). */
+export function postsFrom(raw: unknown, feed: string): FacebookPost[] {
+  const list = rec(raw)['items'];
+  return (Array.isArray(list) ? list : []).map(rec).flatMap((p): FacebookPost[] => {
+    const link = str(p['link'], 300);
+    const post = { id: str(p['id'], 40), date: DAY.test(str(p['date'], 10)) ? str(p['date'], 10) : '', title: str(p['title'], 160), video: p['video'] === true, link, image: str(p['image'], 300).startsWith(new URL(feed).origin + '/') ? str(p['image'], 300) : '' };
+    return post.id && post.title && /^https:\/\/www\.facebook\.com\//.test(link) ? [post] : [];
+  }).slice(0, 6);
+}
+
+async function read(url: string): Promise<unknown> {
+  const stop = new AbortController();
+  const late = setTimeout(() => stop.abort(), 8000);
+  try {
+    const r = await fetch(url, { signal: stop.signal });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error(String(r.status));
+    return await r.json();
+  } finally {
+    clearTimeout(late);
+  }
+}
+
+/** One answer serves every page opened in the next minute. */
+async function cached(url: string): Promise<unknown> {
+  const key = 'driveline:site:' + url;
+  try {
+    const hit = JSON.parse(sessionStorage.getItem(key) ?? 'null') as { at: number; body: unknown } | null;
+    if (hit && Date.now() - hit.at < CACHE_MS) return hit.body;
+  } catch { /* no storage: read */ }
+  const body = await read(url);
+  try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), body })); } catch { /* full or blocked: fine */ }
+  return body;
+}
+
+export async function readSiteContent(place: { project: string; database: string; bucket: string; dealer: string }, emulator: string | null): Promise<SiteContent> {
+  const base = emulator ? `http://${emulator}/v1` : 'https://firestore.googleapis.com/v1';
+  const doc = rec(await cached(`${base}/projects/${place.project}/databases/${place.database}/documents/dealers/${place.dealer}/siteContent/live`));
+  // Only pictures in this dealer's own folder (on this computer: the local test storage).
+  const host = emulator ? String.raw`http:\/\/(?:127\.0\.0\.1|localhost):\d+` : String.raw`https:\/\/firebasestorage\.googleapis\.com`;
+  const bucket = emulator ? '[^/]+' : place.bucket.replace(/\./g, '\\.');
+  const pictures = new RegExp(`^${host}/v0/b/${bucket}/o/dealers%2F${place.dealer}%2Fsite%2F[\\w-]+\\.jpg\\?`);
+  return siteContentFrom(plain({ mapValue: { fields: rec(doc['fields']) } }), ukToday(), pictures);
+}
+export const readPosts = async (feed: string): Promise<FacebookPost[]> => postsFrom(await cached(feed), feed);

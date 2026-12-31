@@ -19,6 +19,8 @@ export const environment = {
    * access is controlled by SNA Hub's rules (snatech-dms/firestore.rules). The site itself is still
    * hosted in DriveLine's project driveline-car-sales; that project's database is kept as it was.
    */
+  /** The dealer's newest Facebook posts, read by SNA Tech's feed ('' = none). Shown only when switched on in SNA Hub. */
+  facebookFeed: 'https://cakeinn-feed.snatech.co.uk/driveline/posts.json',
   firebase: {
     apiKey: 'AIzaSyBju3XcfYX73-Z_fe2x7zu-nLVvEFMsZj0',
     authDomain: 'snatech-hub-72cac.firebaseapp.com',

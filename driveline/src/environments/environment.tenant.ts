@@ -19,6 +19,8 @@ export const environment = {
   web3formsAccessKey: '',
   pushApiUrl: '',
   vapidPublicKey: '',
+  /** The dealer's newest Facebook posts, read by SNA Tech's feed ('' = none). Shown only when switched on in SNA Hub. */
+  facebookFeed: '',
   firebase: {
     apiKey: 'AIzaSyBG6NwNdjP9DhkY4wFXMbAo1HzxS2KHs94',
     authDomain: 'driveline-car-sales.firebaseapp.com',

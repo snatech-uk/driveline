@@ -21,8 +21,10 @@
         <p class="pf-lead" data-home-intro>{{ dealer.homeIntro() || counts().car + counts().van + ' vehicles in stock.' }}</p>
       } @else {
         <p class="pf-pill">Used cars · Peterborough <i></i></p>
-        <h1 class="pf-title"><span class="pf-w">Quality cars,</span> <span class="pf-w pf-gold">honestly priced.</span></h1>
-        <p class="pf-lead">{{ counts().car }} cars and {{ counts().van }} vans in stock. Every one inspected, with our own warranty and finance available.</p>
+        @if (dealer.homeHeadline(); as own) { <h1 class="pf-title"><span class="pf-w" data-home-headline>{{ own }}</span></h1> }
+        @else { <h1 class="pf-title"><span class="pf-w">Quality cars,</span> <span class="pf-w pf-gold">honestly priced.</span></h1> }
+        @if (dealer.homeIntro(); as own) { <p class="pf-lead" data-home-intro>{{ own }}</p> }
+        @else { <p class="pf-lead">{{ counts().car }} cars and {{ counts().van }} vans in stock. Every one inspected, with our own warranty and finance available.</p> }
       }
       <div class="pf-actions">
         <a routerLink="/cars" class="pf-btn pf-btn-gold" prestigeMagnetic>Browse {{ counts().car }} cars</a>
@@ -215,6 +217,7 @@
 </section>
 
 <!-- ================= Free MOT history + DVLA check for any car ================= -->
+<app-dealer-news />
 <div class="pf-check"><app-vehicle-check-band /></div>
 
 <!-- ================= 4. STATEMENT: words light up as you scroll ================= -->

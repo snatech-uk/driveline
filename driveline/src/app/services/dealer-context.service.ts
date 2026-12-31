@@ -1,3 +1,4 @@
+import type { FacebookPost, SiteContent } from './site-content';
 import {
   Injectable,
   inject,
@@ -144,31 +145,35 @@ export class DealerContextService {
 
   /** Hub settings for tenant builds (null on DriveLine's own static site). */
   readonly site = signal<DealerSite | null>(null);
+  /** DriveLine's own site: what the dealer changed in SNA Hub since the build (site-content.ts); null until read. */
+  private readonly own = signal<SiteContent | null>(null);
+  readonly ownItems = computed(() => this.own()?.items ?? []);
+  readonly facebookPosts = signal<FacebookPost[]>([]);
   /** True when this build takes the dealer and stock from the Hub. */
   readonly isTenant = environment.firestoreTenant;
 
   /** Dealer's own logo, when they have uploaded one. */
   readonly logoUrl = computed(() => this.site()?.logoUrl ?? '');
-  readonly homeHeadline = computed(() => this.site()?.homeHeadline.trim() ?? '');
-  readonly homeIntro = computed(() => this.site()?.homeIntro.trim() ?? '');
+  readonly homeHeadline = computed(() => this.site()?.homeHeadline.trim() || this.own()?.details.headline || '');
+  readonly homeIntro = computed(() => this.site()?.homeIntro.trim() || this.own()?.details.intro || '');
   readonly financeText = computed(() => this.site()?.financeText.trim() ?? '');
   readonly warrantyText = computed(() => this.site()?.warrantyText.trim() ?? '');
 
   /** WhatsApp number in international digits; empty when the dealer has none. */
   readonly whatsAppNumber = computed(() => {
-    if (!this.isTenant) return DRIVELINE_WHATSAPP;
+    if (!this.isTenant) return whatsAppDigits(this.own()?.details.whatsapp ?? '') || DRIVELINE_WHATSAPP;
     const s = this.site();
     return s ? whatsAppDigits(s.whatsapp) : '';
   });
 
   /** Main phone number as shown to customers. */
-  readonly phone = computed(() => (this.isTenant ? (this.site()?.phone ?? '') : DRIVELINE_PHONE));
+  readonly phone = computed(() => (this.isTenant ? (this.site()?.phone ?? '') : this.own()?.details.phone || DRIVELINE_PHONE));
   readonly telHref = computed(() => telHref(this.phone()));
   readonly callLabel = computed(() =>
-    this.isTenant ? `Call ${this.dealerName()} on ${this.phone()}` : `Call DriveLine on ${DRIVELINE_PHONE}`,
+    this.isTenant ? `Call ${this.dealerName()} on ${this.phone()}` : `Call DriveLine on ${this.phone()}`,
   );
   /** WhatsApp number as shown to customers. */
-  readonly whatsAppDisplay = computed(() => (this.isTenant ? (this.site()?.whatsapp ?? '') : '07423 374244'));
+  readonly whatsAppDisplay = computed(() => (this.isTenant ? (this.site()?.whatsapp ?? '') : this.own()?.details.whatsapp || '07423 374244'));
 
   /** Link that opens a WhatsApp chat with the dealer, optionally with a message typed in. */
   whatsAppUrl(text?: string): string {
@@ -205,6 +210,7 @@ export class DealerContextService {
       this.dealer.set(DRIVELINE_DEALER);
       this.reviews.set(DRIVELINE_REVIEWS);
       this.loading.set(false);
+      if (isPlatformBrowser(this.platformId)) this.readOwnAfterLoad();
     } else if (isPlatformBrowser(this.platformId)) {
       void this.load();
     } else {
@@ -220,6 +226,38 @@ export class DealerContextService {
       root.style.setProperty('--tenant-primary', d.colors.primary);
       root.style.setProperty('--tenant-accent', d.colors.accent);
     });
+  }
+
+  /**
+   * DriveLine's own site: once the page is up, one look at what the dealer put on it in SNA Hub.
+   * If that cannot be read, the website stays exactly as it was built.
+   */
+  private readOwnAfterLoad(): void {
+    const at = environment.firebase;
+    if (!at) return;
+    let emulator: string | null = null;
+    let feed = environment.facebookFeed;
+    try {
+      // Tests on this computer only.
+      if (['localhost', '127.0.0.1'].includes(this.document.location.hostname)) {
+        emulator = localStorage.getItem('hubStockEmulator');
+        feed = localStorage.getItem('facebookFeed') ?? feed;
+      }
+    } catch { /* no storage */ }
+    const look = async () => {
+      const m = await import('./site-content');
+      const own = await m.readSiteContent({ project: at.projectId, database: at.databaseId || '(default)', bucket: at.storageBucket ?? '', dealer: environment.defaultDealerSlug }, emulator);
+      this.own.set(own);
+      const d = own.details;
+      this.dealer.update((x) => x && { ...x, business: { ...x.business,
+        phone: d.phone || x.business.phone, mobile: d.whatsapp || x.business.mobile, email: d.email || x.business.email,
+        openingHours: d.hours.length ? d.hours : x.business.openingHours, bankHolidayNote: d.hoursNote || x.business.bankHolidayNote,
+        social: { facebook: d.social.facebook || x.business.social?.facebook || '', instagram: d.social.instagram || x.business.social?.instagram || '', x: d.social.x || x.business.social?.x || '', tiktok: d.social.tiktok || x.business.social?.tiktok || '' } } });
+      if (own.facebookPosts && feed) this.facebookPosts.set(await m.readPosts(feed));
+    };
+    const start = () => setTimeout(() => void look().catch(() => undefined), 150);
+    if (this.document.readyState === 'complete') start();
+    else this.document.defaultView?.addEventListener('load', start, { once: true });
   }
 
   /** Which dealer this address shows: `?dealer=` on localhost, else the dealer that lists this web address. */
