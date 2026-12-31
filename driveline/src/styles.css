@@ -1528,3 +1528,37 @@ html[data-theme='prestige'] .vehicle-showroom .price-box {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* The AI chat (components/shared/site-chat). The button keeps clear of whatever else is at the foot of the page:
+   the car page's price bar on phones, the compare tray and the cookie note. */
+.site-chat-button {
+  position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 43;
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.125rem;
+  border-radius: 999px; font-size: 0.875rem; font-weight: 700; color: #fff;
+  background: rgb(var(--p-rose-700)); box-shadow: 0 10px 25px -8px rgb(28 25 23 / 0.45);
+}
+.site-chat-button:hover { background: rgb(var(--p-rose-800)); }
+.site-chat-button.is-open { visibility: hidden; }
+@media (max-width: 1023px) { .site-chat-button.on-vehicle { bottom: calc(6.25rem + env(safe-area-inset-bottom)); } }
+@media (max-width: 639px) {
+  html.has-compare-tray .site-chat-button { bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+  html.has-compare-tray .site-chat-button.on-vehicle { bottom: calc(11.75rem + env(safe-area-inset-bottom)); }
+}
+app-cookie-banner:has([role='region']) ~ app-site-chat .site-chat-button:not(.on-vehicle) { bottom: 6.5rem; }
+.site-chat-panel {
+  position: fixed; z-index: 65; left: 0; right: 0; top: var(--chat-top, 0); height: var(--chat-height, 100dvh);
+  display: flex; flex-direction: column; background: rgb(var(--dl-surface-raised-rgb)); color: rgb(var(--dl-ink-rgb));
+}
+@media (min-width: 640px) {
+  .site-chat-panel {
+    left: auto; right: 1.5rem; top: auto; bottom: 1.5rem; width: 25rem; height: min(40rem, calc(100dvh - 7.5rem));
+    border: 1px solid rgb(var(--dl-line-rgb)); border-radius: var(--dl-radius-lg); box-shadow: var(--dl-shadow-pop); overflow: hidden;
+  }
+}
+.chat-field {
+  display: block; width: 100%; border: 1px solid rgb(var(--dl-ink-faint-rgb)); border-radius: 0.75rem; padding: 0.625rem 0.75rem;
+  /* 16px: iPhones zoom the page into a smaller field. */
+  font-size: 1rem; line-height: 1.4; background: rgb(var(--dl-surface-raised-rgb)); color: rgb(var(--dl-ink-rgb));
+}
+.chat-field::placeholder { color: rgb(var(--dl-ink-muted-rgb)); }
+.site-chat-panel a:focus-visible, .site-chat-panel button:focus-visible, .chat-field:focus-visible, .site-chat-button:focus-visible { outline: 3px solid rgb(var(--dl-brand-rgb)); outline-offset: 2px; }

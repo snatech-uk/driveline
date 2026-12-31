@@ -20,6 +20,7 @@ export const LEAD_TYPE_LABELS: Record<string, string> = {
   'part-exchange': 'Part exchange',
   sourcing: 'Find me a car',
   contact: 'Contact form',
+  chat: 'Website chat',
 };
 
 export interface LeadNote {

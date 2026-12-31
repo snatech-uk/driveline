@@ -49,6 +49,10 @@ export class LegalComponent implements OnInit {
           heading: 'Your Rights',
           body: 'Under the General Data Protection Regulation, data subjects have the right to access, amend and erase information. You can request access, amendments or erasure of your data by contacting us directly.',
         },
+        {
+          heading: 'AI Chat Assistant',
+          body: 'Where this website offers a chat assistant, its answers are written by an AI service (Claude, made by Anthropic) from the information on this website. Phone numbers, email addresses, postcodes and card numbers typed into the chat are removed before your question is sent to that service, and we do not keep your questions or the answers. The AI service may hold them for a short time for its own safety checks. To stop misuse we keep a count of questions for each visitor under a scrambled daily code, not your internet address, and remove it within three days. If you ask the team to contact you, the name, email address, mobile number and message you give in the form are treated like any other enquiry and are not sent to the AI service.',
+        },
       ],
     },
     'cookie-policy': {

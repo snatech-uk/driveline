@@ -21,6 +21,8 @@ export const environment = {
    */
   /** The dealer's newest Facebook posts, read by SNA Tech's feed ('' = none). Shown only when switched on in SNA Hub. */
   facebookFeed: 'https://cakeinn-feed.snatech.co.uk/driveline/posts.json',
+  /** SNA Hub's AI chat for visitors ('' = none). SNA Tech switches it on per dealer and address in SNA Hub. */
+  siteChatUrl: 'https://europe-west2-snatech-hub.cloudfunctions.net/siteChat',
   firebase: {
     apiKey: 'AIzaSyBju3XcfYX73-Z_fe2x7zu-nLVvEFMsZj0',
     authDomain: 'snatech-hub-72cac.firebaseapp.com',

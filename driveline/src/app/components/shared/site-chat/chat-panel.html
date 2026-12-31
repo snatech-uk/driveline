@@ -1,0 +1,73 @@
+<section class="site-chat-panel print:hidden" role="dialog" aria-labelledby="chat-title" appDialogFocus data-chat-panel>
+  <header class="flex items-center gap-3 border-b border-line px-4 py-3">
+    <div class="min-w-0 flex-1">
+      <h2 id="chat-title" class="text-base font-bold text-ink">Ask {{ dealer.dealerName() }}'s AI</h2>
+      <p class="text-xs text-ink-muted">An AI assistant. It can make mistakes, so check with the team before you buy.</p>
+    </div>
+    <button type="button" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-muted hover:bg-surface-sunken hover:text-ink" aria-label="Close the chat" (click)="closed.emit()" data-chat-close>
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </header>
+
+  <div #log class="relative flex-1 overflow-y-auto overscroll-contain px-4 py-4" tabindex="0" role="log" aria-live="polite" aria-label="Chat" data-chat-log>
+    @if (chat.demo()) { <p class="mb-3 rounded-lg border border-line px-3 py-2 text-xs text-ink-muted" data-chat-demo>Demo: details you leave here go to SNA Tech's test account, not to the dealer.</p> }
+    @if (!chat.lines().length) {
+      <p class="text-sm text-ink">Hello. Ask me about our cars, opening hours, part exchange, delivery or warranty.</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        @for (s of starters(); track s) {
+          <button type="button" class="min-h-11 rounded-full border border-line px-4 text-left text-sm font-semibold text-ink hover:border-rose-700 dark:hover:border-rose-300" (click)="send(s)" data-chat-starter>{{ s }}</button>
+        }
+      </div>
+    }
+    @for (l of chat.lines(); track $index; let last = $last) {
+      @if (l.role === 'user') {
+        <p class="mb-3 ml-auto w-fit max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-br-md bg-rose-700 px-3.5 py-2.5 text-sm text-white" data-chat-question><span class="sr-only">You: </span>{{ l.text }}</p>
+      } @else {
+        <div class="mb-4 max-w-[92%]" [attr.data-last]="last ? '' : null" data-chat-answer>
+          <p class="w-fit whitespace-pre-line break-words rounded-2xl rounded-bl-md bg-surface-sunken px-3.5 py-2.5 text-sm leading-relaxed text-ink"><span class="sr-only">Assistant: </span>{{ l.text }}</p>
+          @for (v of carsOf(l.cars); track v.id) {
+            <a [routerLink]="['/vehicle', v.id]" (click)="follow()" class="mt-2 flex items-center gap-3 rounded-xl border border-line bg-surface-raised p-2 text-ink hover:border-rose-700 dark:hover:border-rose-300" data-chat-car>
+              @if (v.thumbnailImage) { <img [src]="v.thumbnailImage | thumb" alt="" loading="lazy" decoding="async" class="h-14 w-20 shrink-0 rounded-lg object-cover" /> }
+              <span class="min-w-0 flex-1"><span class="block truncate text-sm font-bold">{{ v.year }} {{ v.make }} {{ v.model }}</span>
+                <span class="block text-xs text-ink-muted">{{ miles(v.mileage) }}, {{ v.fuelType }}, {{ v.transmission }}</span>
+                <span class="block text-sm font-bold tabular-nums">{{ price(v.price) }}@if (v.status === 'reserved') { <span class="font-semibold text-ink-muted"> Reserved</span> }</span></span>
+            </a>
+          }
+          @if (last && l.contact && !form() && !chat.sent()) {
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" class="min-h-11 rounded-xl bg-rose-700 px-4 text-sm font-bold text-white hover:bg-rose-800" (click)="openForm()" data-chat-contact>Ask the team to contact me</button>
+              @if (dealer.phone(); as p) { <a [href]="dealer.telHref()" class="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-ink">Call {{ p }}</a> }
+            </div>
+          }
+        </div>
+      }
+    }
+    @if (chat.busy()) { <p class="mb-3 w-fit rounded-2xl rounded-bl-md bg-surface-sunken px-3.5 py-2.5 text-sm text-ink-muted" data-chat-busy>Looking…</p> }
+    @if (chat.sent()) { <p class="mb-3 rounded-xl border border-line bg-surface-raised px-3.5 py-3 text-sm text-ink" role="status" data-chat-sent>Thank you. The team has your details and will reply.</p> }
+
+    @if (form()) {
+      <form class="mb-3 flex flex-col gap-3 rounded-xl border border-line bg-surface-raised p-4" novalidate (submit)="$event.preventDefault(); submit()" data-chat-form>
+        <p class="text-sm font-bold text-ink">Ask the team to contact me</p>
+        <div><label for="chat-name" class="mb-1 block text-xs font-semibold text-ink-muted">Name</label><input id="chat-name" name="name" autocomplete="name" maxlength="120" [(ngModel)]="name" class="chat-field" /></div>
+        <div><label for="chat-phone" class="mb-1 block text-xs font-semibold text-ink-muted">Mobile</label><input id="chat-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" [(ngModel)]="phone" class="chat-field" /></div>
+        <div><label for="chat-email" class="mb-1 block text-xs font-semibold text-ink-muted">Email</label><input id="chat-email" name="email" type="email" autocomplete="email" maxlength="200" [(ngModel)]="email" class="chat-field" /></div>
+        <div><label for="chat-message" class="mb-1 block text-xs font-semibold text-ink-muted">What would you like to know?</label><textarea id="chat-message" name="message" rows="2" maxlength="1000" [(ngModel)]="message" class="chat-field"></textarea></div>
+        <p class="text-xs text-ink-muted">Mobile or email, whichever you prefer. We use these only to reply to you. <a routerLink="/legal/privacy-policy" (click)="follow()" class="font-semibold underline underline-offset-2">Privacy policy</a></p>
+        @if (problem()) { <p class="text-sm font-semibold text-rose-700 dark:text-rose-300" role="alert" data-chat-problem>{{ problem() }}</p> }
+        <div class="flex gap-2">
+          <button type="submit" class="min-h-11 rounded-xl bg-rose-700 px-5 text-sm font-bold text-white hover:bg-rose-800 disabled:opacity-60" [disabled]="sending()" data-chat-send-form>{{ sending() ? 'Sending…' : 'Send to the team' }}</button>
+          <button type="button" class="min-h-11 rounded-xl px-4 text-sm font-semibold text-ink-muted" (click)="form.set(false)">Cancel</button>
+        </div>
+      </form>
+    }
+  </div>
+
+  <form class="border-t border-line px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3" (submit)="$event.preventDefault(); send()">
+    <div class="flex items-end gap-2">
+      <label for="chat-ask" class="sr-only">Your question</label>
+      <textarea id="chat-ask" name="ask" rows="1" maxlength="600" enterkeyhint="send" placeholder="Type your question" [ngModel]="draft()" (ngModelChange)="draft.set($event)" (keydown.enter)="enter($event)" class="chat-field max-h-28 min-h-11 flex-1 resize-none" data-chat-input></textarea>
+      <button type="submit" class="min-h-11 shrink-0 rounded-xl bg-rose-700 px-4 text-sm font-bold text-white hover:bg-rose-800 disabled:opacity-60" [disabled]="chat.busy() || !draft().trim()" data-chat-send>Ask</button>
+    </div>
+    <p class="mt-2 text-xs text-ink-muted">Please do not type personal or card details here. <button type="button" class="font-semibold underline underline-offset-2" (click)="openForm()" data-chat-form-link>Contact the team instead</button></p>
+  </form>
+</section>

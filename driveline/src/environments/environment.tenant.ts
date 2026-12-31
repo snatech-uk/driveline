@@ -21,6 +21,8 @@ export const environment = {
   vapidPublicKey: '',
   /** The dealer's newest Facebook posts, read by SNA Tech's feed ('' = none). Shown only when switched on in SNA Hub. */
   facebookFeed: '',
+  /** SNA Hub's AI chat for visitors ('' = none). SNA Tech switches it on per dealer and address in SNA Hub. */
+  siteChatUrl: '',
   firebase: {
     apiKey: 'AIzaSyBG6NwNdjP9DhkY4wFXMbAo1HzxS2KHs94',
     authDomain: 'driveline-car-sales.firebaseapp.com',

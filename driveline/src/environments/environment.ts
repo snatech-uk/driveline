@@ -22,5 +22,7 @@ export const environment = {
   /** Platform builds store enquiries through the platform API instead. */
   /** The dealer's newest Facebook posts, read by SNA Tech's feed ('' = none). Shown only when switched on in SNA Hub. */
   facebookFeed: '',
+  /** SNA Hub's AI chat for visitors ('' = none). SNA Tech switches it on per dealer and address in SNA Hub. */
+  siteChatUrl: '',
   firebase: null as FirebaseWebConfig | null,
 };
