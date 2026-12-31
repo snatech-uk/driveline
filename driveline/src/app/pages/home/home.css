@@ -54,8 +54,8 @@
 /* Prestige theme: the accent phrase is solid gold */
 :host-context(html[data-theme='prestige']) .home-hero-title .gradient-text {
   background: none;
-  -webkit-text-fill-color: #d6ba8c;
-  color: #d6ba8c;
+  -webkit-text-fill-color: rgb(var(--g-d6ba8c, 214 186 140));
+  color: rgb(var(--g-d6ba8c, 214 186 140));
 }
 
 @media (prefers-reduced-motion: reduce) {

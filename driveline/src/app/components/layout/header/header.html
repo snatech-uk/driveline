@@ -18,17 +18,22 @@
         (click)="closeMobileMenu()"
       >
         @if (dealerSite.logoUrl(); as logo) {
-          <img [src]="logo" [alt]="dealerName()" class="logo-mark h-10 max-w-[9rem] shrink-0 rounded-lg object-contain md:h-11" data-dealer-logo />
+          <span class="logo-mark shrink-0" data-dealer-logo>
+            <img [src]="logo" [alt]="dealerName()" class="own-logo" [class.own-logo-wide]="dealerSite.logoNamed()" [class.own-logo-plate]="!dealerSite.logoDark()" [class.own-logo-day]="dealerSite.logoDark()" />
+            @if (dealerSite.logoDark(); as night) { <img [src]="night" [alt]="dealerName()" class="own-logo own-logo-night" [class.own-logo-wide]="dealerSite.logoNamed()" /> }
+          </span>
         } @else if (!dealerSite.isTenant) {
           <span aria-hidden="true" data-theme-hide="prestige" class="dl-mark dl-mark-classic logo-mark h-10 w-10 shrink-0 rounded-xl shadow-md shadow-rose-950/25 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 md:h-11 md:w-11"></span>
           <span aria-hidden="true" data-theme-only="prestige" class="dl-mark dl-mark-prestige logo-mark h-10 w-10 shrink-0 rounded-xl shadow-md shadow-black/25 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 md:h-11 md:w-11"></span>
         }
+        @if (!dealerSite.logoNamed()) {
         <span class="logo-wordmark flex flex-col leading-none" [class.logo-wordmark-with-logo]="!!dealerSite.logoUrl()">
           <span class="text-base sm:text-lg md:text-xl font-bold font-display tracking-tight">{{ dealerName() }}</span>
           @if (!dealerSite.isTenant) {
             <span class="logo-tagline mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-rose-700 sm:block dark:text-rose-300">Car Sales</span>
           }
         </span>
+        }
       </a>
 
       <!-- Desktop: pill navigation (scoped for CSS — scrolled ink colors must not affect mobile drawer links) -->
@@ -41,7 +46,7 @@
               : ''
           "
         >
-          @for (item of navItems(); track item.route) {
+          @for (item of barItems(); track item.route) {
             <a
               [routerLink]="item.route"
               routerLinkActive="active"
@@ -50,6 +55,18 @@
             >
               {{ item.label }}
             </a>
+          }
+          @if (moreItems().length) {
+            <span class="relative">
+              <button type="button" (click)="toggleMore($event)" aria-haspopup="true" [attr.aria-expanded]="moreOpen()" class="nav-pill-link px-2.5 py-2 xl:px-3 text-[13px] xl:text-sm font-semibold text-stone-700 hover:text-rose-700 dark:text-slate-200 dark:hover:text-rose-300" data-more>More ▾</button>
+              @if (moreOpen()) {
+                <span class="absolute right-0 top-11 z-50 flex w-56 flex-col rounded-2xl border border-stone-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-800" data-more-list>
+                  @for (item of moreItems(); track item.route) {
+                    <a [routerLink]="item.route" class="whitespace-normal rounded-xl px-3 py-2.5 text-sm font-semibold text-stone-900 hover:bg-stone-100 dark:text-white dark:hover:bg-slate-700">{{ item.label }}</a>
+                  }
+                </span>
+              }
+            </span>
           }
         </div>
       </div>
@@ -206,7 +223,7 @@
         <div
           class="nav-pill-track flex flex-col gap-1 rounded-2xl border border-stone-200/90 bg-stone-100/95 p-1.5 dark:border-slate-600/90 dark:bg-slate-800/95"
         >
-          @for (item of navItems(); track item.route) {
+          @for (item of allItems(); track item.route) {
             <a
               [routerLink]="item.route"
               routerLinkActive="bg-white !text-rose-700 shadow-md dark:bg-slate-700 dark:!text-rose-300"

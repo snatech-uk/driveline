@@ -1,5 +1,5 @@
-:host { --ink: #141416; --muted: #5c5854; --card: #fff; --line: rgb(20 20 22 / 0.1); --gold: #a8834e; --gold-text: #7a5d34; display: block; color: var(--ink); }
-:host-context(html.dark) { --ink: #f6f3ee; --muted: #b9b3aa; --card: #1c1c21; --line: rgb(246 243 238 / 0.12); --gold: #c6a674; --gold-text: #d6ba8c; }
+:host { --ink: #141416; --muted: #5c5854; --card: #fff; --line: rgb(20 20 22 / 0.1); --gold: rgb(var(--g-a8834e, 168 131 78)); --gold-text: rgb(var(--g-7a5d34, 122 93 52)); display: block; color: var(--ink); }
+:host-context(html.dark) { --ink: #f6f3ee; --muted: #b9b3aa; --card: rgb(var(--g-1c1c21, 28 28 33)); --line: rgb(246 243 238 / 0.12); --gold: rgb(var(--g-c6a674, 198 166 116)); --gold-text: rgb(var(--g-d6ba8c, 214 186 140)); }
 .wrap { max-width: 80rem; margin: 0 auto; padding: clamp(4rem, 9vw, 7.5rem) clamp(1rem, 4vw, 4rem) 0; }
 h2 { font-family: var(--dl-font-display); font-stretch: 112%; font-weight: 700; text-transform: uppercase; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.025em; margin: 0 0 1.75rem; overflow-wrap: anywhere; }
 .gold { color: var(--gold); }
@@ -25,4 +25,4 @@ h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; margin: 0; overflow
 .place { margin: 0; font-size: 0.95rem; }
 .post { line-height: 1.5; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .dn-link, :host ::ng-deep .dn-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: auto; font-weight: 600; color: var(--gold-text); text-decoration: underline; text-underline-offset: 4px; }
-:host ::ng-deep .dn-btn { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.5rem; padding: 0 1.6rem; border-radius: 999px; background: #b8925a; color: #16161a; font-weight: 600; }
+:host ::ng-deep .dn-btn { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.5rem; padding: 0 1.6rem; border-radius: 999px; background: rgb(var(--g-b8925a, 184 146 90)); color: rgb(var(--g-on, 22 22 26)); font-weight: 600; }

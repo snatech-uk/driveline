@@ -17,6 +17,11 @@
       var dlStored = localStorage.getItem(dlChoice ? 'dlTheme' : 'dlThemePreview');
       if (dlStored === 'default' || dlStored === 'forecourt') dlTheme = dlStored;
     } catch (_) {}
+    // The dealer's own colours from the last visit (DealerContextService), so the first ones do not flash by.
+    try {
+      var dlColours = JSON.parse(localStorage.getItem('dlColours') || '{}');
+      for (var dlName in dlColours) if (/^--g-[a-z0-9]+$/.test(dlName) && /^\d+ \d+ \d+$/.test(dlColours[dlName])) document.documentElement.style.setProperty(dlName, dlColours[dlName]);
+    } catch (_) {}
     // The page is built with data-theme="prestige" (so the build keeps Prestige's styles in the
     // first-paint CSS); Classic has no data-theme. Prestige's fonts are on this site (below).
     if (dlTheme === 'default') document.documentElement.removeAttribute('data-theme');

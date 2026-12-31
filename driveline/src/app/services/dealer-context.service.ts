@@ -19,6 +19,7 @@ import { dealerSiteFrom, type DealerSite } from '../models/hub.model';
 import { firestore } from './firebase-client';
 import { LeadsService } from './leads.service';
 import { ThemeService } from './theme.service';
+import { brandColours } from '../utils/brand-colours';
 
 /** DriveLine's WhatsApp number (international format, digits only). */
 const DRIVELINE_WHATSAPP = '447423374244';
@@ -168,7 +169,15 @@ export class DealerContextService {
   readonly isTenant = environment.firestoreTenant;
 
   /** Dealer's own logo, when they have uploaded one. */
-  readonly logoUrl = computed(() => this.site()?.logoUrl ?? '');
+  readonly logoUrl = computed(() => this.site()?.logoUrl || this.own()?.brand.logo || '');
+  /** The one for dark grounds; without it the logo stands on a white plate there. */
+  readonly logoDark = computed(() => this.own()?.brand.logoDark ?? '');
+  /** The logo has the dealer's name in it, so the name is not written beside it. */
+  readonly logoNamed = computed(() => !!this.logoUrl() && (this.own()?.brand.named ?? false));
+  /** Pages the dealer made themselves. */
+  readonly ownPages = computed(() => this.own()?.pages ?? []);
+  /** The one look at SNA Hub is over, also when it could not be read. */
+  readonly ownLooked = signal(false);
   readonly homeHeadline = computed(() => this.site()?.homeHeadline.trim() || this.own()?.details.headline || '');
   readonly homeIntro = computed(() => this.site()?.homeIntro.trim() || this.own()?.details.intro || '');
   readonly financeText = computed(() => this.site()?.financeText.trim() ?? '');
@@ -270,6 +279,7 @@ export class DealerContextService {
       const own = await m.readSiteContent({ project: at.projectId, database: at.databaseId || '(default)', bucket: at.storageBucket ?? '', dealer: environment.defaultDealerSlug }, emulator, preview);
       this.previewing.set(!!preview);
       this.own.set(own);
+      this.ownColours(own.brand.main, own.brand.dark, !preview);
       const d = own.details;
       this.dealer.update((x) => x && { ...x, business: { ...x.business,
         phone: d.phone || x.business.phone, mobile: d.whatsapp || x.business.mobile, email: d.email || x.business.email,
@@ -278,9 +288,22 @@ export class DealerContextService {
       if (own.reviews) this.reviews.set(own.reviews);
       if (own.facebookPosts && feed) this.facebookPosts.set(await m.readPosts(feed));
     };
-    const start = () => setTimeout(() => void look().catch(() => undefined), 150);
+    const start = () => setTimeout(() => void look().catch(() => undefined).finally(() => this.ownLooked.set(true)), 150);
     if (this.document.readyState === 'complete') start();
     else this.document.defaultView?.addEventListener('load', start, { once: true });
+  }
+
+  /** The dealer's colours, now and (kept in this browser, set by index.html before anything is drawn) on the next page. */
+  private ownColours(main: string, dark: string, keep: boolean): void {
+    const root = this.document.documentElement;
+    for (const name of Array.from(root.style)) if (name.startsWith('--g-')) root.style.removeProperty(name);
+    const vars = brandColours(main, dark);
+    for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
+    try {
+      if (!keep) return;
+      if (Object.keys(vars).length) localStorage.setItem('dlColours', JSON.stringify(vars));
+      else localStorage.removeItem('dlColours');
+    } catch { /* no storage: the colours come a moment later each time */ }
   }
 
   /** Which dealer this address shows: `?dealer=` on localhost, else the dealer that lists this web address. */

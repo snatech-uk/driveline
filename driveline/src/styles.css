@@ -862,14 +862,14 @@ input[type='number'] {
    ===================================================================================== */
 html[data-theme='prestige'] {
   /* Gold (replaces rose): 600+ carry white text at WCAG AA */
-  --p-rose-50: 250 246 239; --p-rose-100: 243 234 219; --p-rose-200: 230 213 182; --p-rose-300: 214 186 140; --p-rose-400: 192 158 108; --p-rose-500: 168 131 78; --p-rose-600: 138 106 60; --p-rose-700: 112 86 48; --p-rose-800: 92 70 40; --p-rose-900: 72 55 32; --p-rose-950: 42 32 18;
+  --p-rose-50: var(--g-faf6ef, 250 246 239); --p-rose-100: var(--g-f3eadb, 243 234 219); --p-rose-200: var(--g-e6d5b6, 230 213 182); --p-rose-300: var(--g-d6ba8c, 214 186 140); --p-rose-400: var(--g-c09e6c, 192 158 108); --p-rose-500: var(--g-a8834e, 168 131 78); --p-rose-600: var(--g-8a6a3c, 138 106 60); --p-rose-700: var(--g-705630, 112 86 48); --p-rose-800: var(--g-5c4628, 92 70 40); --p-rose-900: var(--g-483720, 72 55 32); --p-rose-950: var(--g-2a2012, 42 32 18);
   /* Bronze (replaces orange) */
-  --p-orange-50: 251 245 238; --p-orange-100: 245 232 214; --p-orange-200: 234 208 175; --p-orange-300: 219 177 128; --p-orange-400: 196 146 92; --p-orange-500: 170 118 66; --p-orange-600: 142 96 52; --p-orange-700: 114 76 41; --p-orange-800: 92 61 33; --p-orange-900: 72 48 27; --p-orange-950: 42 27 14;
+  --p-orange-50: var(--g-fbf5ee, 251 245 238); --p-orange-100: var(--g-f5e8d6, 245 232 214); --p-orange-200: var(--g-ead0af, 234 208 175); --p-orange-300: var(--g-dbb180, 219 177 128); --p-orange-400: var(--g-c4925c, 196 146 92); --p-orange-500: var(--g-aa7642, 170 118 66); --p-orange-600: var(--g-8e6034, 142 96 52); --p-orange-700: var(--g-724c29, 114 76 41); --p-orange-800: var(--g-5c3d21, 92 61 33); --p-orange-900: var(--g-48301b, 72 48 27); --p-orange-950: var(--g-2a1b0e, 42 27 14);
   /* Warm neutrals from cream to ink (replace stone and gray) */
-  --p-stone-50: 246 243 238; --p-stone-100: 239 235 228; --p-stone-200: 226 220 210; --p-stone-300: 204 197 186; --p-stone-400: 160 154 146; --p-stone-500: 108 103 97; --p-stone-600: 84 80 76; --p-stone-700: 62 59 57; --p-stone-800: 38 37 40; --p-stone-900: 22 22 26; --p-stone-950: 14 14 17;
-  --p-gray-50: 246 243 238; --p-gray-100: 239 235 228; --p-gray-200: 226 220 210; --p-gray-300: 204 197 186; --p-gray-400: 160 154 146; --p-gray-500: 108 103 97; --p-gray-600: 84 80 76; --p-gray-700: 62 59 57; --p-gray-800: 38 37 40; --p-gray-900: 22 22 26; --p-gray-950: 14 14 17;
+  --p-stone-50: 246 243 238; --p-stone-100: 239 235 228; --p-stone-200: 226 220 210; --p-stone-300: 204 197 186; --p-stone-400: 160 154 146; --p-stone-500: 108 103 97; --p-stone-600: 84 80 76; --p-stone-700: 62 59 57; --p-stone-800: var(--g-262528, 38 37 40); --p-stone-900: var(--g-16161a, 22 22 26); --p-stone-950: var(--g-0e0e11, 14 14 17);
+  --p-gray-50: 246 243 238; --p-gray-100: 239 235 228; --p-gray-200: 226 220 210; --p-gray-300: 204 197 186; --p-gray-400: 160 154 146; --p-gray-500: 108 103 97; --p-gray-600: 84 80 76; --p-gray-700: 62 59 57; --p-gray-800: var(--g-262528, 38 37 40); --p-gray-900: var(--g-16161a, 22 22 26); --p-gray-950: var(--g-0e0e11, 14 14 17);
   /* Charcoal (replaces slate; mostly dark mode) */
-  --p-slate-50: 246 243 238; --p-slate-100: 236 232 225; --p-slate-200: 216 210 200; --p-slate-300: 188 182 172; --p-slate-400: 152 147 140; --p-slate-500: 114 110 105; --p-slate-600: 78 76 74; --p-slate-700: 54 53 57; --p-slate-800: 36 36 41; --p-slate-900: 25 25 29; --p-slate-950: 16 16 19;
+  --p-slate-50: 246 243 238; --p-slate-100: 236 232 225; --p-slate-200: 216 210 200; --p-slate-300: 188 182 172; --p-slate-400: 152 147 140; --p-slate-500: 114 110 105; --p-slate-600: 78 76 74; --p-slate-700: var(--g-363539, 54 53 57); --p-slate-800: var(--g-242429, 36 36 41); --p-slate-900: var(--g-19191d, 25 25 29); --p-slate-950: var(--g-101013, 16 16 19);
 
   --dl-font-sans: Inter, 'Inter Fallback', system-ui, sans-serif;
   --dl-font-display: Archivo, 'Archivo Fallback', system-ui, sans-serif;
@@ -882,11 +882,11 @@ html[data-theme='prestige'] {
   --dl-ink-muted-rgb: 84 80 76;
   --dl-ink-faint-rgb: 108 103 97;
   --dl-line-rgb: 226 220 210;
-  --dl-brand-rgb: 184 146 90;
-  --dl-brand-deep-rgb: 138 106 60;
-  --dl-brand-soft-rgb: 243 234 219;
-  --dl-accent-rgb: 170 118 66;
-  --dl-state-reduced-rgb: 112 86 48;
+  --dl-brand-rgb: var(--g-b8925a, 184 146 90);
+  --dl-brand-deep-rgb: var(--g-8a6a3c, 138 106 60);
+  --dl-brand-soft-rgb: var(--g-f3eadb, 243 234 219);
+  --dl-accent-rgb: var(--g-aa7642, 170 118 66);
+  --dl-state-reduced-rgb: var(--g-705630, 112 86 48);
   --dl-state-sold-rgb: 20 20 22;
   --dl-radius-md: 1.25rem;
   --dl-radius-lg: 1.5rem;
@@ -895,28 +895,28 @@ html[data-theme='prestige'] {
 
   --dl-surface: rgb(246 243 238);
   --dl-surface-warm: #efebe4;
-  --dl-accent-deep: #8e6034;
-  --dl-glow-rose: rgb(184 146 90 / 0.16);
-  --dl-gradient-brand: linear-gradient(135deg, #c3a06c 0%, #b8925a 100%);
-  --dl-gradient-hero: linear-gradient(125deg, #0e0e11 0%, #1b1a1f 55%, #2b2318 100%);
-  --dl-gradient-banner: linear-gradient(105deg, #16161a 0%, #2b2318 60%, #8e6c3e 100%);
+  --dl-accent-deep: rgb(var(--g-8e6034, 142 96 52));
+  --dl-glow-rose: rgb(var(--g-b8925a, 184 146 90) / 0.16);
+  --dl-gradient-brand: linear-gradient(135deg, rgb(var(--g-c3a06c, 195 160 108)) 0%, rgb(var(--g-b8925a, 184 146 90)) 100%);
+  --dl-gradient-hero: linear-gradient(125deg, rgb(var(--g-0e0e11, 14 14 17)) 0%, rgb(var(--g-1b1a1f, 27 26 31)) 55%, rgb(var(--g-2b2318, 43 35 24)) 100%);
+  --dl-gradient-banner: linear-gradient(105deg, rgb(var(--g-16161a, 22 22 26)) 0%, rgb(var(--g-2b2318, 43 35 24)) 60%, rgb(var(--g-8e6c3e, 142 108 62)) 100%);
 }
 
 html.dark[data-theme='prestige'] {
-  --dl-surface-rgb: 16 16 19;
+  --dl-surface-rgb: var(--g-101013, 16 16 19);
   --dl-surface-raised-rgb: 36 36 41;
   --dl-surface-sunken-rgb: 25 25 29;
   --dl-ink-rgb: 246 243 238;
   --dl-ink-muted-rgb: 216 210 200;
   --dl-ink-faint-rgb: 160 154 146;
   --dl-line-rgb: 54 53 57;
-  --dl-brand-rgb: 198 166 116;
-  --dl-brand-deep-rgb: 184 146 90;
-  --dl-brand-soft-rgb: 42 32 18;
-  --dl-state-reduced-rgb: 138 106 60;
+  --dl-brand-rgb: var(--g-c6a674, 198 166 116);
+  --dl-brand-deep-rgb: var(--g-b8925a, 184 146 90);
+  --dl-brand-soft-rgb: var(--g-2a2012, 42 32 18);
+  --dl-state-reduced-rgb: var(--g-8a6a3c, 138 106 60);
   --dl-state-sold-rgb: 246 243 238;
-  --dl-surface: #101013;
-  --dl-surface-warm: #19191d;
+  --dl-surface: rgb(var(--g-101013, 16 16 19));
+  --dl-surface-warm: rgb(var(--g-19191d, 25 25 29));
 }
 
 /* Fonts: wide display face for headings, Inter for text, mono for small labels.
@@ -943,11 +943,11 @@ html[data-theme='prestige'] *:is(.tool-kicker, .kicker, .uppercase.tracking-wide
 html[data-theme='prestige'] .title-accent { color: rgb(var(--p-rose-500)); }
 html.dark[data-theme='prestige'] .title-accent { color: rgb(var(--dl-brand-rgb)); }
 html[data-theme='prestige'] .page-title .title-accent,
-html[data-theme='prestige'] .home-hero-title .title-accent { color: #d6ba8c; }
+html[data-theme='prestige'] .home-hero-title .title-accent { color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige'] .gradient-text {
   background: none;
-  -webkit-text-fill-color: #d6ba8c;
-  color: #d6ba8c;
+  -webkit-text-fill-color: rgb(var(--g-d6ba8c, 214 186 140));
+  color: rgb(var(--g-d6ba8c, 214 186 140));
 }
 html[data-theme='prestige'] .section-title::after {
   width: 3rem;
@@ -968,18 +968,18 @@ html[data-theme='prestige'] *:is(.btn-primary, .btn-secondary, .btn-outline, .bt
 }
 html[data-theme='prestige'] .btn-primary,
 html[data-theme='prestige'] .btn-primary:hover {
-  background: rgb(var(--dl-brand-rgb));
-  color: #16161a;
-  box-shadow: 0 10px 24px -12px rgb(120 90 40 / 0.55);
+  background: rgb(var(--g-b8925a, var(--dl-brand-rgb)));
+  color: rgb(var(--g-on, 22 22 26));
+  box-shadow: 0 10px 24px -12px rgb(var(--g-785a28, 120 90 40) / 0.55);
 }
-html[data-theme='prestige'] .btn-primary:hover { background: #c6a674; }
+html[data-theme='prestige'] .btn-primary:hover { background: rgb(var(--g-hover, 198 166 116)); }
 html[data-theme='prestige'] .btn-accent,
 html[data-theme='prestige'] .btn-accent:hover {
-  background: #16161a;
+  background: rgb(var(--g-16161a, 22 22 26));
   color: #f6f3ee;
   box-shadow: none;
 }
-html.dark[data-theme='prestige'] .btn-accent { background: #f6f3ee; color: #16161a; }
+html.dark[data-theme='prestige'] .btn-accent { background: #f6f3ee; color: rgb(var(--g-16161a, 22 22 26)); }
 html[data-theme='prestige'] .btn-outline {
   border: 1.5px solid currentColor;
   color: rgb(var(--dl-ink-rgb));
@@ -987,8 +987,8 @@ html[data-theme='prestige'] .btn-outline {
 html[data-theme='prestige'] .btn-outline:hover { background: rgb(var(--dl-ink-rgb)); color: rgb(var(--dl-surface-rgb)); }
 html[data-theme='prestige'] .btn-action-accent,
 html[data-theme='prestige'] .btn-action-accent:hover {
-  background: #16161a;
-  border-color: #16161a;
+  background: rgb(var(--g-16161a, 22 22 26));
+  border-color: rgb(var(--g-16161a, 22 22 26));
   box-shadow: none;
 }
 
@@ -1005,9 +1005,9 @@ html[data-theme='prestige'] .header-glow-line { opacity: 0 !important; }
 
 /* Page banners and hero: charcoal with a soft gold light instead of rose */
 html[data-theme='prestige'] .page-header::before {
-  background: radial-gradient(ellipse 80% 60% at 20% 0%, rgb(184 146 90 / 0.18), transparent 60%);
+  background: radial-gradient(ellipse 80% 60% at 20% 0%, rgb(var(--g-b8925a, 184 146 90) / 0.18), transparent 60%);
 }
-html[data-theme='prestige'] .page-header-breadcrumb { color: #d6ba8c; }
+html[data-theme='prestige'] .page-header-breadcrumb { color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige'] .page-header-subtitle { color: rgb(246 243 238 / 0.85); }
 
 /* Dark-mode text fixes follow the theme palette (identical values in Default) */
@@ -1020,6 +1020,16 @@ html.dark[data-theme='prestige'] .text-orange-700 { color: rgb(var(--p-orange-30
    sits behind its theme's selector because the first-paint CSS does not hide the other theme's
    mark yet (the prerendered page has no data-theme). */
 .dl-mark { background: center / contain no-repeat; }
+/* The dealer's own logo: on a dark ground their second one, or else the first on a white plate. */
+.own-logo { display: block; height: 2.5rem; width: auto; max-width: 9rem; object-fit: contain; }
+.own-logo-wide { max-width: 12.5rem; }
+@media (max-width: 639px) { .own-logo-wide { max-width: 8.5rem; } }
+span.logo-mark[data-dealer-logo] { box-shadow: none; }
+/* A phone's header lies over the dark photo at the top of the home page. */
+@media (max-width: 1023px) { html:not(.dark)[data-theme='prestige']:is(.prestige-over-film, :has(.prestige-boot)) .header-shell .own-logo { background: #fff; padding: 0.3rem 0.5rem; border-radius: 0.5rem; } }
+.own-logo-night, html.dark .own-logo-day { display: none; }
+html.dark .own-logo-night { display: block; }
+.own-logo-on-dark, html.dark .own-logo-plate { background: #fff; padding: 0.3rem 0.5rem; border-radius: 0.5rem; }
 html:not([data-theme='prestige']) .dl-mark-classic { background-image: url('/brand/driveline-mark.svg'); }
 html[data-theme='prestige'] .dl-mark-prestige { background-image: url('/brand/driveline-mark-prestige.svg'); }
 
@@ -1039,7 +1049,7 @@ html[data-theme='prestige'] .home-hero-stats > a:not(.btn-primary) {
 
 /* Stage shown while a Prestige-only page loads (never visible in Default): cream in light mode,
    charcoal in dark mode, like the hero it stands in for */
-.prestige-boot { min-height: 100svh; margin-top: -4rem; background: #0e0e11; }
+.prestige-boot { min-height: 100svh; margin-top: -4rem; background: rgb(var(--g-0e0e11, 14 14 17)); }
 html:not(.dark) .prestige-boot { background: #ebe4d7; }
 @media (min-width: 768px) { .prestige-boot { margin-top: -5rem; } }
 
@@ -1055,7 +1065,7 @@ html[data-theme='prestige']:is(.prestige-over-film, :has(.prestige-boot)) .heade
 html.dark[data-theme='prestige']:is(.prestige-over-film, :has(.prestige-boot)) .header-shell .nav-pill-link.active { background: rgb(246 243 238 / 0.14) !important; }
 html.dark[data-theme='prestige']:is(.prestige-over-film, :has(.prestige-boot)) .header-shell button[aria-label='Toggle menu'] { background: rgb(246 243 238 / 0.12); border-color: rgb(246 243 238 / 0.25); color: #f6f3ee; }
 html.dark[data-theme='prestige']:is(.prestige-over-film, :has(.prestige-boot)) .header-shell :is([data-theme-picker] > button, a[href='/saved'], button[aria-label*='mode']) { color: rgb(246 243 238 / 0.85); }
-html.dark[data-theme='prestige']:is(.prestige-over-film, :has(.prestige-boot)) .header-shell .logo-tagline { color: #d6ba8c; }
+html.dark[data-theme='prestige']:is(.prestige-over-film, :has(.prestige-boot)) .header-shell .logo-tagline { color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige']:is(.prestige-over-film, :has(.prestige-boot)) .header-shell .logo-wordmark { background: transparent !important; border-color: transparent !important; }
 
 /* Prestige footer: the name as a giant outline across the top (replaces the thin rose line) */
@@ -1100,27 +1110,27 @@ html[data-theme='prestige'] app-vehicle-card .card-media { border-radius: 0.95re
 html[data-theme='prestige'] app-vehicle-card .card > .p-5 { padding: 0.95rem 0.6rem 0.5rem; }
 html[data-theme='prestige'] app-vehicle-card .badge {
   background: rgb(255 255 255 / 0.94) !important;
-  color: #16161a !important;
+  color: rgb(var(--g-16161a, 22 22 26)) !important;
   font-family: var(--dl-font-mono);
   font-weight: 500;
   letter-spacing: 0.1em;
   box-shadow: none;
 }
-html[data-theme='prestige'] app-vehicle-card .badge-reduced { background: #b8925a !important; }
-html[data-theme='prestige'] app-vehicle-card .badge-sold { background: #16161a !important; color: #f6f3ee !important; }
+html[data-theme='prestige'] app-vehicle-card .badge-reduced { background: rgb(var(--g-b8925a, 184 146 90)) !important; color: rgb(var(--g-on, 22 22 26)) !important; }
+html[data-theme='prestige'] app-vehicle-card .badge-sold { background: rgb(var(--g-16161a, 22 22 26)) !important; color: #f6f3ee !important; }
 html[data-theme='prestige'] app-vehicle-card .badge-reserved { background: rgb(var(--dl-state-reserved-rgb)) !important; color: #451a03 !important; }
 html[data-theme='prestige'] app-vehicle-card .text-\[26px\] { font-family: var(--dl-font-display); font-size: 1.45rem; }
 html[data-theme='prestige'] app-vehicle-card a[data-vehicle-card-cta].flex-1 {
   border-radius: 999px;
-  background: #16161a;
+  background: rgb(var(--g-16161a, 22 22 26));
   color: #f6f3ee;
   font-family: var(--dl-font-display);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-html[data-theme='prestige'] app-vehicle-card a[data-vehicle-card-cta].flex-1:hover { background: #b8925a; color: #16161a; }
-html.dark[data-theme='prestige'] app-vehicle-card a[data-vehicle-card-cta].flex-1 { background: #f6f3ee; color: #16161a; }
+html[data-theme='prestige'] app-vehicle-card a[data-vehicle-card-cta].flex-1:hover { background: rgb(var(--g-b8925a, 184 146 90)); color: rgb(var(--g-on, 22 22 26)); }
+html.dark[data-theme='prestige'] app-vehicle-card a[data-vehicle-card-cta].flex-1 { background: #f6f3ee; color: rgb(var(--g-16161a, 22 22 26)); }
 html[data-theme='prestige'] app-vehicle-card :is(button, a)[data-vehicle-card-cta]:not(.flex-1) { border-radius: 999px; }
 
 /* ---- Page banners: charcoal stage with the outlined name ----
@@ -1147,13 +1157,13 @@ html[data-theme='prestige'] .page-header > * { position: relative; z-index: 1; }
    at a glance (Saeed, 3 Dec 2026). The banners' own classes (text-white, text-rose-200/100) are
    written for a dark banner, so they are turned round here. */
 html[data-theme='prestige']:not(.dark) .page-header { background: linear-gradient(105deg, #e8e1d4 0%, #f1ece3 58%, #ecdfc8 100%); color: rgb(20 20 22); }
-html[data-theme='prestige']:not(.dark) .page-header::before { background: radial-gradient(ellipse 80% 60% at 20% 0%, rgb(184 146 90 / 0.24), transparent 60%); }
+html[data-theme='prestige']:not(.dark) .page-header::before { background: radial-gradient(ellipse 80% 60% at 20% 0%, rgb(var(--g-b8925a, 184 146 90) / 0.24), transparent 60%); }
 html[data-theme='prestige']:not(.dark) .page-header::after { -webkit-text-stroke-color: rgb(20 20 22 / 0.08); }
 html[data-theme='prestige']:not(.dark) .page-header :is(.text-white, .page-title, .theme-title) { color: rgb(20 20 22); }
-html[data-theme='prestige']:not(.dark) .page-header :is(.page-header-breadcrumb, .text-rose-200) { color: #6f5530; }
+html[data-theme='prestige']:not(.dark) .page-header :is(.page-header-breadcrumb, .text-rose-200) { color: rgb(var(--g-6f5530, 111 85 48)); }
 html[data-theme='prestige']:not(.dark) .page-header :is(.page-header-breadcrumb, .text-rose-200) a:hover { color: rgb(20 20 22); }
 html[data-theme='prestige']:not(.dark) .page-header :is(.page-header-subtitle, [class*='text-rose-100']) { color: rgb(84 80 76); }
-html[data-theme='prestige']:not(.dark) .page-header .title-accent { color: #94703d; }
+html[data-theme='prestige']:not(.dark) .page-header .title-accent { color: rgb(var(--g-94703d, 148 112 61)); }
 @media (min-width: 1024px) {
   html[data-theme='prestige'] .page-header :is(.page-title, .theme-title) { font-size: 3.5rem; }
 }
@@ -1174,7 +1184,7 @@ html[data-theme='prestige'] .form-label {
 }
 
 /* ---- Car page: dark band behind breadcrumbs and gallery ---- */
-html[data-theme='prestige'] .vd-crumbs { background: #16161a; border-color: transparent; }
+html[data-theme='prestige'] .vd-crumbs { background: rgb(var(--g-16161a, 22 22 26)); border-color: transparent; }
 html[data-theme='prestige'] .vd-crumbs :is(a, svg) { color: rgb(246 243 238 / 0.66); }
 html[data-theme='prestige'] .vd-crumbs span { color: #f6f3ee; }
 /* The band runs edge to edge: border-image paints past the sides and clips nothing inside.
@@ -1185,8 +1195,8 @@ html[data-theme='prestige'] app-vehicle-gallery {
   position: relative;
   margin-top: -1.5rem;
   padding: 0.25rem 0 1.75rem;
-  background: #16161a;
-  border-image: linear-gradient(#16161a, #16161a) fill 0 / 0 / 0 100vw;
+  background: rgb(var(--g-16161a, 22 22 26));
+  border-image: linear-gradient(rgb(var(--g-16161a, 22 22 26)), rgb(var(--g-16161a, 22 22 26))) fill 0 / 0 / 0 100vw;
 }
 @media (min-width: 1024px) { html[data-theme='prestige'] app-vehicle-gallery { margin-top: -2rem; } }
 /* Light mode: the band is sand, with dark breadcrumbs and photo tabs (charcoal stays for dark mode) */
@@ -1204,35 +1214,35 @@ html[data-theme='prestige'] app-vehicle-gallery .photo-tab {
   text-transform: uppercase;
 }
 html[data-theme='prestige']:not(.dark) app-vehicle-gallery .photo-tab { border-color: rgb(20 20 22 / 0.28); color: rgb(20 20 22); }
-html[data-theme='prestige'] app-vehicle-gallery .photo-tab.active { background: #b8925a; border-color: #b8925a; color: #16161a; }
+html[data-theme='prestige'] app-vehicle-gallery .photo-tab.active { background: rgb(var(--g-b8925a, 184 146 90)); border-color: rgb(var(--g-b8925a, 184 146 90)); color: rgb(var(--g-on, 22 22 26)); }
 html[data-theme='prestige'] app-vehicle-gallery .photo-tab-count { color: inherit; opacity: 0.75; }
 html[data-theme='prestige'] app-vehicle-gallery .photo-tab.active .photo-tab-count { opacity: 1; }
 
 /* ---- Car page: the price card becomes a dark panel (light mode; dark mode already is) ---- */
 html[data-theme='prestige']:not(.dark) .price-card {
-  background: #16161a;
-  border-color: #16161a;
+  background: rgb(var(--g-16161a, 22 22 26));
+  border-color: rgb(var(--g-16161a, 22 22 26));
   border-radius: 1.5rem;
   color: #f6f3ee;
   box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.55);
   /* Inside the panel the neutral scale flips: grey text turns light, pale fills turn dark */
-  --p-gray-900: 246 243 238; --p-gray-800: 236 232 225; --p-gray-700: 216 210 200; --p-gray-600: 188 182 172; --p-gray-500: 160 154 146;
+  --p-gray-900: var(--g-f6f3ee, 246 243 238); --p-gray-800: var(--g-ece8e1, 236 232 225); --p-gray-700: 216 210 200; --p-gray-600: 188 182 172; --p-gray-500: 160 154 146;
   --p-gray-200: 54 53 57; --p-gray-100: 46 45 50; --p-gray-50: 36 36 41;
-  --p-stone-900: 246 243 238; --p-stone-800: 236 232 225; --p-stone-700: 216 210 200; --p-stone-600: 188 182 172; --p-stone-500: 160 154 146;
+  --p-stone-900: var(--g-f6f3ee, 246 243 238); --p-stone-800: var(--g-ece8e1, 236 232 225); --p-stone-700: 216 210 200; --p-stone-600: 188 182 172; --p-stone-500: 160 154 146;
   --p-stone-300: 78 76 74; --p-stone-200: 54 53 57; --p-stone-100: 46 45 50; --p-stone-50: 36 36 41;
-  --dl-state-reduced-rgb: 214 186 140;
+  --dl-state-reduced-rgb: var(--g-d6ba8c, 214 186 140);
 }
-html[data-theme='prestige']:not(.dark) .price-card .badge-reduced { color: #16161a; }
+html[data-theme='prestige']:not(.dark) .price-card .badge-reduced { color: rgb(var(--g-16161a, 22 22 26)); }
 html[data-theme='prestige']:not(.dark) .price-card :is(.text-emerald-800, .text-emerald-700) { color: #6ee7b7; }
 html[data-theme='prestige']:not(.dark) .price-card .text-green-800 { color: #86efac; }
-html[data-theme='prestige']:not(.dark) .price-card :is(.text-rose-700, .util-btn.is-on) { color: #d6ba8c; }
-html[data-theme='prestige']:not(.dark) .price-card a[href^='tel:'] { background: #f6f3ee; color: #16161a; }
+html[data-theme='prestige']:not(.dark) .price-card :is(.text-rose-700, .util-btn.is-on) { color: rgb(var(--g-d6ba8c, 214 186 140)); }
+html[data-theme='prestige']:not(.dark) .price-card a[href^='tel:'] { background: #f6f3ee; color: rgb(var(--g-16161a, 22 22 26)); }
 html[data-theme='prestige']:not(.dark) .price-card .action-tile {
   background: rgb(246 243 238 / 0.06);
   border-color: rgb(246 243 238 / 0.16);
   color: #f6f3ee;
 }
-html[data-theme='prestige']:not(.dark) .price-card .action-tile:hover { border-color: #b8925a; color: #d6ba8c; }
+html[data-theme='prestige']:not(.dark) .price-card .action-tile:hover { border-color: rgb(var(--g-b8925a, 184 146 90)); color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige']:not(.dark) .price-card .btn-outline { color: #f6f3ee; }
 html[data-theme='prestige'] .price-card h1 { font-family: var(--dl-font-display); font-stretch: 108%; font-size: 1.5rem; letter-spacing: -0.01em; }
 html[data-theme='prestige'] .price-card .text-3xl { font-family: var(--dl-font-display); font-size: 2.4rem; }
@@ -1274,22 +1284,22 @@ html[data-theme='prestige'] .tcard::before {
   font-size: 5.5rem;
   font-weight: 800;
   line-height: 1;
-  color: #b8925a;
+  color: rgb(var(--g-b8925a, 184 146 90));
   opacity: 0.5;
   pointer-events: none;
 }
-html[data-theme='prestige'] .tcard-stars svg { width: 0.85rem; height: 0.85rem; color: #b8925a; }
+html[data-theme='prestige'] .tcard-stars svg { width: 0.85rem; height: 0.85rem; color: rgb(var(--g-b8925a, 184 146 90)); }
 html[data-theme='prestige'] .tcard-title { max-width: 80%; font-family: var(--dl-font-display); font-stretch: 108%; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.01em; }
 html[data-theme='prestige'] .tcard-body { font-size: 0.95rem; line-height: 1.75; }
 html[data-theme='prestige'] .tcard-foot { border-top-color: rgb(226 220 210); }
 html[data-theme='prestige'] .tcard-foot .font-semibold { font-family: var(--dl-font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
-html[data-theme='prestige'] .tcard-avatar { background: #16161a; color: #d6ba8c; }
+html[data-theme='prestige'] .tcard-avatar { background: rgb(var(--g-16161a, 22 22 26)); color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html.dark[data-theme='prestige'] .tcard { border-color: rgb(var(--dl-line-rgb)); }
-html.dark[data-theme='prestige'] .tcard-avatar { background: #b8925a; color: #16161a; }
+html.dark[data-theme='prestige'] .tcard-avatar { background: rgb(var(--g-b8925a, 184 146 90)); color: rgb(var(--g-on, 22 22 26)); }
 
 /* FAQ: a numbered index with hairlines instead of boxed rows */
-html[data-theme='prestige'] .faq-group-title { font-family: var(--dl-font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #7a5c30; }
-html.dark[data-theme='prestige'] .faq-group-title { color: #d6ba8c; }
+html[data-theme='prestige'] .faq-group-title { font-family: var(--dl-font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--g-7a5c30, 122 92 48)); }
+html.dark[data-theme='prestige'] .faq-group-title { color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige'] .faq-group {
   counter-reset: faq;
   overflow: visible;
@@ -1314,27 +1324,27 @@ html[data-theme='prestige'] .faq-item > summary::before {
   font-family: var(--dl-font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  color: #7a5c30;
+  color: rgb(var(--g-7a5c30, 122 92 48));
 }
-html.dark[data-theme='prestige'] .faq-item > summary::before { color: #d6ba8c; }
+html.dark[data-theme='prestige'] .faq-item > summary::before { color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige'] .faq-item > summary svg {
   margin-left: auto;
   width: 1.75rem;
   height: 1.75rem;
   padding: 0.3rem;
-  border: 1px solid rgb(184 146 90 / 0.7);
+  border: 1px solid rgb(var(--g-b8925a, 184 146 90) / 0.7);
   border-radius: 999px;
-  color: #8a6a3a;
+  color: rgb(var(--g-8a6a3a, 138 106 58));
 }
-html[data-theme='prestige'] .faq-item[open] > summary svg { background: #b8925a; border-color: #b8925a; color: #16161a; }
+html[data-theme='prestige'] .faq-item[open] > summary svg { background: rgb(var(--g-b8925a, 184 146 90)); border-color: rgb(var(--g-b8925a, 184 146 90)); color: rgb(var(--g-on, 22 22 26)); }
 html[data-theme='prestige'] .faq-item > div { padding: 0 0 1.4rem 2.85rem; }
 
 /* Finance: charcoal result tiles with gold figures; the three products numbered 01-03 */
 html[data-theme='prestige'] .fin-calc { border-radius: 1.5rem; border-color: rgb(226 220 210); }
-html[data-theme='prestige'] .fin-tile { padding: 1.1rem 1rem 1.2rem; border: 0; border-top: 2px solid #b8925a; border-radius: 0; background: transparent; text-align: left; }
-html[data-theme='prestige'] .fin-tile > p:first-child { font-family: var(--dl-font-mono); font-weight: 500; letter-spacing: 0.14em; color: #7a5c30; }
+html[data-theme='prestige'] .fin-tile { padding: 1.1rem 1rem 1.2rem; border: 0; border-top: 2px solid rgb(var(--g-b8925a, 184 146 90)); border-radius: 0; background: transparent; text-align: left; }
+html[data-theme='prestige'] .fin-tile > p:first-child { font-family: var(--dl-font-mono); font-weight: 500; letter-spacing: 0.14em; color: rgb(var(--g-7a5c30, 122 92 48)); }
 html[data-theme='prestige'] .fin-tile > p:nth-child(2) { font-family: var(--dl-font-display); font-stretch: 110%; font-size: 2.3rem; color: rgb(var(--dl-ink-rgb)); }
-html.dark[data-theme='prestige'] .fin-tile > p:first-child { color: #d6ba8c; }
+html.dark[data-theme='prestige'] .fin-tile > p:first-child { color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige'] :has(> .fin-type) { counter-reset: fin; }
 html[data-theme='prestige'] .fin-type { counter-increment: fin; border-radius: 1.25rem; border-color: rgb(226 220 210); }
 html[data-theme='prestige'] .fin-type .text-4xl { font-size: 0; line-height: 1; }
@@ -1344,13 +1354,13 @@ html[data-theme='prestige'] .fin-type .text-4xl::before {
   font-size: 2.75rem;
   font-weight: 800;
   color: transparent;
-  -webkit-text-stroke: 1.5px #b8925a;
+  -webkit-text-stroke: 1.5px rgb(var(--g-b8925a, 184 146 90));
 }
 html[data-theme='prestige'] .fin-type h3 { font-family: var(--dl-font-display); font-stretch: 106%; text-transform: uppercase; font-size: 1.1rem; }
 
 /* Reviews summary: gold bars and stars */
-html[data-theme='prestige'] .reviews-summary :is(.text-yellow-400) { color: #b8925a; }
-html[data-theme='prestige'] .reviews-summary .bg-yellow-400 { background: #b8925a; }
+html[data-theme='prestige'] .reviews-summary :is(.text-yellow-400) { color: rgb(var(--g-b8925a, 184 146 90)); }
+html[data-theme='prestige'] .reviews-summary .bg-yellow-400 { background: rgb(var(--g-b8925a, 184 146 90)); }
 html[data-theme='prestige'] .reviews-summary .text-6xl { font-stretch: 112%; }
 
 /* Contact: an address-book list with hairlines and gold ring icons */
@@ -1362,16 +1372,16 @@ html[data-theme='prestige'] .contact-card {
   background: transparent;
   box-shadow: none;
 }
-html[data-theme='prestige'] .contact-icon { border: 1px solid #b8925a; border-radius: 999px; background: transparent; }
-html[data-theme='prestige'] .contact-icon svg { color: #8a6a3a; }
-html.dark[data-theme='prestige'] .contact-icon svg { color: #d6ba8c; }
+html[data-theme='prestige'] .contact-icon { border: 1px solid rgb(var(--g-b8925a, 184 146 90)); border-radius: 999px; background: transparent; }
+html[data-theme='prestige'] .contact-icon svg { color: rgb(var(--g-8a6a3a, 138 106 58)); }
+html.dark[data-theme='prestige'] .contact-icon svg { color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige'] .contact-card :is(h2, h3) { font-family: var(--dl-font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
 
 /* Enquiry forms: rounder panel, heading in the wide display face over a gold rule */
 html[data-theme='prestige'] .form-panel { border-radius: 1.5rem; border-color: rgb(226 220 210); }
 html[data-theme='prestige'] .form-panel > :is(h2, h3):first-child {
   padding-bottom: 0.9rem;
-  border-bottom: 1px solid #b8925a;
+  border-bottom: 1px solid rgb(var(--g-b8925a, 184 146 90));
   font-family: var(--dl-font-display);
   font-stretch: 108%;
   font-size: 1.35rem;
@@ -1388,15 +1398,15 @@ html[data-theme='prestige'] .px-step {
   font-family: var(--dl-font-mono);
   font-weight: 500;
 }
-html[data-theme='prestige'] .px-step.bg-rose-500 { border-color: #b8925a; background: #16161a !important; color: #d6ba8c !important; box-shadow: 0 0 0 4px rgb(184 146 90 / 0.18); }
+html[data-theme='prestige'] .px-step.bg-rose-500 { border-color: rgb(var(--g-b8925a, 184 146 90)); background: rgb(var(--g-16161a, 22 22 26)) !important; color: rgb(var(--g-d6ba8c, 214 186 140)) !important; box-shadow: 0 0 0 4px rgb(var(--g-b8925a, 184 146 90) / 0.18); }
 html[data-theme='prestige'] .px-bar { height: 1px; background: rgb(var(--dl-ink-rgb) / 0.2) !important; }
-html[data-theme='prestige'] .px-bar.bg-rose-500 { background: #b8925a !important; }
+html[data-theme='prestige'] .px-bar.bg-rose-500 { background: rgb(var(--g-b8925a, 184 146 90)) !important; }
 
 /* MOT check: what-you-get as a numbered index */
 html[data-theme='prestige'] :has(> .vc-feature) { counter-reset: vcf; }
 html[data-theme='prestige'] .vc-feature { counter-increment: vcf; border-radius: 0; border-width: 1px 0 0; border-color: rgb(var(--dl-ink-rgb) / 0.85); background: transparent; box-shadow: none; }
-html[data-theme='prestige'] .vc-feature::before { content: counter(vcf, decimal-leading-zero); display: block; margin-bottom: 0.6rem; font-family: var(--dl-font-mono); font-size: 0.75rem; color: #7a5c30; }
-html.dark[data-theme='prestige'] .vc-feature::before { color: #d6ba8c; }
+html[data-theme='prestige'] .vc-feature::before { content: counter(vcf, decimal-leading-zero); display: block; margin-bottom: 0.6rem; font-family: var(--dl-font-mono); font-size: 0.75rem; color: rgb(var(--g-7a5c30, 122 92 48)); }
+html.dark[data-theme='prestige'] .vc-feature::before { color: rgb(var(--g-d6ba8c, 214 186 140)); }
 html[data-theme='prestige'] .vc-feature h2 { font-family: var(--dl-font-display); font-stretch: 106%; text-transform: uppercase; }
 
 /* Car page: key facts as one hairline ruled strip, mono labels and wide figures */
@@ -1410,7 +1420,7 @@ html[data-theme='prestige'] .key-fact {
 @media (min-width: 1024px) {
   html[data-theme='prestige'] .key-facts { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
 }
-html[data-theme='prestige'] .key-fact svg { color: #b8925a; }
+html[data-theme='prestige'] .key-fact svg { color: rgb(var(--g-b8925a, 184 146 90)); }
 html[data-theme='prestige'] .key-fact .uppercase { font-family: var(--dl-font-mono); font-size: 0.65rem; letter-spacing: 0.12em; }
 html[data-theme='prestige'] .key-fact .font-semibold { font-family: var(--dl-font-display); font-stretch: 104%; font-size: 0.95rem; }
 

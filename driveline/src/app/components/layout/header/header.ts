@@ -59,6 +59,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
       .map((i) => ({ ...i, label: this.dealerSite.ownText('menu.' + i.route.slice(1), i.label) }));
   });
 
+  /** The dealer's own pages for the menu. More than eight in all does not fit: the rest go under "More". */
+  private readonly ownItems = computed(() => this.dealerSite.ownPages().filter((p) => p.place === 'menu').map((p) => ({ label: p.label, route: '/page/' + p.slug })));
+  readonly allItems = computed(() => [...this.navItems(), ...this.ownItems()]);
+  readonly barItems = computed(() => (this.allItems().length > 8 ? this.allItems().slice(0, this.navItems().length) : this.allItems()));
+  readonly moreItems = computed(() => this.allItems().slice(this.barItems().length));
+  moreOpen = signal(false);
+
+  toggleMore(event: Event) {
+    event.stopPropagation();
+    this.moreOpen.update((v) => !v);
+  }
+
   private scrollCleanup: (() => void) | null = null;
 
   ngOnInit() {
@@ -106,6 +118,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   @HostListener('document:keydown.escape')
   closeThemeMenu() {
     this.themeMenuOpen.set(false);
+    this.moreOpen.set(false);
   }
 
   toggleDarkMode() {

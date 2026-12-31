@@ -48,6 +48,8 @@ export const serverRoutes: ServerRoute[] = [
       { page: 'sitemap' },
     ],
   },
+  // The dealer's own pages come from SNA Hub in the browser (scripts/own-pages.mjs gives each its own file).
+  { path: 'page/:slug', renderMode: RenderMode.Client },
   // Staff area: rendered in the browser only (sign-in state, live data).
   { path: 'hub', renderMode: RenderMode.Client },
   { path: 'hub/**', renderMode: RenderMode.Client },

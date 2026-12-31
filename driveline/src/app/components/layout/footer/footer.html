@@ -6,12 +6,12 @@
       <div class="lg:col-span-3">
         <a routerLink="/" class="flex items-center gap-2 mb-3">
           @if (dealerSite.logoUrl(); as logo) {
-            <img [src]="logo" [alt]="dealerName()" class="logo-mark h-10 max-w-[9rem] shrink-0 rounded-lg object-contain md:h-11" data-dealer-logo />
+            <span class="logo-mark shrink-0" data-dealer-logo><img [src]="dealerSite.logoDark() || logo" [alt]="dealerName()" class="own-logo" [class.own-logo-wide]="dealerSite.logoNamed()" [class.own-logo-on-dark]="!dealerSite.logoDark()" /></span>
           } @else if (!dealerSite.isTenant) {
             <span aria-hidden="true" data-theme-hide="prestige" class="dl-mark dl-mark-classic h-10 w-10 shrink-0 rounded-xl ring-1 ring-white/10"></span>
             <span aria-hidden="true" data-theme-only="prestige" class="dl-mark dl-mark-prestige h-10 w-10 shrink-0 rounded-xl ring-1 ring-white/10"></span>
           }
-          <span class="text-lg font-bold font-display text-white">{{ dealerName() }}</span>
+          @if (!dealerSite.logoNamed()) { <span class="text-lg font-bold font-display text-white">{{ dealerName() }}</span> }
         </a>
         <p class="text-gray-500 text-xs leading-relaxed mb-4">
           {{ dealerSite.ownText('footer.tagline', business.tagline) }}

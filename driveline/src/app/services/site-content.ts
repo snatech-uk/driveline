@@ -21,11 +21,17 @@ export interface OwnDetails {
 }
 export interface OwnFaqGroup { title: string; items: { q: string; a: string }[] }
 export interface OwnPartner { id: string; name: string; url: string; logoSrc: string }
+/** A page the dealer made themselves, from ready-made blocks: /page/<slug>/. */
+export interface OwnBlock { kind: 'text' | 'picture' | 'button' | 'questions'; title: string; text: string; image: string; alt: string; button: string; link: string; items: { q: string; a: string }[] }
+export interface OwnPage { slug: string; title: string; lead: string; label: string; place: 'menu' | 'footer' | 'none'; description: string; blocks: OwnBlock[] }
+/** The dealer's own logo (and one for dark grounds), whether it has the name in it, and their two colours. */
+export interface OwnBrand { logo: string; logoDark: string; named: boolean; main: string; dark: string }
 export interface SiteContent {
   items: SiteItem[]; details: OwnDetails; facebookPosts: boolean;
   /** Words and pictures by place (the `own` pipe); a list left as built is null. */
   texts: Record<string, string>; hidden: string[]; faqs: OwnFaqGroup[] | null; reviews: Review[] | null; partners: OwnPartner[] | null;
   address: BusinessInfo['address'] | null;
+  pages: OwnPage[]; brand: OwnBrand;
 }
 export interface FacebookPost { id: string; date: string; title: string; video: boolean; link: string; image: string }
 
@@ -82,9 +88,25 @@ export function siteContentFrom(raw: unknown, today: string, pictures: RegExp): 
     const key = str(t['key'], 120); const value = key.endsWith('.photo') ? pic(t['value']) : str(t['value'], 3000);
     return key && value ? [[key, value]] : [];
   }));
+  const colour = (v: unknown) => (/^#[0-9a-f]{6}$/i.test(str(v, 7)) ? str(v, 7).toLowerCase() : '');
+  const br = rec(x['brand']);
+  const questions = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, 30).map(rec).map((i) => ({ q: str(i['q'], 200), a: str(i['a'], 1500) })).filter((i) => i.q && i.a);
+  const pages = (list('pages', 20) ?? []).flatMap((p): OwnPage[] => {
+    const slug = str(p['slug'], 60); const title = str(p['title'], 90);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || !title) return [];
+    const blocks = (Array.isArray(p['blocks']) ? p['blocks'] : []).slice(0, 30).map(rec).flatMap((b): OwnBlock[] => {
+      const link = safeLink(b['link']);
+      const block: OwnBlock = { kind: b['kind'] as OwnBlock['kind'], title: str(b['title'], 90), text: str(b['text'], 3000), image: pic(b['image']), alt: str(b['alt'], 160), button: link ? str(b['button'], 30) : '', link, items: questions(b['items']) };
+      const full = { text: block.title || block.text, picture: block.image, button: block.button, questions: block.items.length }[block.kind];
+      return full ? [block] : [];
+    });
+    const place = p['place'] === 'menu' || p['place'] === 'footer' ? p['place'] : 'none';
+    return [{ slug, title, lead: str(p['lead'], 300), label: str(p['label'], 24) || title, place, description: str(p['description'], 200), blocks }];
+  });
   const a = rec(x['address']);
   const address = { line1: str(a['line1'], 80), line2: str(a['line2'], 80), town: str(a['town'], 60), county: str(a['county'], 60), postcode: str(a['postcode'], 10) };
   return {
+    pages, brand: { logo: pic(br['logo']), logoDark: pic(br['logoDark']), named: br['named'] === true, main: colour(br['main']), dark: colour(br['dark']) },
     texts,
     hidden: (Array.isArray(x['hidden']) ? x['hidden'] : []).slice(0, 30).map((p) => str(p, 60)).filter((p) => /^\/[a-z-]+$/.test(p)),
     faqs: list('faqs', 12)?.map((g) => ({ title: str(g['title'], 80), items: (Array.isArray(g['items']) ? g['items'] : []).slice(0, 30).map(rec).map((i) => ({ q: str(i['q'], 200), a: str(i['a'], 1500) })).filter((i) => i.q && i.a) })).filter((g) => g.items.length) ?? null,
@@ -142,7 +164,7 @@ export async function readSiteContent(place: { project: string; database: string
   // Only pictures in this dealer's own folder (on this computer: the local test storage).
   const host = emulator ? String.raw`http:\/\/(?:127\.0\.0\.1|localhost):\d+` : String.raw`https:\/\/firebasestorage\.googleapis\.com`;
   const bucket = emulator ? '[^/]+' : place.bucket.replace(/\./g, '\\.');
-  const pictures = new RegExp(`^${host}/v0/b/${bucket}/o/dealers%2F${place.dealer}%2Fsite%2F[\\w-]+\\.jpg\\?`);
+  const pictures = new RegExp(`^${host}/v0/b/${bucket}/o/dealers%2F${place.dealer}%2Fsite%2F[\\w-]+\\.(?:jpg|png)\\?`);
   return siteContentFrom(plain({ mapValue: { fields: rec(doc['fields']) } }), ukToday(), pictures);
 }
 export const readPosts = async (feed: string): Promise<FacebookPost[]> => postsFrom(await cached(feed), feed);

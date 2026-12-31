@@ -130,6 +130,17 @@ export class SeoService {
     this.setRobots(this.dealerContext.previewing() || this.dealerContext.hiddenPages().has(path) ? 'noindex' : seo?.robots ?? (when && params[when.param] ? when.robots : null));
   }
 
+  /** A page that writes its own title and description (the dealer's own pages); `listed` false keeps it out of search engines. */
+  setPage(title: string, description: string, path: string, listed: boolean): void {
+    this.title.setTitle(title);
+    for (const name of ['description', 'twitter:description']) this.meta.updateTag({ name, content: description });
+    this.meta.updateTag({ name: 'twitter:title', content: title });
+    this.meta.updateTag({ property: 'og:title', content: title });
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.setCanonical(path);
+    this.setRobots(listed && !this.dealerContext.previewing() ? null : 'noindex');
+  }
+
   /** The public address pages are listed under (no trailing slash). Other dealers' sites use their own domain. */
   origin(): string {
     if (!this.dealerContext.isTenant) return SITE_ORIGIN;

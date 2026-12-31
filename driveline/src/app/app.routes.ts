@@ -209,6 +209,12 @@ export const routes: Routes = [
     },
   },
   {
+    // A page the dealer made in SNA Hub (Website page)
+    path: 'page/:slug',
+    loadComponent: () => import('./pages/info/own-page').then((m) => m.OwnPageComponent),
+    data: { seo: { managed: true } },
+  },
+  {
     path: 'used-cars/:make',
     loadComponent: () => import('./pages/makes/make-page').then((m) => m.MakePageComponent),
     data: { seo: { managed: true } },
