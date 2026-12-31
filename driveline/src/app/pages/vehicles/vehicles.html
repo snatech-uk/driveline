@@ -151,7 +151,7 @@
                   @if (vehicle.isNew) {
                     <span class="badge bg-emerald-700 text-white text-xs">NEW IN</span>
                   }
-                  @if (vehicle.serviceHistory !== 'None') {
+                  @if (vehicle.serviceHistory && vehicle.serviceHistory !== 'None') {
                     <span class="badge-green">{{ vehicle.serviceHistory }} SH</span>
                   }
                 </div>

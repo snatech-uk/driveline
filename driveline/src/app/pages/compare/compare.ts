@@ -62,7 +62,7 @@ export class CompareComponent {
     { label: 'Doors / seats', value: (v) => `${v.doors} doors${v.seats ? ` · ${v.seats} seats` : ''}` },
     { label: 'Colour', value: (v) => v.colour },
     { label: 'Previous owners', value: (v) => String(v.previousOwners ?? '—'), score: (v) => v.previousOwners, better: 'low' },
-    { label: 'Service history', value: (v) => v.serviceHistory },
+    { label: 'Service history', value: (v) => v.serviceHistory || 'Not stated' },
     { label: 'Boot (seats up)', value: (v) => num(v.bootSpaceSeatsUpLitres, ' L'), score: (v) => v.bootSpaceSeatsUpLitres, better: 'high' },
   ];
 

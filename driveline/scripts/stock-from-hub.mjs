@@ -139,11 +139,13 @@ export function photoFor(url, has = (p) => existsSync(join(ROOT, 'public', p))) 
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const isStr = (v) => typeof v === 'string';
+const oneOf = (...list) => (v) => list.includes(v);
+// The fixed choices are those of vehicle.model.ts: any other word would stop the whole build, so that car is left out and named.
 const CHECKS = {
   id: isStr, make: (v) => isStr(v) && !!v.trim(), model: (v) => isStr(v) && !!v.trim(), derivative: isStr, year: isNum, price: (v) => isNum(v) && v > 0,
-  mileage: (v) => isNum(v) && v >= 0, transmission: isStr, fuelType: isStr, engineSize: isNum, doors: isNum, colour: isStr, bodyType: isStr, category: isStr,
+  mileage: (v) => isNum(v) && v >= 0, transmission: oneOf('Manual', 'Automatic'), fuelType: oneOf('Petrol', 'Diesel', 'Hybrid', 'Electric', 'Plug-in Hybrid'), engineSize: isNum, doors: isNum, colour: isStr, bodyType: isStr, category: oneOf('car', 'van', '4x4'),
   description: isStr, features: Array.isArray, images: (v) => Array.isArray(v) && v.every(isStr), thumbnailImage: isStr, previousOwners: isNum,
-  motExpiry: isStr, serviceHistory: isStr, dateAdded: (v) => isStr(v) && !Number.isNaN(Date.parse(v)),
+  motExpiry: isStr, serviceHistory: oneOf('Full', 'Part', 'None', ''), dateAdded: (v) => isStr(v) && !Number.isNaN(Date.parse(v)),
 };
 
 /**

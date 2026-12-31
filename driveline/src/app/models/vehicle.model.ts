@@ -21,7 +21,8 @@ export interface Vehicle {
   registration?: string;
   previousOwners: number;
   motExpiry: string;
-  serviceHistory: 'Full' | 'Part' | 'None';
+  /** Empty = the dealer has not said. */
+  serviceHistory: 'Full' | 'Part' | 'None' | '';
   co2Emissions?: number;
   mpg?: number;
   bhp?: number;
