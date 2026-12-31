@@ -17,12 +17,13 @@ import { ChatPanelComponent } from './chat-panel';
     @if (chat.on()) {
       @if (open()) {
         @defer (on immediate) {
-          <app-chat-panel [carId]="carId()" (closed)="open.set(false)" />
+          <app-chat-panel [carId]="carId()" (closed)="close(button)" />
         } @placeholder {
           <span class="sr-only" role="status">Opening the chat</span>
         }
       }
       <button
+        #button
         type="button"
         class="site-chat-button print:hidden"
         [class.on-vehicle]="!!carId()"
@@ -45,6 +46,12 @@ export class SiteChatComponent {
   private readonly url = toSignal(this.router.events.pipe(filter((e) => e instanceof NavigationEnd), map(() => this.router.url)), { initialValue: this.router.url });
   /** The car whose page is open, so "this car" can be understood. */
   readonly carId = computed(() => /^\/vehicle\/([A-Za-z0-9_-]{1,40})/.exec(this.url())?.[1] ?? '');
+
+  /** The button was hidden while the window was open, so the keyboard's place is put back by hand. */
+  close(button: HTMLElement): void {
+    this.open.set(false);
+    setTimeout(() => button.focus({ preventScroll: true }), 30);
+  }
 
   constructor() {
     const doc = inject(DOCUMENT);
