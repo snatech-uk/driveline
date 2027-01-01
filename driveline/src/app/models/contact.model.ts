@@ -65,6 +65,8 @@ export interface BusinessInfo {
     county: string;
     postcode: string;
   };
+  /** Map position, for search engines (not shown on the site). */
+  geo?: { latitude: number; longitude: number };
   phone: string;
   mobile: string;
   email: string;

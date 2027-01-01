@@ -1,4 +1,5 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, DestroyRef, computed, effect, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs/operators';
@@ -10,6 +11,9 @@ import { PageHeaderComponent } from '../../components/layout/page-header/page-he
 import { FindMeACarComponent } from '../../components/shared/find-me-a-car/find-me-a-car';
 import { FINANCE_DISCLAIMER_SHORT } from '../../utils/finance-display';
 import { makeSlug } from '../../utils/make-slug';
+import { breadcrumbList, setJsonLd } from '../../utils/json-ld';
+
+const SCHEMA_ID = 'make-schema-jsonld';
 
 /** /used-cars/:make: every on-sale vehicle of one make, for buyers and search engines. */
 @Component({
@@ -77,6 +81,8 @@ export class MakePageComponent {
   readonly otherMakes = computed(() => this.vehicles.makesInStock().filter((m) => m.slug !== this.slug()));
 
   constructor() {
+    const document = inject(DOCUMENT);
+    inject(DestroyRef).onDestroy(() => document.getElementById(SCHEMA_ID)?.remove());
     // Own title, description and canonical (route data marks this page as managed). An effect, because
     // moving from one make to another keeps this component and only changes the make.
     effect(() => {
@@ -90,6 +96,15 @@ export class MakePageComponent {
       this.meta.updateTag({ name: 'twitter:description', content: d });
       this.seo.setCanonical(`/used-cars/${this.slug()}`);
       this.seo.setRobots(this.cars().length ? null : 'noindex');
+      // The visible breadcrumb for search engines (no product markup: that belongs on pages about one car)
+      setJsonLd(document, SCHEMA_ID, {
+        '@context': 'https://schema.org',
+        ...breadcrumbList([
+          { name: 'Home', item: this.seo.publicUrl('/') },
+          { name: 'Used cars', item: this.seo.publicUrl('/cars') },
+          { name: this.make(), item: this.seo.publicUrl(`/used-cars/${this.slug()}`) },
+        ]),
+      });
     });
   }
 }
