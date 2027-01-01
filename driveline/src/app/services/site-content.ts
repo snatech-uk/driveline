@@ -167,4 +167,10 @@ export async function readSiteContent(place: { project: string; database: string
   const pictures = new RegExp(`^${host}/v0/b/${bucket}/o/dealers%2F${place.dealer}%2Fsite%2F[\\w-]+\\.(?:jpg|png)\\?`);
   return siteContentFrom(plain({ mapValue: { fields: rec(doc['fields']) } }), ukToday(), pictures);
 }
-export const readPosts = async (feed: string): Promise<FacebookPost[]> => postsFrom(await cached(feed), feed);
+/** `feeds`: one address, or several with a space between; the first that answers is used. */
+export async function readPosts(feeds: string): Promise<FacebookPost[]> {
+  for (const feed of feeds.split(' ')) {
+    try { return postsFrom(await cached(feed), feed); } catch { /* blocked or down: the next one */ }
+  }
+  return [];
+}

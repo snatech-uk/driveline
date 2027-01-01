@@ -20,7 +20,8 @@ export const environment = {
    * hosted in DriveLine's project driveline-car-sales; that project's database is kept as it was.
    */
   /** The dealer's newest Facebook posts, read by SNA Tech's feed ('' = none). Shown only when switched on in SNA Hub. */
-  facebookFeed: 'https://cakeinn-feed.snatech.co.uk/driveline/posts.json',
+  // Two addresses of one feed: some web filters block the second, so it is only asked when the first does not answer.
+  facebookFeed: 'https://cakeinn-feed.snatechltd.workers.dev/driveline/posts.json https://cakeinn-feed.snatech.co.uk/driveline/posts.json',
   /** SNA Hub's AI chat for visitors ('' = none). SNA Tech switches it on per dealer and address in SNA Hub. */
   siteChatUrl: 'https://europe-west2-snatech-hub.cloudfunctions.net/siteChat',
   firebase: {
